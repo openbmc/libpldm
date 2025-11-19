@@ -19,6 +19,8 @@ Change categories:
 
 ### Added
 
+- dsp: platform: Add SetNumericEffecterEnable related APIs
+
 ### Changed
 
 - libpldm++: Expose package header identifier as a `PackagePin`, header format
