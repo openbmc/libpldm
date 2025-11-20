@@ -659,11 +659,56 @@ static int fuzz_pldm_entity_association_pdr_extract(const uint8_t* data,
     return 0;
 }
 
+static int
+    fuzz_decode_pldm_platform_effecter_auxiliary_names_pdr(const uint8_t* data,
+                                                           size_t size)
+{
+    struct pldm_platform_effecter_auxiliary_name_set_iter iter;
+    struct pldm_platform_effecter_auxiliary_name_set effecter;
+    struct pldm_platform_effecter_auxiliary_names_pdr pdr;
+    int rc;
+
+    rc = decode_pldm_platform_effecter_auxiliary_names_pdr(data, size, &pdr,
+                                                           &iter);
+    if (rc)
+    {
+        return 0;
+    }
+
+    foreach_pldm_platform_effecter_auxiliary_name_set(iter, effecter, rc)
+    {
+        struct pldm_platform_effecter_auxiliary_name name;
+
+        foreach_pldm_platform_effecter_auxiliary_name(iter, effecter, name, rc)
+        {
+            for (size_t i = 0; i < name.name_language_tag.length; i++)
+            {
+                ((const volatile uint8_t*)name.name_language_tag.ptr)[i];
+            }
+            for (size_t i = 0; i < name.effecter_name.length; i++)
+            {
+                ((const volatile uint8_t*)name.effecter_name.ptr)[i];
+            }
+        }
+        if (rc)
+        {
+            return 0;
+        }
+    }
+    if (rc)
+    {
+        return 0;
+    }
+
+    return 0;
+}
+
 static int (*const fuzz_tests[])(const uint8_t*, size_t) = {
     fuzz_decode_pldm_firmware_update_package,
+    fuzz_decode_pldm_platform_effecter_auxiliary_names_pdr,
     fuzz_get_fru_record_by_option,
-    fuzz_pldm_pdr_add,
     fuzz_pldm_entity_association_pdr_extract,
+    fuzz_pldm_pdr_add,
     fuzz_pldm_state_effecter_pdr,
     libpldm_decode_one_pldm_msg,
     libpldm_encode_one_pldm_msg,
