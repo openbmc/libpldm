@@ -3056,7 +3056,7 @@ int decode_poll_for_platform_event_message_resp(
 	return PLDM_SUCCESS;
 }
 
-LIBPLDM_ABI_TESTING
+LIBPLDM_ABI_STABLE
 int decode_numeric_effecter_pdr_data(
 	const void *pdr_data, size_t pdr_data_length,
 	struct pldm_numeric_effecter_value_pdr *pdr_value)
@@ -3503,7 +3503,7 @@ int decode_pldm_entity_auxiliary_names_pdr_index(
 	return pldm_msgbuf_complete_consumed(buf);
 }
 
-LIBPLDM_ABI_TESTING
+LIBPLDM_ABI_STABLE
 int decode_pldm_platform_effecter_auxiliary_names_pdr(
 	const void *data, size_t data_length,
 	struct pldm_platform_effecter_auxiliary_names_pdr *pdr,
@@ -3547,7 +3547,7 @@ int decode_pldm_platform_effecter_auxiliary_names_pdr(
 	return pldm_msgbuf_complete_consumed(buf);
 }
 
-LIBPLDM_ABI_TESTING
+LIBPLDM_ABI_STABLE
 int decode_pldm_platform_effecter_auxiliary_name_set_from_iter(
 	struct pldm_platform_effecter_auxiliary_name_set_iter *iter,
 	struct pldm_platform_effecter_auxiliary_name_set *effecter)
@@ -3579,7 +3579,7 @@ int decode_pldm_platform_effecter_auxiliary_name_set_from_iter(
 	return pldm_msgbuf_complete_consumed(buf);
 }
 
-LIBPLDM_ABI_TESTING
+LIBPLDM_ABI_STABLE
 int decode_pldm_platform_effecter_auxiliary_name_from_iter(
 	struct pldm_platform_effecter_auxiliary_name_iter *iter,
 	struct pldm_platform_effecter_auxiliary_name *entry)
@@ -4272,7 +4272,7 @@ int decode_pldm_platform_state_effecter_pdr_possible_states_from_iter(
 	return pldm_msgbuf_complete_consumed(ctx);
 }
 
-LIBPLDM_ABI_TESTING
+LIBPLDM_ABI_STABLE
 int encode_pldm_platform_set_numeric_effecter_enable_req(
 	uint8_t instance_id,
 	const struct pldm_platform_set_numeric_effecter_enable_req *req,
@@ -4389,7 +4389,7 @@ int encode_pldm_platform_set_numeric_effecter_enable_resp(
 	return 0;
 }
 
-LIBPLDM_ABI_TESTING
+LIBPLDM_ABI_STABLE
 int decode_pldm_platform_set_numeric_effecter_enable_resp(
 	const struct pldm_msg *msg, size_t payload_length,
 	uint8_t *completion_code)
