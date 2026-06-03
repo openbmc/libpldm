@@ -756,13 +756,11 @@ TEST(PDRAccess, testRemoveBySensorIDDecodeFailure)
     EXPECT_EQ(pldm_pdr_add(repo, entry.data(), entry.size() - 4, false, 1,
                            &record_handle),
               0);
-    // Attempt to delete the malformed record by effecter_id
     uint32_t removed_record_handle = 0;
     int rc =
         pldm_pdr_delete_by_sensor_id(repo, 50, false, &removed_record_handle);
 
-    // We expect a failure from decode_pldm_state_effecter_pdr
-    EXPECT_NE(rc, 0);
+    EXPECT_EQ(rc, -EOVERFLOW);
     EXPECT_EQ(pldm_pdr_get_record_count(repo),
               1u); // Record remains in the repo
 
@@ -783,6 +781,7 @@ TEST(PDRAccess, testRemoveBySensorID)
     pldm_state_sensor_pdr* pdr = new (entry.data()) pldm_state_sensor_pdr;
 
     pdr->hdr.type = PLDM_STATE_SENSOR_PDR;
+    pdr->hdr.length = htole16(pdrSize - sizeof(pldm_pdr_hdr));
     pdr->sensor_id = 1;
     uint32_t handle = 1;
     EXPECT_EQ(pldm_pdr_add(repo, entry.data(), entry.size(), false, 1, &handle),
@@ -812,7 +811,7 @@ TEST(PDRAccess, testRemoveBySensorID)
     EXPECT_EQ(removed_record_handle, 1u);
     EXPECT_EQ(pldm_pdr_get_record_count(repo), 3u);
 
-    // Error case where the effceter ID is not present in the repo
+    // Error case where the sensor ID is not present in the repo
     uint32_t removed_rec_handle{};
     rc = pldm_pdr_delete_by_sensor_id(repo, 15, false, &removed_rec_handle);
     EXPECT_EQ(rc, -ENOENT);
@@ -823,6 +822,76 @@ TEST(PDRAccess, testRemoveBySensorID)
     EXPECT_EQ(rc, 0);
     EXPECT_EQ(removed_record_handle, 3u);
     EXPECT_EQ(pldm_pdr_get_record_count(repo), 2u);
+
+    pldm_pdr_destroy(repo);
+}
+
+TEST(PDRAccess, testRemoveBySensorIDInvalidLength)
+{
+    auto repo = pldm_pdr_init();
+    ASSERT_NE(repo, nullptr);
+
+    // The fixed fields fit, but the header claims one more byte than supplied.
+    const std::vector<uint8_t> entry{
+        7, 0, 0, 0, 1, PLDM_STATE_SENSOR_PDR, 0, 0, 17, 0, 1, 0, 42, 0, 0,
+        0, 0, 0, 0, 0, PLDM_NO_INIT,          0, 1, 1,  0, 1,
+    };
+    uint32_t handle = 7;
+    EXPECT_EQ(
+        0, pldm_pdr_add(repo, entry.data(), entry.size(), false, 1, &handle));
+    EXPECT_EQ(-EOVERFLOW,
+              pldm_pdr_delete_by_sensor_id(repo, 42, false, nullptr));
+    EXPECT_EQ(1u, pldm_pdr_get_record_count(repo));
+
+    pldm_pdr_destroy(repo);
+}
+
+TEST(PDRAccess, testRemoveBySensorIDValidLength)
+{
+    auto repo = pldm_pdr_init();
+    ASSERT_NE(repo, nullptr);
+
+    const std::vector<uint8_t> entry{
+        7,
+        0,
+        0,
+        0,
+        1,
+        PLDM_STATE_SENSOR_PDR,
+        0,
+        0,
+        17,
+        0, // header
+        1,
+        0,
+        42,
+        0, // terminus handle and sensor ID
+        0,
+        0,
+        0,
+        0,
+        0,
+        0, // entity type, instance and container
+        PLDM_NO_INIT,
+        0,
+        1, // one composite sensor
+        1,
+        0,
+        1,
+        0x0e, // Health
+    };
+
+    uint32_t handle = 7;
+    EXPECT_EQ(pldm_pdr_add(repo, entry.data(), entry.size(), false, 1, &handle),
+              0);
+    EXPECT_EQ(pldm_pdr_get_record_count(repo), 1u);
+
+    uint32_t removed_record_handle = 0;
+    int rc =
+        pldm_pdr_delete_by_sensor_id(repo, 42, false, &removed_record_handle);
+    EXPECT_EQ(rc, 0);
+    EXPECT_EQ(removed_record_handle, 7u);
+    EXPECT_EQ(pldm_pdr_get_record_count(repo), 0u);
 
     pldm_pdr_destroy(repo);
 }
