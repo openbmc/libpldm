@@ -37,6 +37,10 @@ Change categories:
 
 ### Changed
 
+- dsp: platform: Stabilise `encode_pldm_platform_state_sensor_pdr()` and
+  `encode_pldm_platform_state_sensor_possible_states()`
+- dsp: platform: Stabilise `decode_pldm_platform_state_sensor_pdr()`
+- dsp: platform: Stabilise the State Sensor PDR possible_states iterators
 - dsp: Harden various APIs against unexpected payload lengths
 
   `abi-compliance-checker` asserts that as a consequence, there are changes to
