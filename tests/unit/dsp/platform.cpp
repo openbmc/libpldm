@@ -5630,7 +5630,6 @@ TEST(decodeNumericSensorPdrDataDeathTest, InvalidSizeTest)
     EXPECT_EQ(rc, PLDM_ERROR_INVALID_LENGTH);
 }
 
-#if HAVE_LIBPLDM_API_TESTING
 TEST(decodePldmPlatformStateSensorPdr, GoodTest)
 {
     std::vector<uint8_t> pdr{
@@ -5687,9 +5686,7 @@ TEST(decodePldmPlatformStateSensorPdr, GoodTest)
     EXPECT_EQ(false, decodedPdr.sensor_auxiliary_names_pdr);
     EXPECT_EQ(2u, decodedPdr.composite_sensor_count);
 }
-#endif
 
-#if HAVE_LIBPLDM_API_TESTING
 TEST(decodePldmPlatformStateSensorPdr, InvalidArgTest)
 {
     std::vector<uint8_t> pdr(PLDM_PLATFORM_STATE_SENSOR_PDR_MIN_LENGTH, 0);
@@ -5700,9 +5697,7 @@ TEST(decodePldmPlatformStateSensorPdr, InvalidArgTest)
     EXPECT_EQ(-EINVAL, decode_pldm_platform_state_sensor_pdr(
                            pdr.data(), pdr.size(), nullptr));
 }
-#endif
 
-#if HAVE_LIBPLDM_API_TESTING
 TEST(decodePldmPlatformStateSensorPdr, ShortBufferTest)
 {
     std::vector<uint8_t> pdr(PLDM_PLATFORM_STATE_SENSOR_PDR_MIN_LENGTH - 1, 0);
@@ -5711,9 +5706,7 @@ TEST(decodePldmPlatformStateSensorPdr, ShortBufferTest)
     EXPECT_EQ(-EOVERFLOW, decode_pldm_platform_state_sensor_pdr(
                               pdr.data(), pdr.size(), &decodedPdr));
 }
-#endif
 
-#if HAVE_LIBPLDM_API_TESTING
 TEST(decodePldmPlatformStateSensorPdr, BadDataLengthTest)
 {
     std::array<uint8_t, PLDM_PLATFORM_STATE_SENSOR_PDR_MIN_LENGTH> pdr{};
@@ -5734,9 +5727,7 @@ TEST(decodePldmPlatformStateSensorPdr, BadDataLengthTest)
     EXPECT_EQ(0, decode_pldm_platform_state_sensor_pdr(pdr.data(), pdr.size(),
                                                        &decodedPdr));
 }
-#endif
 
-#if HAVE_LIBPLDM_API_TESTING
 TEST(encodePldmPlatformStateSensorPdr, GoodTest)
 {
     const std::vector<uint8_t> expected{
@@ -5830,9 +5821,7 @@ TEST(encodePldmPlatformStateSensorPdr, GoodTest)
     EXPECT_EQ(expected.size(), offset);
     EXPECT_EQ(expected, encoded);
 }
-#endif
 
-#if HAVE_LIBPLDM_API_TESTING
 TEST(encodePldmPlatformStateSensorPdr, InvalidArgTest)
 {
     std::vector<uint8_t> encoded(PLDM_PLATFORM_STATE_SENSOR_PDR_MIN_LENGTH);
@@ -5849,9 +5838,7 @@ TEST(encodePldmPlatformStateSensorPdr, InvalidArgTest)
     EXPECT_EQ(-EINVAL, encode_pldm_platform_state_sensor_pdr(
                            &pdr, encoded.data(), nullptr));
 }
-#endif
 
-#if HAVE_LIBPLDM_API_TESTING
 TEST(encodePldmPlatformStateSensorPdr, InvalidCompositeSensorCountTest)
 {
     std::vector<uint8_t> encoded(PLDM_PLATFORM_STATE_SENSOR_PDR_MIN_LENGTH);
@@ -5868,9 +5855,7 @@ TEST(encodePldmPlatformStateSensorPdr, InvalidCompositeSensorCountTest)
     EXPECT_EQ(-EINVAL, encode_pldm_platform_state_sensor_pdr(
                            &pdr, encoded.data(), &len));
 }
-#endif
 
-#if HAVE_LIBPLDM_API_TESTING
 TEST(encodePldmPlatformStateSensorPdr, InvalidDataLengthTest)
 {
     std::vector<uint8_t> encoded(PLDM_PLATFORM_STATE_SENSOR_PDR_MIN_LENGTH);
@@ -5887,9 +5872,7 @@ TEST(encodePldmPlatformStateSensorPdr, InvalidDataLengthTest)
     EXPECT_EQ(-EINVAL, encode_pldm_platform_state_sensor_pdr(
                            &pdr, encoded.data(), &len));
 }
-#endif
 
-#if HAVE_LIBPLDM_API_TESTING
 TEST(encodePldmPlatformStateSensorPdr, ShortBufferTest)
 {
     std::vector<uint8_t> encoded(PLDM_PLATFORM_STATE_SENSOR_PDR_MIN_LENGTH - 1);
@@ -5902,9 +5885,7 @@ TEST(encodePldmPlatformStateSensorPdr, ShortBufferTest)
     EXPECT_EQ(-EOVERFLOW, encode_pldm_platform_state_sensor_pdr(
                               &pdr, encoded.data(), &len));
 }
-#endif
 
-#if HAVE_LIBPLDM_API_TESTING
 TEST(encodePldmPlatformStateSensorPossibleStates, GoodTest)
 {
     const std::vector<uint8_t> expected{
@@ -5932,9 +5913,7 @@ TEST(encodePldmPlatformStateSensorPossibleStates, GoodTest)
     EXPECT_EQ(expected.size(), len);
     EXPECT_EQ(expected, encoded);
 }
-#endif
 
-#if HAVE_LIBPLDM_API_TESTING
 TEST(encodePldmPlatformStateSensorPossibleStates, InvalidArgTest)
 {
     const uint8_t byte = 0x0e;
@@ -5964,9 +5943,7 @@ TEST(encodePldmPlatformStateSensorPossibleStates, InvalidArgTest)
     EXPECT_EQ(-EINVAL, encode_pldm_platform_state_sensor_possible_states(
                            &states, &noPtr, encoded.data(), &len));
 }
-#endif
 
-#if HAVE_LIBPLDM_API_TESTING
 TEST(encodePldmPlatformStateSensorPossibleStates, ZeroSizeTest)
 {
     struct pldm_platform_state_sensor_possible_states states = {};
@@ -5989,9 +5966,7 @@ TEST(encodePldmPlatformStateSensorPossibleStates, ZeroSizeTest)
     EXPECT_EQ(-EINVAL, encode_pldm_platform_state_sensor_possible_states(
                            &states, &bits, encoded.data(), &len));
 }
-#endif
 
-#if HAVE_LIBPLDM_API_TESTING
 TEST(encodePldmPlatformStateSensorPossibleStates, SizeMismatchTest)
 {
     const std::array<uint8_t, 2> bytes{0x06, 0x01};
@@ -6009,9 +5984,7 @@ TEST(encodePldmPlatformStateSensorPossibleStates, SizeMismatchTest)
     EXPECT_EQ(-EINVAL, encode_pldm_platform_state_sensor_possible_states(
                            &states, &bits, encoded.data(), &len));
 }
-#endif
 
-#if HAVE_LIBPLDM_API_TESTING
 TEST(encodePldmPlatformStateSensorPossibleStates, ShortBufferTest)
 {
     const uint8_t byte = 0x0e;
@@ -6029,7 +6002,6 @@ TEST(encodePldmPlatformStateSensorPossibleStates, ShortBufferTest)
     EXPECT_EQ(-EOVERFLOW, encode_pldm_platform_state_sensor_possible_states(
                               &states, &bits, encoded.data(), &len));
 }
-#endif
 
 #if HAVE_LIBPLDM_API_TESTING
 TEST(decodeNumericEffecterPdrData, Uint8Test)
@@ -8253,7 +8225,6 @@ TEST(StateEffecterPDR, testZeroPossibleStatesSize)
 }
 #endif
 
-#if HAVE_LIBPLDM_API_TESTING
 namespace
 {
 /*
@@ -8297,9 +8268,7 @@ std::vector<uint8_t> makeStateSensorPdr(uint8_t compositeSensorCount,
     return pdr;
 }
 } // namespace
-#endif
 
-#if HAVE_LIBPLDM_API_TESTING
 TEST(StateSensorPDR, testMultipleEntries)
 {
     // possible_states[0]: state_set_id=100, size=1, bits=0x0F
@@ -8353,9 +8322,7 @@ TEST(StateSensorPDR, testMultipleEntries)
     EXPECT_EQ(bitLists[1][0], 0xAA);
     EXPECT_EQ(bitLists[1][1], 0x55);
 }
-#endif
 
-#if HAVE_LIBPLDM_API_TESTING
 TEST(StateSensorPDR, testInvalidBufferTooSmall)
 {
     std::vector<uint8_t> pdr(PLDM_PLATFORM_STATE_SENSOR_PDR_MIN_LENGTH - 1, 0);
@@ -8371,9 +8338,7 @@ TEST(StateSensorPDR, testInvalidBufferTooSmall)
 
     EXPECT_EQ(rc, -EOVERFLOW) << "Expected EOVERFLOW for small buffer";
 }
-#endif
 
-#if HAVE_LIBPLDM_API_TESTING
 TEST(StateSensorPDR, testNullPointer)
 {
     int rc;
@@ -8387,9 +8352,7 @@ TEST(StateSensorPDR, testNullPointer)
 
     EXPECT_EQ(rc, -EINVAL) << "Expected EINVAL for null pointer";
 }
-#endif
 
-#if HAVE_LIBPLDM_API_TESTING
 TEST(StateSensorPDR, testZeroCount)
 {
     auto pdr = makeStateSensorPdr(0, {});
@@ -8407,9 +8370,7 @@ TEST(StateSensorPDR, testZeroCount)
     EXPECT_EQ(count, 0) << "Should not iterate when count is 0";
     EXPECT_EQ(rc, 0) << "Expected success (rc=0), got rc=" << rc;
 }
-#endif
 
-#if HAVE_LIBPLDM_API_TESTING
 TEST(StateSensorPDR, testSingleEntry)
 {
     // Single entry: state_set_id=42, size=3, bits={0x01, 0x02, 0x04}
@@ -8448,9 +8409,7 @@ TEST(StateSensorPDR, testSingleEntry)
     EXPECT_EQ(rc, 0);
     EXPECT_EQ(entryCount, 1);
 }
-#endif
 
-#if HAVE_LIBPLDM_API_TESTING
 TEST(StateSensorPDR, testTruncatedEntry)
 {
     // Entry claims size=5 but buffer only has room for 2 state bytes.
@@ -8467,9 +8426,7 @@ TEST(StateSensorPDR, testTruncatedEntry)
 
     EXPECT_EQ(rc, -EOVERFLOW) << "Expected EOVERFLOW for truncated entry";
 }
-#endif
 
-#if HAVE_LIBPLDM_API_TESTING
 TEST(StateSensorPDR, testZeroPossibleStatesSize)
 {
     // Entry with state_set_id=100, size=0, no state bytes.
@@ -8506,7 +8463,6 @@ TEST(StateSensorPDR, testZeroPossibleStatesSize)
     EXPECT_EQ(rc, 0);
     EXPECT_EQ(entryCount, 1);
 }
-#endif
 
 #if HAVE_LIBPLDM_API_TESTING
 TEST(EffecterAuxiliaryNames, testDecodePdrGoodPath)
