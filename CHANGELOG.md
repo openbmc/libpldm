@@ -67,6 +67,13 @@ Change categories:
   longer available. Record equality ignores the ordering of descriptors with the
   same type but preserves their multiplicity.
 
+- dsp: platform: Stabilise `pldm_platform_state_effecter_pdr_iter_init()`
+- dsp: platform: Stabilise `decode_pldm_platform_state_effecter_pdr_from_iter()`
+- dsp: platform: Stabilise
+  `pldm_platform_state_effecter_pdr_possible_states_iter_init()`
+- dsp: platform: Stabilise
+  `decode_pldm_platform_state_effecter_pdr_possible_states_from_iter()`
+
 ### Deprecated
 
 ### Removed
