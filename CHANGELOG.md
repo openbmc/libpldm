@@ -29,6 +29,13 @@ Change categories:
 
 ### Changed
 
+- dsp: platform: Stabilise state effecter PDR iterator APIs:
+
+  - `pldm_platform_state_effecter_pdr_iter_init()`
+  - `decode_pldm_platform_state_effecter_pdr_from_iter()`
+  - `pldm_platform_state_effecter_pdr_possible_states_iter_init()`
+  - `decode_pldm_platform_state_effecter_pdr_possible_states_from_iter()`
+
 - dsp: Harden various APIs against unexpected payload lengths
 
   `abi-compliance-checker` asserts that as a consequence, there are changes to
