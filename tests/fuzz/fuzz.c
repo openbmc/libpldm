@@ -505,11 +505,34 @@ static int
     return 0;
 }
 
+static int fuzz_decode_pldm_rde_operation_status_req(const struct pldm_msg* msg,
+                                                     size_t payload_length)
+{
+    struct pldm_rde_operation_status_req req;
+
+    decode_pldm_rde_operation_status_req(msg, payload_length, &req);
+
+    return 0;
+}
+
+static int
+    fuzz_decode_pldm_rde_operation_status_resp(const struct pldm_msg* msg,
+                                               size_t payload_length)
+{
+    struct pldm_rde_operation_status_resp resp;
+
+    decode_pldm_rde_operation_status_resp(msg, payload_length, &resp);
+
+    return 0;
+}
+
 static int (*const decode_pldm_msg_tests[])(const struct pldm_msg*, size_t) = {
     fuzz_decode_get_pdr_repository_signature_resp,
     fuzz_decode_get_device_meta_data_resp,
     fuzz_decode_get_meta_data_req,
     fuzz_decode_get_package_data_req,
+    fuzz_decode_pldm_rde_operation_status_req,
+    fuzz_decode_pldm_rde_operation_status_resp,
     fuzz_decode_pldm_rde_operation_complete_req,
     fuzz_decode_pldm_rde_operation_complete_resp,
     fuzz_decode_pldm_rde_operation_init_req,
@@ -1332,11 +1355,101 @@ static int fuzz_encode_pldm_rde_operation_complete_resp(struct pldm_msg* msg,
     return 0;
 }
 
+static int fuzz_encode_pldm_rde_operation_status_req(struct pldm_msg* msg,
+                                                     size_t payload_length,
+                                                     const uint8_t* data,
+                                                     size_t size)
+{
+    struct pldm_rde_operation_status_req req;
+    PLDM_MSGBUF_RO_DEFINE_P(buf);
+    uint8_t instance_id;
+    int rc;
+
+    rc = pldm_msgbuf_init_errno(buf, 0, data, size);
+    if (rc)
+    {
+        return -1;
+    }
+
+    pldm_msgbuf_extract(buf, instance_id);
+    pldm_msgbuf_extract(buf, req.resource_id);
+    pldm_msgbuf_extract(buf, req.operation_id);
+
+    rc = pldm_msgbuf_complete(buf);
+    if (rc)
+    {
+        return -1;
+    }
+
+    encode_pldm_rde_operation_status_req(instance_id, &req, msg,
+                                         &payload_length);
+
+    return 0;
+}
+
+static int fuzz_encode_pldm_rde_operation_status_resp(struct pldm_msg* msg,
+                                                      size_t payload_length,
+                                                      const uint8_t* data,
+                                                      size_t size)
+{
+    struct pldm_rde_operation_status_resp resp = {0};
+    PLDM_MSGBUF_RO_DEFINE_P(buf);
+    const uint8_t* tail;
+    size_t tail_len;
+    uint8_t instance_id;
+    uint8_t etag_len;
+    size_t etag_size;
+    int rc;
+
+    rc = pldm_msgbuf_init_errno(buf, 0, data, size);
+    if (rc)
+    {
+        return -1;
+    }
+
+    pldm_msgbuf_extract(buf, instance_id);
+    pldm_msgbuf_extract(buf, resp.completion_code);
+    pldm_msgbuf_extract(buf, resp.operation_status);
+    pldm_msgbuf_extract(buf, resp.completion_percentage);
+    pldm_msgbuf_extract(buf, resp.completion_time_seconds);
+    pldm_msgbuf_extract(buf, resp.operation_execution_flags.byte);
+    pldm_msgbuf_extract(buf, resp.result_transfer_handle);
+    pldm_msgbuf_extract(buf, resp.permission_flags.byte);
+    pldm_msgbuf_extract(buf, resp.etag.string_format);
+    pldm_msgbuf_extract(buf, etag_len);
+    pldm_msgbuf_span_remaining(buf, (const void**)&tail, &tail_len);
+
+    rc = pldm_msgbuf_complete(buf);
+    if (rc)
+    {
+        return -1;
+    }
+
+    /* Split the tail as for RDEOperationInit; see
+     * fuzz_encode_pldm_rde_operation_init_resp(). */
+    if (!tail_len)
+    {
+        return 0;
+    }
+    etag_size = 1 + (size_t)etag_len % tail_len;
+    resp.etag.string_data.ptr = tail;
+    resp.etag.string_data.length = etag_size;
+    resp.response_payload.ptr = tail + etag_size;
+    resp.response_payload.length = tail_len - etag_size;
+
+    encode_pldm_rde_operation_status_resp(instance_id, &resp, msg,
+                                          &payload_length);
+
+    return 0;
+}
+
 static int (*const encode_pldm_msg_tests[])(struct pldm_msg*, size_t,
                                             const uint8_t*, size_t) = {
     fuzz_encode_get_device_meta_data_req,
     fuzz_encode_get_meta_data_resp,
     fuzz_encode_get_package_data_resp,
+    fuzz_encode_pldm_rde_operation_status_req,
+    fuzz_encode_pldm_rde_operation_status_resp,
     fuzz_encode_pldm_rde_operation_complete_req,
     fuzz_encode_pldm_rde_operation_complete_resp,
     fuzz_encode_pldm_rde_operation_init_req,
