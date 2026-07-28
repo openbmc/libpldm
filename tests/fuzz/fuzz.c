@@ -282,6 +282,28 @@ static int fuzz_decode_pldm_platform_set_numeric_sensor_enable_resp(
     return 0;
 }
 
+static int fuzz_decode_pldm_platform_set_state_sensor_enables_req(
+    const struct pldm_msg* msg, size_t payload_length)
+{
+    struct pldm_platform_set_state_sensor_enables_req req;
+
+    decode_pldm_platform_set_state_sensor_enables_req(msg, payload_length,
+                                                      &req);
+
+    return 0;
+}
+
+static int fuzz_decode_pldm_platform_set_state_sensor_enables_resp(
+    const struct pldm_msg* msg, size_t payload_length)
+{
+    struct pldm_platform_set_state_sensor_enables_resp resp;
+
+    decode_pldm_platform_set_state_sensor_enables_resp(msg, payload_length,
+                                                       &resp);
+
+    return 0;
+}
+
 static int fuzz_decode_pldm_platform_set_numeric_effecter_enable_req(
     const struct pldm_msg* msg, size_t payload_length)
 {
@@ -345,6 +367,8 @@ static int (*const decode_pldm_msg_tests[])(const struct pldm_msg*, size_t) = {
     fuzz_decode_pldm_platform_set_numeric_effecter_enable_req,
     fuzz_decode_pldm_platform_set_numeric_effecter_enable_resp,
     fuzz_decode_pldm_platform_set_numeric_sensor_enable_resp,
+    fuzz_decode_pldm_platform_set_state_sensor_enables_req,
+    fuzz_decode_pldm_platform_set_state_sensor_enables_resp,
 };
 
 static int libpldm_decode_one_pldm_msg(const uint8_t* data, size_t size)
@@ -459,6 +483,72 @@ static int fuzz_encode_pldm_platform_set_numeric_sensor_enable_req(
     }
 
     encode_pldm_platform_set_numeric_sensor_enable_req(instance_id, &req, msg,
+                                                       &payload_length);
+
+    return 0;
+}
+
+static int fuzz_encode_pldm_platform_set_state_sensor_enables_req(
+    struct pldm_msg* msg, size_t payload_length, const uint8_t* data,
+    size_t size)
+{
+    struct pldm_platform_set_state_sensor_enables_req req;
+    PLDM_MSGBUF_RO_DEFINE_P(buf);
+    uint8_t instance_id;
+    int rc;
+
+    rc = pldm_msgbuf_init_errno(buf, 0, data, size);
+    if (rc)
+    {
+        return -1;
+    }
+
+    pldm_msgbuf_extract(buf, instance_id);
+    pldm_msgbuf_extract(buf, req.sensor_id);
+    pldm_msgbuf_extract(buf, req.composite_sensor_count);
+    for (size_t i = 0; i < ARRAY_SIZE(req.op_fields); i++)
+    {
+        pldm_msgbuf_extract(buf, req.op_fields[i].sensor_operational_state);
+        pldm_msgbuf_extract(buf, req.op_fields[i].sensor_event_message_enable);
+    }
+
+    rc = pldm_msgbuf_complete(buf);
+    if (rc)
+    {
+        return -1;
+    }
+
+    encode_pldm_platform_set_state_sensor_enables_req(instance_id, &req, msg,
+                                                      &payload_length);
+
+    return 0;
+}
+
+static int fuzz_encode_pldm_platform_set_state_sensor_enables_resp(
+    struct pldm_msg* msg, size_t payload_length, const uint8_t* data,
+    size_t size)
+{
+    struct pldm_platform_set_state_sensor_enables_resp resp;
+    PLDM_MSGBUF_RO_DEFINE_P(buf);
+    uint8_t instance_id;
+    int rc;
+
+    rc = pldm_msgbuf_init_errno(buf, 0, data, size);
+    if (rc)
+    {
+        return -1;
+    }
+
+    pldm_msgbuf_extract(buf, instance_id);
+    pldm_msgbuf_extract(buf, resp.completion_code);
+
+    rc = pldm_msgbuf_complete(buf);
+    if (rc)
+    {
+        return -1;
+    }
+
+    encode_pldm_platform_set_state_sensor_enables_resp(instance_id, &resp, msg,
                                                        &payload_length);
 
     return 0;
@@ -600,6 +690,8 @@ static int (*const encode_pldm_msg_tests[])(struct pldm_msg*, size_t,
     fuzz_encode_pldm_platform_set_numeric_effecter_enable_req,
     fuzz_encode_pldm_platform_set_numeric_effecter_enable_resp,
     fuzz_encode_pldm_platform_set_numeric_sensor_enable_req,
+    fuzz_encode_pldm_platform_set_state_sensor_enables_req,
+    fuzz_encode_pldm_platform_set_state_sensor_enables_resp,
 };
 
 static int libpldm_encode_one_pldm_msg(const uint8_t* data, size_t size)

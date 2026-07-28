@@ -1692,27 +1692,44 @@ struct pldm_platform_set_numeric_sensor_enable_req {
 #define PLDM_PLATFORM_SET_NUMERIC_SENSOR_ENABLE_REQ_BYTES  4
 #define PLDM_PLATFORM_SET_NUMERIC_SENSOR_ENABLE_RESP_BYTES 1
 
-/** @struct pldm_set_state_sensor_enable_field
+/** @struct pldm_platform_set_state_sensor_enables_op_field
  *
- *  Structure representing PLDM set state sensor enables fields
+ *  Structure representing an opField entry of a SetStateSensorEnables
+ *  request, defined in `Table 40 - SetStateSensorEnables opField format`
+ *  of DSP0248 v1.3.0
  */
-struct pldm_set_state_sensor_enable_field {
-	enum pldm_set_sensor_operational_state op_state;
-	enum pldm_sensor_event_message_enable event_enable;
+struct pldm_platform_set_state_sensor_enables_op_field {
+	uint8_t sensor_operational_state;
+	uint8_t sensor_event_message_enable;
 };
 
-#define PLDM_SET_STATE_SENSOR_ENABLES_MAX_COUNT 8
+#define PLDM_PLATFORM_SET_STATE_SENSOR_ENABLES_MAX_COUNT 8
 
-/** @struct pldm_set_state_sensor_enables_req
+/** @struct pldm_platform_set_state_sensor_enables_req
  *
- *  Structure representing a SetStateSensorEnables request
+ *  Structure representing a SetStateSensorEnables request, defined in
+ *  `Table 39 - SetStateSensorEnables command format` of DSP0248 v1.3.0
  */
-struct pldm_set_state_sensor_enables_req {
+struct pldm_platform_set_state_sensor_enables_req {
 	uint16_t sensor_id;
-	uint8_t field_count;
-	struct pldm_set_state_sensor_enable_field
-		fields[PLDM_SET_STATE_SENSOR_ENABLES_MAX_COUNT];
+	uint8_t composite_sensor_count;
+	struct pldm_platform_set_state_sensor_enables_op_field
+		op_fields[PLDM_PLATFORM_SET_STATE_SENSOR_ENABLES_MAX_COUNT];
 };
+
+#define PLDM_PLATFORM_SET_STATE_SENSOR_ENABLES_MIN_REQ_BYTES (3 + (2 * 1))
+#define PLDM_PLATFORM_SET_STATE_SENSOR_ENABLES_MAX_REQ_BYTES                   \
+	(3 + (2 * PLDM_PLATFORM_SET_STATE_SENSOR_ENABLES_MAX_COUNT))
+
+/** @struct pldm_platform_set_state_sensor_enables_resp
+ *
+ *  Structure representing a SetStateSensorEnables response
+ */
+struct pldm_platform_set_state_sensor_enables_resp {
+	uint8_t completion_code;
+};
+
+#define PLDM_PLATFORM_SET_STATE_SENSOR_ENABLES_RESP_BYTES 1
 
 /* Responder */
 
@@ -2968,6 +2985,59 @@ int decode_pldm_platform_set_numeric_sensor_enable_resp(
 	const struct pldm_msg *msg, size_t payload_length,
 	uint8_t *completion_code);
 
+/* SetStateSensorEnables */
+
+/** @brief Encode SetStateSensorEnables request
+ *
+ *  @param[in] instance_id - Message's instance id
+ *  @param[in] req - Request parameters. .composite_sensor_count must be in the
+ *                   range 1..PLDM_PLATFORM_SET_STATE_SENSOR_ENABLES_MAX_COUNT,
+ *                   and only that many entries of .op_fields are encoded.
+ *  @param[out] msg - Request message
+ *  @param[in,out] payload_length - Size of the buffer on input; set to the
+ *                                  actual encoded length on output
+ *
+ *  @return error code: 0 on success
+ *                      -EINVAL if the function input parameters are incorrect
+ *                      -EOVERFLOW if payload_length is too small
+ */
+int encode_pldm_platform_set_state_sensor_enables_req(
+	uint8_t instance_id,
+	const struct pldm_platform_set_state_sensor_enables_req *req,
+	struct pldm_msg *msg, size_t *payload_length);
+
+/** @brief Decode SetStateSensorEnables response
+ *
+ *  @param[in] msg - PLDM response message.
+ *  @param[in] payload_length - Length of response message payload
+ *  @param[out] resp - Returned decoded response.
+ *
+ *  @return error code: 0 on success
+ *                      -EINVAL if the function input parameters are incorrect
+ *                      -EOVERFLOW if payload is too short
+ *                      -EBADMSG if payload is too long
+ */
+int decode_pldm_platform_set_state_sensor_enables_resp(
+	const struct pldm_msg *msg, size_t payload_length,
+	struct pldm_platform_set_state_sensor_enables_resp *resp);
+
+/** @brief Encode SetStateSensorEnables response
+ *
+ *  @param[in] instance_id - Message's instance id
+ *  @param[in] resp - Response parameters
+ *  @param[out] msg - Response message
+ *  @param[in,out] payload_length - Size of the buffer on input; set to the
+ *                                  actual encoded length on output
+ *
+ *  @return error code: 0 on success
+ *                      -EINVAL if the function input parameters are incorrect
+ *                      -EOVERFLOW if payload_length is too small
+ */
+int encode_pldm_platform_set_state_sensor_enables_resp(
+	uint8_t instance_id,
+	const struct pldm_platform_set_state_sensor_enables_resp *resp,
+	struct pldm_msg *msg, size_t *payload_length);
+
 /* GetSensorReading */
 
 /** @brief Encode GetSensorReading request data
@@ -3277,8 +3347,8 @@ int decode_set_numeric_sensor_enable_req(
  *
  *  @param[in] msg - PLDM request message.
  *  @param[in] payload_length - Length of request message.
- *  @param[out] req - Returned decoded request.
- *                    .field_count is set to the number of populated fields.
+ *  @param[out] req - Returned decoded request. .composite_sensor_count is set
+ *                    to the number of populated entries of .op_fields.
  *
  *  @return error code: 0 on success
  *                      -EINVAL if the function input parameters are incorrect
@@ -3286,9 +3356,9 @@ int decode_set_numeric_sensor_enable_req(
  *                      -EBADMSG if the input request message is too long
  *                      -EOVERFLOW if the input request message is too short.
  */
-int decode_set_state_sensor_enables_req(
+int decode_pldm_platform_set_state_sensor_enables_req(
 	const struct pldm_msg *msg, size_t payload_length,
-	struct pldm_set_state_sensor_enables_req *req);
+	struct pldm_platform_set_state_sensor_enables_req *req);
 
 /** @struct pldm_platform_redfish_resource_pdr
  *

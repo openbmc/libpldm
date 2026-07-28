@@ -19,6 +19,13 @@ Change categories:
 
 ### Added
 
+- dsp: platform: Add SetStateSensorEnables codecs (DSP0248 v1.3.0)
+
+  - `encode_pldm_platform_set_state_sensor_enables_req()`
+  - `decode_pldm_platform_set_state_sensor_enables_req()`
+  - `encode_pldm_platform_set_state_sensor_enables_resp()`
+  - `decode_pldm_platform_set_state_sensor_enables_resp()`
+
 - dsp: platform: Add State Sensor PDR APIs (DSP0248 v1.3.0)
 
   - `encode_pldm_platform_state_sensor_pdr()`
@@ -112,6 +119,9 @@ Change categories:
   Configurations are also supplied for C++
 
 ### Removed
+
+- dsp: platform: Remove `decode_set_state_sensor_enables_req()` and associated
+  types, replaced by `decode_pldm_platform_set_state_sensor_enables_req()`
 
 ### Fixed
 

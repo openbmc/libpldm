@@ -2543,6 +2543,88 @@ int decode_pldm_platform_set_numeric_sensor_enable_resp(
 	return pldm_msgbuf_complete_consumed(buf);
 }
 
+LIBPLDM_ABI_TESTING
+int encode_pldm_platform_set_state_sensor_enables_req(
+	uint8_t instance_id,
+	const struct pldm_platform_set_state_sensor_enables_req *req,
+	struct pldm_msg *msg, size_t *payload_length)
+{
+	PLDM_MSGBUF_RW_DEFINE_P(buf);
+	int rc;
+
+	if (req == NULL || msg == NULL || payload_length == NULL) {
+		return -EINVAL;
+	}
+
+	if (req->composite_sensor_count < 1 ||
+	    req->composite_sensor_count >
+		    PLDM_PLATFORM_SET_STATE_SENSOR_ENABLES_MAX_COUNT) {
+		return -EINVAL;
+	}
+
+	for (uint8_t i = 0; i < req->composite_sensor_count; i++) {
+		if (req->op_fields[i].sensor_operational_state >
+		    PLDM_SET_SENSOR_UNAVAILABLE) {
+			return -EINVAL;
+		}
+
+		if (req->op_fields[i].sensor_event_message_enable >
+		    PLDM_STATE_EVENTS_ONLY_ENABLED) {
+			return -EINVAL;
+		}
+	}
+
+	rc = encode_pldm_header_only_errno(PLDM_REQUEST, instance_id,
+					   PLDM_PLATFORM,
+					   PLDM_SET_STATE_SENSOR_ENABLES, msg);
+	if (rc) {
+		return rc;
+	}
+
+	rc = pldm_msgbuf_init_errno(
+		buf, PLDM_PLATFORM_SET_STATE_SENSOR_ENABLES_MIN_REQ_BYTES,
+		msg->payload, *payload_length);
+	if (rc) {
+		return rc;
+	}
+
+	pldm_msgbuf_insert(buf, req->sensor_id);
+	pldm_msgbuf_insert(buf, req->composite_sensor_count);
+
+	for (uint8_t i = 0; i < req->composite_sensor_count; i++) {
+		pldm_msgbuf_insert(buf,
+				   req->op_fields[i].sensor_operational_state);
+		pldm_msgbuf_insert(
+			buf, req->op_fields[i].sensor_event_message_enable);
+	}
+
+	return pldm_msgbuf_complete_used(buf, *payload_length, payload_length);
+}
+
+LIBPLDM_ABI_TESTING
+int decode_pldm_platform_set_state_sensor_enables_resp(
+	const struct pldm_msg *msg, size_t payload_length,
+	struct pldm_platform_set_state_sensor_enables_resp *resp)
+{
+	PLDM_MSGBUF_RO_DEFINE_P(buf);
+	int rc;
+
+	if (msg == NULL || resp == NULL) {
+		return -EINVAL;
+	}
+
+	rc = pldm_msgbuf_init_errno(
+		buf, PLDM_PLATFORM_SET_STATE_SENSOR_ENABLES_RESP_BYTES,
+		msg->payload, payload_length);
+	if (rc) {
+		return rc;
+	}
+
+	pldm_msgbuf_extract(buf, resp->completion_code);
+
+	return pldm_msgbuf_complete_consumed(buf);
+}
+
 LIBPLDM_ABI_STABLE
 int encode_get_sensor_reading_req(uint8_t instance_id, uint16_t sensor_id,
 				  uint8_t rearm_event_state,
@@ -2776,9 +2858,9 @@ int decode_set_numeric_sensor_enable_req(
 }
 
 LIBPLDM_ABI_TESTING
-int decode_set_state_sensor_enables_req(
+int decode_pldm_platform_set_state_sensor_enables_req(
 	const struct pldm_msg *msg, size_t payload_length,
-	struct pldm_set_state_sensor_enables_req *req)
+	struct pldm_platform_set_state_sensor_enables_req *req)
 {
 	PLDM_MSGBUF_RO_DEFINE_P(buf);
 	int rc;
@@ -2787,45 +2869,81 @@ int decode_set_state_sensor_enables_req(
 		return -EINVAL;
 	}
 
+	/* sensorID and compositeSensorCount precede the variable-length fields */
 	rc = pldm_msgbuf_init_errno(buf, 3, msg->payload, payload_length);
 	if (rc) {
 		return rc;
 	}
 
 	pldm_msgbuf_extract(buf, req->sensor_id);
-	rc = pldm_msgbuf_extract(buf, req->field_count);
+	rc = pldm_msgbuf_extract(buf, req->composite_sensor_count);
 	if (rc) {
-		return rc;
+		return pldm_msgbuf_discard(buf, rc);
 	}
 
-	if (req->field_count < 1 ||
-	    req->field_count > PLDM_SET_STATE_SENSOR_ENABLES_MAX_COUNT) {
-		return -EPROTO;
+	if (req->composite_sensor_count == 0 ||
+	    req->composite_sensor_count >
+		    PLDM_PLATFORM_SET_STATE_SENSOR_ENABLES_MAX_COUNT) {
+		return pldm_msgbuf_discard(buf, -EPROTO);
 	}
 
-	for (uint8_t i = 0; i < req->field_count; i++) {
-		uint8_t event_enable_val = 0;
-		uint8_t op_state_val = 0;
-
-		pldm_msgbuf_extract(buf, op_state_val);
-		rc = pldm_msgbuf_extract(buf, event_enable_val);
+	for (uint8_t i = 0; i < req->composite_sensor_count; i++) {
+		rc = pldm_msgbuf_extract(
+			buf, req->op_fields[i].sensor_operational_state);
 		if (rc) {
 			return pldm_msgbuf_discard(buf, rc);
 		}
 
-		if (op_state_val > PLDM_SET_SENSOR_UNAVAILABLE) {
+		rc = pldm_msgbuf_extract(
+			buf, req->op_fields[i].sensor_event_message_enable);
+		if (rc) {
+			return pldm_msgbuf_discard(buf, rc);
+		}
+
+		if (req->op_fields[i].sensor_operational_state >
+		    PLDM_SET_SENSOR_UNAVAILABLE) {
 			return pldm_msgbuf_discard(buf, -EPROTO);
 		}
 
-		if (event_enable_val > PLDM_STATE_EVENTS_ONLY_ENABLED) {
+		if (req->op_fields[i].sensor_event_message_enable >
+		    PLDM_PLATFORM_SET_SENSOR_EVENT_MESSAGE_ENABLE_STATE_EVENTS_ONLY) {
 			return pldm_msgbuf_discard(buf, -EPROTO);
 		}
-
-		req->fields[i].op_state = op_state_val;
-		req->fields[i].event_enable = event_enable_val;
 	}
 
 	return pldm_msgbuf_complete_consumed(buf);
+}
+
+LIBPLDM_ABI_TESTING
+int encode_pldm_platform_set_state_sensor_enables_resp(
+	uint8_t instance_id,
+	const struct pldm_platform_set_state_sensor_enables_resp *resp,
+	struct pldm_msg *msg, size_t *payload_length)
+{
+	PLDM_MSGBUF_RW_DEFINE_P(buf);
+	int rc;
+
+	if (resp == NULL || msg == NULL || payload_length == NULL) {
+		return -EINVAL;
+	}
+
+	rc = encode_pldm_header_only_errno(PLDM_RESPONSE, instance_id,
+					   PLDM_PLATFORM,
+					   PLDM_SET_STATE_SENSOR_ENABLES, msg);
+	if (rc) {
+		return rc;
+	}
+
+	rc = pldm_msgbuf_init_errno(
+		buf, PLDM_PLATFORM_SET_STATE_SENSOR_ENABLES_RESP_BYTES,
+		msg->payload, *payload_length);
+	if (rc) {
+		return rc;
+	}
+
+	pldm_msgbuf_insert(buf, resp->completion_code);
+
+	return pldm_msgbuf_complete_used(buf, *payload_length, payload_length);
 }
 
 LIBPLDM_ABI_TESTING
