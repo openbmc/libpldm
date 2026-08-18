@@ -19,6 +19,8 @@ Change categories:
 
 ### Added
 
+- stateset: Add Performance state set values from DSP0249 v1.4.0
+
 - dsp: pdr: Add correctly spelled containment types
 
   - `PLDM_ENTITY_ASSOCIATION_PHYSICAL`
