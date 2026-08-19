@@ -1918,6 +1918,149 @@ int decode_numeric_sensor_pdr_data(
 	return PLDM_SUCCESS;
 }
 
+LIBPLDM_ABI_TESTING
+int decode_pldm_platform_state_sensor_pdr(
+	const void *pdr_data, size_t pdr_data_length,
+	struct pldm_platform_state_sensor_pdr *pdr_value)
+{
+	PLDM_MSGBUF_RO_DEFINE_P(buf);
+	const size_t hdr_size = sizeof(struct pldm_pdr_hdr);
+	int rc;
+
+	if (!pdr_data || !pdr_value) {
+		return -EINVAL;
+	}
+
+	rc = pldm_msgbuf_init_errno(buf,
+				    PLDM_PLATFORM_STATE_SENSOR_PDR_MIN_LENGTH,
+				    pdr_data, pdr_data_length);
+	if (rc) {
+		return rc;
+	}
+
+	/* hdr.length excludes the common PDR header. */
+	rc = pldm_msgbuf_extract_value_pdr_hdr(buf, &pdr_value->hdr, 0,
+					       pdr_data_length - hdr_size);
+	if (rc) {
+		return pldm_msgbuf_discard(buf, rc);
+	}
+	if (pdr_value->hdr.length <
+	    PLDM_PLATFORM_STATE_SENSOR_PDR_MIN_LENGTH - hdr_size) {
+		return pldm_msgbuf_discard(buf, -EOVERFLOW);
+	}
+
+	pldm_msgbuf_extract(buf, pdr_value->terminus_handle);
+	pldm_msgbuf_extract(buf, pdr_value->sensor_id);
+	pldm_msgbuf_extract(buf, pdr_value->entity_type);
+	pldm_msgbuf_extract(buf, pdr_value->entity_instance_number);
+	pldm_msgbuf_extract(buf, pdr_value->container_id);
+	pldm_msgbuf_extract(buf, pdr_value->sensor_init);
+	pldm_msgbuf_extract(buf, pdr_value->sensor_auxiliary_names_pdr);
+	pldm_msgbuf_extract(buf, pdr_value->composite_sensor_count);
+
+	return pldm_msgbuf_complete(buf);
+}
+
+LIBPLDM_ABI_TESTING
+int encode_pldm_platform_state_sensor_pdr(
+	const struct pldm_platform_state_sensor_pdr *pdr, void *data,
+	size_t *data_len)
+{
+	PLDM_MSGBUF_RW_DEFINE_P(buf);
+	size_t entry_min;
+	size_t entry_max;
+	size_t fixed;
+	int rc;
+
+	if (!pdr || !data || !data_len) {
+		return -EINVAL;
+	}
+
+	if (!pdr->composite_sensor_count ||
+	    pdr->composite_sensor_count >
+		    PLDM_PLATFORM_STATE_SENSOR_MAX_COMPOSITE_COUNT) {
+		return -EINVAL;
+	}
+
+	fixed = PLDM_PLATFORM_STATE_SENSOR_PDR_MIN_LENGTH -
+		sizeof(struct pldm_pdr_hdr);
+	entry_min = PLDM_PLATFORM_STATE_SENSOR_POSSIBLE_STATES_MIN_LENGTH + 1;
+	entry_max = PLDM_PLATFORM_STATE_SENSOR_POSSIBLE_STATES_MIN_LENGTH +
+		    UINT8_MAX;
+
+	if (pdr->hdr.length < fixed + pdr->composite_sensor_count * entry_min ||
+	    pdr->hdr.length > fixed + pdr->composite_sensor_count * entry_max) {
+		return -EINVAL;
+	}
+
+	rc = pldm_msgbuf_init_errno(buf,
+				    PLDM_PLATFORM_STATE_SENSOR_PDR_MIN_LENGTH,
+				    data, *data_len);
+	if (rc) {
+		return rc;
+	}
+
+	pldm_msgbuf_insert(buf, pdr->hdr.record_handle);
+	pldm_msgbuf_insert(buf, pdr->hdr.version);
+	pldm_msgbuf_insert(buf, pdr->hdr.type);
+	pldm_msgbuf_insert(buf, pdr->hdr.record_change_num);
+	pldm_msgbuf_insert(buf, pdr->hdr.length);
+	pldm_msgbuf_insert(buf, pdr->terminus_handle);
+	pldm_msgbuf_insert(buf, pdr->sensor_id);
+	pldm_msgbuf_insert(buf, pdr->entity_type);
+	pldm_msgbuf_insert(buf, pdr->entity_instance_number);
+	pldm_msgbuf_insert(buf, pdr->container_id);
+	pldm_msgbuf_insert(buf, pdr->sensor_init);
+	pldm_msgbuf_insert(buf, pdr->sensor_auxiliary_names_pdr);
+	pldm_msgbuf_insert(buf, pdr->composite_sensor_count);
+
+	return pldm_msgbuf_complete_used(buf, *data_len, data_len);
+}
+
+LIBPLDM_ABI_TESTING
+int encode_pldm_platform_state_sensor_possible_states(
+	const struct pldm_platform_state_sensor_possible_states *states,
+	const struct variable_field *possible_states, void *data,
+	size_t *data_len)
+{
+	PLDM_MSGBUF_RW_DEFINE_P(buf);
+	int rc;
+
+	if (!states || !possible_states || !possible_states->ptr || !data ||
+	    !data_len) {
+		return -EINVAL;
+	}
+
+	if (!states->possible_states_size) {
+		return -EINVAL;
+	}
+
+	if (possible_states->length != states->possible_states_size) {
+		return -EINVAL;
+	}
+
+	rc = pldm_msgbuf_init_errno(
+		buf,
+		PLDM_PLATFORM_STATE_SENSOR_POSSIBLE_STATES_MIN_LENGTH +
+			states->possible_states_size,
+		data, *data_len);
+	if (rc) {
+		return rc;
+	}
+
+	pldm_msgbuf_insert(buf, states->state_set_id);
+	pldm_msgbuf_insert(buf, states->possible_states_size);
+
+	rc = pldm_msgbuf_insert_array(buf, states->possible_states_size,
+				      possible_states->ptr,
+				      possible_states->length);
+	if (rc) {
+		return pldm_msgbuf_discard(buf, rc);
+	}
+
+	return pldm_msgbuf_complete_used(buf, *data_len, data_len);
+}
+
 LIBPLDM_ABI_STABLE
 int encode_get_numeric_effecter_value_req(uint8_t instance_id,
 					  uint16_t effecter_id,
@@ -4246,6 +4389,124 @@ pldm_platform_state_effecter_pdr_possible_states_iter_init(
 LIBPLDM_ABI_TESTING
 int decode_pldm_platform_state_effecter_pdr_possible_states_from_iter(
 	struct pldm_platform_state_effecter_pdr_possible_states_iter *iter,
+	bitfield8_t *state)
+{
+	PLDM_MSGBUF_RO_DEFINE_P(ctx);
+	int rc;
+
+	if (!iter || !state) {
+		return -EINVAL;
+	}
+
+	if (!iter->field.ptr) {
+		return -EINVAL;
+	}
+
+	rc = pldm_msgbuf_init_errno(ctx, 0, iter->field.ptr,
+				    iter->field.length);
+	if (rc) {
+		return rc;
+	}
+
+	pldm_msgbuf_extract(ctx, state->byte);
+	pldm_msgbuf_span_remaining(ctx, (const void **)&iter->field.ptr,
+				   &iter->field.length);
+
+	return pldm_msgbuf_complete_consumed(ctx);
+}
+
+LIBPLDM_ABI_TESTING
+struct pldm_platform_state_sensor_pdr_possible_states_iter
+pldm_platform_state_sensor_pdr_possible_states_iter_init(const void *pdr_data,
+							 size_t pdr_data_length,
+							 int *rc)
+{
+	struct pldm_platform_state_sensor_pdr_possible_states_iter iter = { 0 };
+	struct pldm_platform_state_sensor_pdr pdr;
+
+	/*
+	 * Decode the fixed portion to validate the buffer and obtain
+	 * compositeSensorCount. possible_states begins immediately after the
+	 * fixed portion, at offset PLDM_PLATFORM_STATE_SENSOR_PDR_MIN_LENGTH.
+	 */
+	*rc = decode_pldm_platform_state_sensor_pdr(pdr_data, pdr_data_length,
+						    &pdr);
+	if (*rc) {
+		return iter;
+	}
+
+	iter.field.ptr = (const uint8_t *)pdr_data +
+			 PLDM_PLATFORM_STATE_SENSOR_PDR_MIN_LENGTH;
+	iter.field.length =
+		pdr_data_length - PLDM_PLATFORM_STATE_SENSOR_PDR_MIN_LENGTH;
+	iter.total_count = pdr.composite_sensor_count;
+	iter.current_index = 0;
+	return iter;
+}
+
+LIBPLDM_ABI_TESTING
+int decode_pldm_platform_state_sensor_pdr_possible_states_from_iter(
+	struct pldm_platform_state_sensor_pdr_possible_states_iter *iter,
+	struct pldm_platform_state_sensor_possible_states *states)
+{
+	PLDM_MSGBUF_RO_DEFINE_P(ctx);
+	int rc;
+
+	if (!iter || !iter->field.ptr || !states) {
+		return -EINVAL;
+	}
+
+	rc = pldm_msgbuf_init_errno(ctx, 0, iter->field.ptr,
+				    iter->field.length);
+	if (rc) {
+		return rc;
+	}
+
+	pldm_msgbuf_extract(ctx, states->state_set_id);
+	rc = pldm_msgbuf_extract(ctx, states->possible_states_size);
+	if (rc) {
+		return pldm_msgbuf_discard(ctx, rc);
+	}
+
+	rc = pldm_msgbuf_span_required(
+		ctx, states->possible_states_size,
+		(const void **)&iter->current_states.ptr);
+	if (rc) {
+		return pldm_msgbuf_discard(ctx, rc);
+	}
+
+	iter->current_states.length = states->possible_states_size;
+	pldm_msgbuf_span_remaining(ctx, (const void **)&iter->field.ptr,
+				   &iter->field.length);
+
+	return pldm_msgbuf_complete_consumed(ctx);
+}
+
+LIBPLDM_ABI_TESTING
+struct pldm_platform_state_sensor_pdr_states_iter
+pldm_platform_state_sensor_pdr_states_iter_init(
+	const struct pldm_platform_state_sensor_pdr_possible_states_iter
+		*outer_iter,
+	int *rc)
+{
+	struct pldm_platform_state_sensor_pdr_states_iter iter = { 0 };
+
+	if (!outer_iter || !outer_iter->current_states.ptr) {
+		*rc = -EINVAL;
+		return iter;
+	}
+
+	iter.field.ptr = outer_iter->current_states.ptr;
+	iter.field.length = outer_iter->current_states.length;
+	iter.total_count = outer_iter->current_states.length;
+	iter.current_index = 0;
+	*rc = 0;
+	return iter;
+}
+
+LIBPLDM_ABI_TESTING
+int decode_pldm_platform_state_sensor_pdr_states_from_iter(
+	struct pldm_platform_state_sensor_pdr_states_iter *iter,
 	bitfield8_t *state)
 {
 	PLDM_MSGBUF_RO_DEFINE_P(ctx);
