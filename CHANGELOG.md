@@ -19,6 +19,14 @@ Change categories:
 
 ### Added
 
+- dsp: platform: Add State Sensor PDR APIs (DSP0248 v1.3.0)
+
+  - `encode_pldm_platform_state_sensor_pdr()`
+  - `encode_pldm_platform_state_sensor_possible_states()`
+  - `decode_pldm_platform_state_sensor_pdr()`
+  - `foreach_pldm_platform_state_sensor_pdr_possible_states()`
+  - `foreach_pldm_platform_state_sensor_pdr_states()`
+
 - dsp: pdr: Add correctly spelled containment types
 
   - `PLDM_ENTITY_ASSOCIATION_PHYSICAL`

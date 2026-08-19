@@ -750,9 +750,95 @@ static int
     return 0;
 }
 
+static int fuzz_decode_pldm_platform_state_sensor_pdr(const uint8_t* data,
+                                                      size_t size)
+{
+    struct pldm_platform_state_sensor_pdr pdr;
+
+    decode_pldm_platform_state_sensor_pdr(data, size, &pdr);
+
+    return 0;
+}
+
+static int fuzz_encode_pldm_platform_state_sensor_pdr(const uint8_t* data,
+                                                      size_t size)
+{
+    struct pldm_platform_state_sensor_pdr pdr = {0};
+    PLDM_MSGBUF_RO_DEFINE_P(buf);
+    uint8_t out[PLDM_PLATFORM_STATE_SENSOR_PDR_MIN_LENGTH];
+    size_t out_len = sizeof(out);
+    int rc;
+
+    rc = pldm_msgbuf_init_errno(buf, 0, data, size);
+    if (rc)
+    {
+        return -1;
+    }
+
+    pldm_msgbuf_extract(buf, pdr.hdr.length);
+    pldm_msgbuf_extract(buf, pdr.composite_sensor_count);
+
+    rc = pldm_msgbuf_complete(buf);
+    if (rc)
+    {
+        return -1;
+    }
+
+    pdr.hdr.type = PLDM_STATE_SENSOR_PDR;
+    encode_pldm_platform_state_sensor_pdr(&pdr, out, &out_len);
+
+    return 0;
+}
+
+static int
+    fuzz_encode_pldm_platform_state_sensor_possible_states(const uint8_t* data,
+                                                           size_t size)
+{
+    struct pldm_platform_state_sensor_possible_states states = {0};
+    struct variable_field possible_states = {0};
+    PLDM_MSGBUF_RO_DEFINE_P(buf);
+    uint8_t
+        out[UINT8_MAX + PLDM_PLATFORM_STATE_SENSOR_POSSIBLE_STATES_MIN_LENGTH];
+    size_t out_len = sizeof(out);
+    const void* bits;
+    size_t avail;
+    int rc;
+
+    rc = pldm_msgbuf_init_errno(buf, 0, data, size);
+    if (rc)
+    {
+        return -1;
+    }
+
+    pldm_msgbuf_extract(buf, states.state_set_id);
+    pldm_msgbuf_extract(buf, states.possible_states_size);
+    pldm_msgbuf_span_remaining(buf, &bits, &avail);
+
+    rc = pldm_msgbuf_complete(buf);
+    if (rc)
+    {
+        return -1;
+    }
+
+    if (states.possible_states_size > avail)
+    {
+        states.possible_states_size %= avail + 1;
+    }
+    possible_states.ptr = bits;
+    possible_states.length = states.possible_states_size;
+
+    encode_pldm_platform_state_sensor_possible_states(&states, &possible_states,
+                                                      out, &out_len);
+
+    return 0;
+}
+
 static int (*const fuzz_tests[])(const uint8_t*, size_t) = {
     fuzz_decode_pldm_firmware_update_package,
     fuzz_decode_pldm_platform_effecter_auxiliary_names_pdr,
+    fuzz_decode_pldm_platform_state_sensor_pdr,
+    fuzz_encode_pldm_platform_state_sensor_pdr,
+    fuzz_encode_pldm_platform_state_sensor_possible_states,
     fuzz_get_fru_record_by_option,
     fuzz_pldm_entity_association_pdr_extract,
     fuzz_pldm_pdr_add,
