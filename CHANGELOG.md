@@ -26,6 +26,7 @@ Change categories:
 
 - dsp: platform: Add iterators for effecter auxiliary names
 - dsp: platform: Add SetNumericEffecterEnable related APIs
+- dsp: platform: Add request and response codecs for SetStateEffecterEnables
 
 ### Changed
 
