@@ -74,6 +74,709 @@ TEST(StateEffecterPdr, testReasonableInvocations)
     EXPECT_EQ(actual_size, sizeof(effecter) - sizeof(effecter.possible_states));
 }
 
+#if HAVE_LIBPLDM_API_TESTING
+static int encodeSingleComponentRequest(uint16_t effecterId,
+                                        uint8_t operationalState,
+                                        uint8_t eventMsgEnable)
+{
+    pldm_platform_set_state_effecter_enables_req req{};
+    req.effecter_id = effecterId;
+    req.composite_effecter_count = 1;
+    req.op_fields[0] = {operationalState, eventMsgEnable};
+
+    PLDM_MSG_DEFINE_P(request,
+                      PLDM_PLATFORM_SET_STATE_EFFECTER_ENABLES_REQ_MIN_BYTES);
+    size_t payloadLength =
+        PLDM_PLATFORM_SET_STATE_EFFECTER_ENABLES_REQ_MIN_BYTES;
+
+    return encode_pldm_platform_set_state_effecter_enables_req(0, &req, request,
+                                                               &payloadLength);
+}
+#endif
+
+#if HAVE_LIBPLDM_API_TESTING
+static int
+    decodeRequestPayload(const uint8_t* payload, size_t payloadSize,
+                         size_t decodeLength,
+                         pldm_platform_set_state_effecter_enables_req* req)
+{
+    // One byte more than the largest valid request, to allow trailing data
+    PLDM_MSG_DEFINE_P(
+        request, PLDM_PLATFORM_SET_STATE_EFFECTER_ENABLES_REQ_MAX_BYTES + 1);
+    std::memset(request->payload, 0,
+                PLDM_PLATFORM_SET_STATE_EFFECTER_ENABLES_REQ_MAX_BYTES + 1);
+    std::memcpy(request->payload, payload, payloadSize);
+
+    return decode_pldm_platform_set_state_effecter_enables_req(
+        request, decodeLength, req);
+}
+#endif
+
+#if HAVE_LIBPLDM_API_TESTING
+TEST(SetStateEffecterEnables, testGoodEncodeRequest)
+{
+    pldm_platform_set_state_effecter_enables_req req{};
+    req.effecter_id = 0x1234;
+    req.composite_effecter_count = 3;
+    req.op_fields[0] = {PLDM_PLATFORM_SET_STATE_EFFECTER_ENABLES_ENABLED,
+                        PLDM_PLATFORM_SET_STATE_EFFECTER_ENABLES_ENABLE_EVENTS};
+    req.op_fields[1] = {
+        PLDM_PLATFORM_SET_STATE_EFFECTER_ENABLES_DISABLED,
+        PLDM_PLATFORM_SET_STATE_EFFECTER_ENABLES_DISABLE_EVENTS};
+    req.op_fields[2] = {PLDM_PLATFORM_SET_STATE_EFFECTER_ENABLES_UNAVAILABLE,
+                        PLDM_PLATFORM_SET_STATE_EFFECTER_ENABLES_NO_CHANGE};
+
+    PLDM_MSG_DEFINE_P(request,
+                      PLDM_PLATFORM_SET_STATE_EFFECTER_ENABLES_REQ_MAX_BYTES);
+    constexpr uint8_t instanceId = 0x0A;
+    size_t payloadLength =
+        PLDM_PLATFORM_SET_STATE_EFFECTER_ENABLES_REQ_MAX_BYTES;
+
+    auto rc = encode_pldm_platform_set_state_effecter_enables_req(
+        instanceId, &req, request, &payloadLength);
+    ASSERT_EQ(rc, 0);
+
+    // effecterID (0x1234 little-endian), compositeEffecterCount, then one
+    // {effecterOperationalState, eventMsgEnable} pair per component
+    constexpr auto expectedPayload =
+        std::to_array<uint8_t>({0x34, 0x12, 3, 0, 0, 2, 1, 3, 0xff});
+    ASSERT_EQ(payloadLength, expectedPayload.size());
+    EXPECT_EQ(request->hdr.command, PLDM_SET_STATE_EFFECTER_ENABLES);
+    EXPECT_EQ(request->hdr.type, PLDM_PLATFORM);
+    EXPECT_EQ(request->hdr.request, 1);
+    EXPECT_EQ(request->hdr.datagram, 0);
+    EXPECT_EQ(request->hdr.instance_id, instanceId);
+    EXPECT_EQ(std::memcmp(request->payload, expectedPayload.data(),
+                          expectedPayload.size()),
+              0);
+}
+#endif
+
+#if HAVE_LIBPLDM_API_TESTING
+TEST(SetStateEffecterEnables, testGoodEncodeRequestMinimumComponentCount)
+{
+    pldm_platform_set_state_effecter_enables_req req{};
+    req.effecter_id = 1;
+    req.composite_effecter_count = 1;
+
+    PLDM_MSG_DEFINE_P(request,
+                      PLDM_PLATFORM_SET_STATE_EFFECTER_ENABLES_REQ_MIN_BYTES);
+    size_t payloadLength =
+        PLDM_PLATFORM_SET_STATE_EFFECTER_ENABLES_REQ_MIN_BYTES;
+
+    auto rc = encode_pldm_platform_set_state_effecter_enables_req(
+        0, &req, request, &payloadLength);
+    ASSERT_EQ(rc, 0);
+    EXPECT_EQ(payloadLength,
+              PLDM_PLATFORM_SET_STATE_EFFECTER_ENABLES_REQ_MIN_BYTES);
+}
+#endif
+
+#if HAVE_LIBPLDM_API_TESTING
+TEST(SetStateEffecterEnables, testGoodEncodeRequestMaximumComponentCount)
+{
+    pldm_platform_set_state_effecter_enables_req req{};
+    req.effecter_id = 1;
+    req.composite_effecter_count =
+        PLDM_PLATFORM_SET_STATE_EFFECTER_ENABLES_MAX_COUNT;
+
+    PLDM_MSG_DEFINE_P(request,
+                      PLDM_PLATFORM_SET_STATE_EFFECTER_ENABLES_REQ_MAX_BYTES);
+    size_t payloadLength =
+        PLDM_PLATFORM_SET_STATE_EFFECTER_ENABLES_REQ_MAX_BYTES;
+
+    auto rc = encode_pldm_platform_set_state_effecter_enables_req(
+        0, &req, request, &payloadLength);
+    ASSERT_EQ(rc, 0);
+    EXPECT_EQ(payloadLength,
+              PLDM_PLATFORM_SET_STATE_EFFECTER_ENABLES_REQ_MAX_BYTES);
+}
+#endif
+
+#if HAVE_LIBPLDM_API_TESTING
+TEST(SetStateEffecterEnables, testGoodEncodeRequestIgnoresUnusedOpFields)
+{
+    pldm_platform_set_state_effecter_enables_req req{};
+    req.effecter_id = 1;
+    req.composite_effecter_count = 1;
+    // Reserved values beyond compositeEffecterCount are neither validated nor
+    // encoded
+    req.op_fields[PLDM_PLATFORM_SET_STATE_EFFECTER_ENABLES_MAX_COUNT - 1] = {
+        UINT8_MAX, UINT8_MAX - 1};
+
+    PLDM_MSG_DEFINE_P(request,
+                      PLDM_PLATFORM_SET_STATE_EFFECTER_ENABLES_REQ_MIN_BYTES);
+    size_t payloadLength =
+        PLDM_PLATFORM_SET_STATE_EFFECTER_ENABLES_REQ_MIN_BYTES;
+
+    auto rc = encode_pldm_platform_set_state_effecter_enables_req(
+        0, &req, request, &payloadLength);
+    ASSERT_EQ(rc, 0);
+    EXPECT_EQ(payloadLength,
+              PLDM_PLATFORM_SET_STATE_EFFECTER_ENABLES_REQ_MIN_BYTES);
+}
+#endif
+
+#if HAVE_LIBPLDM_API_TESTING
+TEST(SetStateEffecterEnables, testGoodEncodeRequestOperationalStates)
+{
+    constexpr uint16_t effecterId = 1;
+    constexpr uint8_t events =
+        PLDM_PLATFORM_SET_STATE_EFFECTER_ENABLES_NO_CHANGE;
+
+    EXPECT_EQ(encodeSingleComponentRequest(
+                  effecterId, PLDM_PLATFORM_SET_STATE_EFFECTER_ENABLES_ENABLED,
+                  events),
+              0);
+    EXPECT_EQ(encodeSingleComponentRequest(
+                  effecterId, PLDM_PLATFORM_SET_STATE_EFFECTER_ENABLES_DISABLED,
+                  events),
+              0);
+    EXPECT_EQ(encodeSingleComponentRequest(
+                  effecterId,
+                  PLDM_PLATFORM_SET_STATE_EFFECTER_ENABLES_UNAVAILABLE, events),
+              0);
+}
+#endif
+
+#if HAVE_LIBPLDM_API_TESTING
+TEST(SetStateEffecterEnables, testBadEncodeRequestOperationalStates)
+{
+    constexpr uint16_t effecterId = 1;
+    constexpr uint8_t events =
+        PLDM_PLATFORM_SET_STATE_EFFECTER_ENABLES_NO_CHANGE;
+    // A GetStateEffecterStates value that is not valid for this command
+    constexpr uint8_t enabledNoUpdatePending = 1;
+
+    EXPECT_EQ(encodeSingleComponentRequest(effecterId, enabledNoUpdatePending,
+                                           events),
+              -EINVAL);
+    EXPECT_EQ(encodeSingleComponentRequest(
+                  effecterId,
+                  PLDM_PLATFORM_SET_STATE_EFFECTER_ENABLES_UNAVAILABLE + 1,
+                  events),
+              -EINVAL);
+    EXPECT_EQ(encodeSingleComponentRequest(effecterId, UINT8_MAX, events),
+              -EINVAL);
+}
+#endif
+
+#if HAVE_LIBPLDM_API_TESTING
+TEST(SetStateEffecterEnables, testGoodEncodeRequestEventMsgEnableValues)
+{
+    constexpr uint16_t effecterId = 1;
+    constexpr uint8_t state = PLDM_PLATFORM_SET_STATE_EFFECTER_ENABLES_ENABLED;
+
+    EXPECT_EQ(encodeSingleComponentRequest(
+                  effecterId, state,
+                  PLDM_PLATFORM_SET_STATE_EFFECTER_ENABLES_ENABLE_EVENTS),
+              0);
+    EXPECT_EQ(encodeSingleComponentRequest(
+                  effecterId, state,
+                  PLDM_PLATFORM_SET_STATE_EFFECTER_ENABLES_DISABLE_EVENTS),
+              0);
+    EXPECT_EQ(encodeSingleComponentRequest(
+                  effecterId, state,
+                  PLDM_PLATFORM_SET_STATE_EFFECTER_ENABLES_NO_CHANGE),
+              0);
+}
+#endif
+
+#if HAVE_LIBPLDM_API_TESTING
+TEST(SetStateEffecterEnables, testBadEncodeRequestEventMsgEnableValues)
+{
+    constexpr uint16_t effecterId = 1;
+    constexpr uint8_t state = PLDM_PLATFORM_SET_STATE_EFFECTER_ENABLES_ENABLED;
+
+    EXPECT_EQ(encodeSingleComponentRequest(
+                  effecterId, state,
+                  PLDM_PLATFORM_SET_STATE_EFFECTER_ENABLES_DISABLE_EVENTS + 1),
+              -EINVAL);
+    EXPECT_EQ(encodeSingleComponentRequest(
+                  effecterId, state,
+                  PLDM_PLATFORM_SET_STATE_EFFECTER_ENABLES_NO_CHANGE - 1),
+              -EINVAL);
+}
+#endif
+
+#if HAVE_LIBPLDM_API_TESTING
+TEST(SetStateEffecterEnables, testGoodEncodeRequestEffecterIdBoundaries)
+{
+    constexpr uint8_t state = PLDM_PLATFORM_SET_STATE_EFFECTER_ENABLES_ENABLED;
+    constexpr uint8_t events =
+        PLDM_PLATFORM_SET_STATE_EFFECTER_ENABLES_NO_CHANGE;
+
+    EXPECT_EQ(encodeSingleComponentRequest(1, state, events), 0);
+    EXPECT_EQ(encodeSingleComponentRequest(PLDM_INVALID_EFFECTER_ID - 1, state,
+                                           events),
+              0);
+}
+#endif
+
+#if HAVE_LIBPLDM_API_TESTING
+TEST(SetStateEffecterEnables, testBadEncodeRequestReservedEffecterIds)
+{
+    constexpr uint8_t state = PLDM_PLATFORM_SET_STATE_EFFECTER_ENABLES_ENABLED;
+    constexpr uint8_t events =
+        PLDM_PLATFORM_SET_STATE_EFFECTER_ENABLES_NO_CHANGE;
+
+    EXPECT_EQ(encodeSingleComponentRequest(0, state, events), -EINVAL);
+    EXPECT_EQ(
+        encodeSingleComponentRequest(PLDM_INVALID_EFFECTER_ID, state, events),
+        -EINVAL);
+}
+#endif
+
+#if HAVE_LIBPLDM_API_TESTING
+TEST(SetStateEffecterEnables, testBadEncodeRequestInvalidComponentCount)
+{
+    pldm_platform_set_state_effecter_enables_req req{};
+    req.effecter_id = 1;
+
+    PLDM_MSG_DEFINE_P(request,
+                      PLDM_PLATFORM_SET_STATE_EFFECTER_ENABLES_REQ_MAX_BYTES);
+    size_t payloadLength =
+        PLDM_PLATFORM_SET_STATE_EFFECTER_ENABLES_REQ_MAX_BYTES;
+
+    req.composite_effecter_count = 0;
+    EXPECT_EQ(encode_pldm_platform_set_state_effecter_enables_req(
+                  0, &req, request, &payloadLength),
+              -EINVAL);
+
+    req.composite_effecter_count =
+        PLDM_PLATFORM_SET_STATE_EFFECTER_ENABLES_MAX_COUNT + 1;
+    EXPECT_EQ(encode_pldm_platform_set_state_effecter_enables_req(
+                  0, &req, request, &payloadLength),
+              -EINVAL);
+
+    req.composite_effecter_count = UINT8_MAX;
+    EXPECT_EQ(encode_pldm_platform_set_state_effecter_enables_req(
+                  0, &req, request, &payloadLength),
+              -EINVAL);
+}
+#endif
+
+#if HAVE_LIBPLDM_API_TESTING
+TEST(SetStateEffecterEnables, testBadEncodeRequestPayloadTooShort)
+{
+    pldm_platform_set_state_effecter_enables_req req{};
+    req.effecter_id = 1;
+    req.composite_effecter_count =
+        PLDM_PLATFORM_SET_STATE_EFFECTER_ENABLES_MAX_COUNT;
+
+    PLDM_MSG_DEFINE_P(request,
+                      PLDM_PLATFORM_SET_STATE_EFFECTER_ENABLES_REQ_MAX_BYTES);
+
+    // One byte short of the encoded length
+    size_t payloadLength =
+        PLDM_PLATFORM_SET_STATE_EFFECTER_ENABLES_REQ_MAX_BYTES - 1;
+    EXPECT_EQ(encode_pldm_platform_set_state_effecter_enables_req(
+                  0, &req, request, &payloadLength),
+              -EOVERFLOW);
+
+    // Too short for even the smallest request
+    payloadLength = PLDM_PLATFORM_SET_STATE_EFFECTER_ENABLES_REQ_MIN_BYTES - 1;
+    EXPECT_EQ(encode_pldm_platform_set_state_effecter_enables_req(
+                  0, &req, request, &payloadLength),
+              -EOVERFLOW);
+}
+#endif
+
+#if HAVE_LIBPLDM_API_TESTING
+TEST(SetStateEffecterEnables, testGoodEncodeRequestMaximumInstanceId)
+{
+    pldm_platform_set_state_effecter_enables_req req{};
+    req.effecter_id = 1;
+    req.composite_effecter_count = 1;
+
+    PLDM_MSG_DEFINE_P(request,
+                      PLDM_PLATFORM_SET_STATE_EFFECTER_ENABLES_REQ_MIN_BYTES);
+    size_t payloadLength =
+        PLDM_PLATFORM_SET_STATE_EFFECTER_ENABLES_REQ_MIN_BYTES;
+
+    auto rc = encode_pldm_platform_set_state_effecter_enables_req(
+        PLDM_INSTANCE_MAX, &req, request, &payloadLength);
+    ASSERT_EQ(rc, 0);
+    EXPECT_EQ(request->hdr.instance_id, PLDM_INSTANCE_MAX);
+}
+#endif
+
+#if HAVE_LIBPLDM_API_TESTING
+TEST(SetStateEffecterEnables, testBadEncodeRequestInstanceIdTooLarge)
+{
+    pldm_platform_set_state_effecter_enables_req req{};
+    req.effecter_id = 1;
+    req.composite_effecter_count = 1;
+
+    PLDM_MSG_DEFINE_P(request,
+                      PLDM_PLATFORM_SET_STATE_EFFECTER_ENABLES_REQ_MIN_BYTES);
+    size_t payloadLength =
+        PLDM_PLATFORM_SET_STATE_EFFECTER_ENABLES_REQ_MIN_BYTES;
+
+    EXPECT_EQ(encode_pldm_platform_set_state_effecter_enables_req(
+                  PLDM_INSTANCE_MAX + 1, &req, request, &payloadLength),
+              -EINVAL);
+}
+#endif
+
+#if HAVE_LIBPLDM_API_TESTING
+TEST(SetStateEffecterEnables, testBadEncodeRequestNullArguments)
+{
+    pldm_platform_set_state_effecter_enables_req req{};
+    req.effecter_id = 1;
+    req.composite_effecter_count = 1;
+
+    PLDM_MSG_DEFINE_P(request,
+                      PLDM_PLATFORM_SET_STATE_EFFECTER_ENABLES_REQ_MIN_BYTES);
+    size_t payloadLength =
+        PLDM_PLATFORM_SET_STATE_EFFECTER_ENABLES_REQ_MIN_BYTES;
+
+    EXPECT_EQ(encode_pldm_platform_set_state_effecter_enables_req(
+                  0, nullptr, request, &payloadLength),
+              -EINVAL);
+    EXPECT_EQ(encode_pldm_platform_set_state_effecter_enables_req(
+                  0, &req, nullptr, &payloadLength),
+              -EINVAL);
+    EXPECT_EQ(encode_pldm_platform_set_state_effecter_enables_req(
+                  0, &req, request, nullptr),
+              -EINVAL);
+}
+#endif
+
+#if HAVE_LIBPLDM_API_TESTING
+TEST(SetStateEffecterEnables, testGoodDecodeRequest)
+{
+    // effecterID (0x1234 little-endian), compositeEffecterCount, then one
+    // {effecterOperationalState, eventMsgEnable} pair per component
+    constexpr auto payload =
+        std::to_array<uint8_t>({0x34, 0x12, 3, 0, 0, 2, 1, 3, 0xff});
+    pldm_platform_set_state_effecter_enables_req req{};
+
+    auto rc = decodeRequestPayload(payload.data(), payload.size(),
+                                   payload.size(), &req);
+    ASSERT_EQ(rc, 0);
+    EXPECT_EQ(req.effecter_id, 0x1234);
+    EXPECT_EQ(req.composite_effecter_count, 3);
+    EXPECT_EQ(req.op_fields[0].effecter_operational_state,
+              PLDM_PLATFORM_SET_STATE_EFFECTER_ENABLES_ENABLED);
+    EXPECT_EQ(req.op_fields[0].event_msg_enable,
+              PLDM_PLATFORM_SET_STATE_EFFECTER_ENABLES_ENABLE_EVENTS);
+    EXPECT_EQ(req.op_fields[1].effecter_operational_state,
+              PLDM_PLATFORM_SET_STATE_EFFECTER_ENABLES_DISABLED);
+    EXPECT_EQ(req.op_fields[1].event_msg_enable,
+              PLDM_PLATFORM_SET_STATE_EFFECTER_ENABLES_DISABLE_EVENTS);
+    EXPECT_EQ(req.op_fields[2].effecter_operational_state,
+              PLDM_PLATFORM_SET_STATE_EFFECTER_ENABLES_UNAVAILABLE);
+    EXPECT_EQ(req.op_fields[2].event_msg_enable,
+              PLDM_PLATFORM_SET_STATE_EFFECTER_ENABLES_NO_CHANGE);
+}
+#endif
+
+#if HAVE_LIBPLDM_API_TESTING
+TEST(SetStateEffecterEnables, testGoodDecodeRequestMaximumComponentCount)
+{
+    // Eight components, each {DISABLED, DISABLE_EVENTS}
+    constexpr auto payload = std::to_array<uint8_t>(
+        {0x01, 0x00, 8, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1});
+    static_assert(payload.size() ==
+                  PLDM_PLATFORM_SET_STATE_EFFECTER_ENABLES_REQ_MAX_BYTES);
+    pldm_platform_set_state_effecter_enables_req req{};
+
+    auto rc = decodeRequestPayload(payload.data(), payload.size(),
+                                   payload.size(), &req);
+    ASSERT_EQ(rc, 0);
+    EXPECT_EQ(req.composite_effecter_count,
+              PLDM_PLATFORM_SET_STATE_EFFECTER_ENABLES_MAX_COUNT);
+    EXPECT_EQ(
+        req.op_fields[PLDM_PLATFORM_SET_STATE_EFFECTER_ENABLES_MAX_COUNT - 1]
+            .effecter_operational_state,
+        PLDM_PLATFORM_SET_STATE_EFFECTER_ENABLES_DISABLED);
+    EXPECT_EQ(
+        req.op_fields[PLDM_PLATFORM_SET_STATE_EFFECTER_ENABLES_MAX_COUNT - 1]
+            .event_msg_enable,
+        PLDM_PLATFORM_SET_STATE_EFFECTER_ENABLES_DISABLE_EVENTS);
+}
+#endif
+
+#if HAVE_LIBPLDM_API_TESTING
+TEST(SetStateEffecterEnables, testGoodDecodeRequestReservedEffecterIds)
+{
+    // The effecter ID is deliberately not validated by the decoder, so that a
+    // responder can reply with INVALID_EFFECTER_ID
+    constexpr auto lowest = std::to_array<uint8_t>({0x00, 0x00, 1, 0, 0});
+    constexpr auto highest = std::to_array<uint8_t>({0xff, 0xff, 1, 0, 0});
+    pldm_platform_set_state_effecter_enables_req req{};
+
+    ASSERT_EQ(
+        decodeRequestPayload(lowest.data(), lowest.size(), lowest.size(), &req),
+        0);
+    EXPECT_EQ(req.effecter_id, 0);
+
+    ASSERT_EQ(decodeRequestPayload(highest.data(), highest.size(),
+                                   highest.size(), &req),
+              0);
+    EXPECT_EQ(req.effecter_id, PLDM_INVALID_EFFECTER_ID);
+}
+#endif
+
+#if HAVE_LIBPLDM_API_TESTING
+TEST(SetStateEffecterEnables, testBadDecodeRequestInvalidComponentCount)
+{
+    constexpr auto zeroComponents =
+        std::to_array<uint8_t>({0x01, 0x00, 0, 0, 0});
+    constexpr auto tooManyComponents =
+        std::to_array<uint8_t>({0x01, 0x00, 9, 0, 0});
+    pldm_platform_set_state_effecter_enables_req req{};
+
+    EXPECT_EQ(decodeRequestPayload(zeroComponents.data(), zeroComponents.size(),
+                                   zeroComponents.size(), &req),
+              -EPROTO);
+    EXPECT_EQ(decodeRequestPayload(tooManyComponents.data(),
+                                   tooManyComponents.size(),
+                                   tooManyComponents.size(), &req),
+              -EPROTO);
+}
+#endif
+
+#if HAVE_LIBPLDM_API_TESTING
+TEST(SetStateEffecterEnables, testBadDecodeRequestTruncatedPayload)
+{
+    constexpr auto payload =
+        std::to_array<uint8_t>({0x34, 0x12, 3, 0, 0, 2, 1, 3, 0xff});
+    pldm_platform_set_state_effecter_enables_req req{};
+
+    // Missing the last byte of the last component
+    EXPECT_EQ(decodeRequestPayload(payload.data(), payload.size(),
+                                   payload.size() - 1, &req),
+              -EOVERFLOW);
+    // Missing the opFields entirely
+    EXPECT_EQ(decodeRequestPayload(payload.data(), payload.size(), 3, &req),
+              -EOVERFLOW);
+    // Too short for the effecterID and compositeEffecterCount
+    EXPECT_EQ(decodeRequestPayload(payload.data(), payload.size(), 2, &req),
+              -EOVERFLOW);
+}
+#endif
+
+#if HAVE_LIBPLDM_API_TESTING
+TEST(SetStateEffecterEnables, testBadDecodeRequestTrailingData)
+{
+    constexpr auto payload =
+        std::to_array<uint8_t>({0x34, 0x12, 3, 0, 0, 2, 1, 3, 0xff});
+    pldm_platform_set_state_effecter_enables_req req{};
+
+    EXPECT_EQ(decodeRequestPayload(payload.data(), payload.size(),
+                                   payload.size() + 1, &req),
+              -EBADMSG);
+}
+#endif
+
+#if HAVE_LIBPLDM_API_TESTING
+TEST(SetStateEffecterEnables, testBadDecodeRequestReservedOperationalState)
+{
+    // enabled-noUpdatePending is a GetStateEffecterStates value that is not
+    // valid for this command
+    constexpr auto payload = std::to_array<uint8_t>({0x01, 0x00, 1, 1, 0});
+    pldm_platform_set_state_effecter_enables_req req{};
+
+    EXPECT_EQ(decodeRequestPayload(payload.data(), payload.size(),
+                                   payload.size(), &req),
+              -EPROTO);
+}
+#endif
+
+#if HAVE_LIBPLDM_API_TESTING
+TEST(SetStateEffecterEnables, testBadDecodeRequestReservedEventMsgEnable)
+{
+    constexpr auto payload = std::to_array<uint8_t>({0x01, 0x00, 1, 0, 2});
+    pldm_platform_set_state_effecter_enables_req req{};
+
+    EXPECT_EQ(decodeRequestPayload(payload.data(), payload.size(),
+                                   payload.size(), &req),
+              -EPROTO);
+}
+#endif
+
+#if HAVE_LIBPLDM_API_TESTING
+TEST(SetStateEffecterEnables, testBadDecodeRequestNullArguments)
+{
+    PLDM_MSG_DEFINE_P(request,
+                      PLDM_PLATFORM_SET_STATE_EFFECTER_ENABLES_REQ_MIN_BYTES);
+    pldm_platform_set_state_effecter_enables_req req{};
+
+    EXPECT_EQ(decode_pldm_platform_set_state_effecter_enables_req(
+                  nullptr,
+                  PLDM_PLATFORM_SET_STATE_EFFECTER_ENABLES_REQ_MIN_BYTES, &req),
+              -EINVAL);
+    EXPECT_EQ(decode_pldm_platform_set_state_effecter_enables_req(
+                  request,
+                  PLDM_PLATFORM_SET_STATE_EFFECTER_ENABLES_REQ_MIN_BYTES,
+                  nullptr),
+              -EINVAL);
+}
+#endif
+
+#if HAVE_LIBPLDM_API_TESTING
+TEST(SetStateEffecterEnables, testGoodEncodeResponse)
+{
+    PLDM_MSG_DEFINE_P(response,
+                      PLDM_PLATFORM_SET_STATE_EFFECTER_ENABLES_RESP_BYTES);
+    constexpr uint8_t instanceId = 0x0A;
+    size_t payloadLength = PLDM_PLATFORM_SET_STATE_EFFECTER_ENABLES_RESP_BYTES;
+
+    auto rc = encode_pldm_platform_set_state_effecter_enables_resp(
+        instanceId, PLDM_SUCCESS, response, &payloadLength);
+    ASSERT_EQ(rc, 0);
+    EXPECT_EQ(payloadLength,
+              PLDM_PLATFORM_SET_STATE_EFFECTER_ENABLES_RESP_BYTES);
+    EXPECT_EQ(response->hdr.command, PLDM_SET_STATE_EFFECTER_ENABLES);
+    EXPECT_EQ(response->hdr.type, PLDM_PLATFORM);
+    EXPECT_EQ(response->hdr.request, 0);
+    EXPECT_EQ(response->hdr.datagram, 0);
+    EXPECT_EQ(response->hdr.instance_id, instanceId);
+    EXPECT_EQ(response->payload[0], PLDM_SUCCESS);
+}
+#endif
+
+#if HAVE_LIBPLDM_API_TESTING
+TEST(SetStateEffecterEnables, testGoodEncodeResponseErrorCompletionCode)
+{
+    PLDM_MSG_DEFINE_P(response,
+                      PLDM_PLATFORM_SET_STATE_EFFECTER_ENABLES_RESP_BYTES);
+    size_t payloadLength = PLDM_PLATFORM_SET_STATE_EFFECTER_ENABLES_RESP_BYTES;
+
+    auto rc = encode_pldm_platform_set_state_effecter_enables_resp(
+        0, PLDM_PLATFORM_INVALID_EFFECTER_ID, response, &payloadLength);
+    ASSERT_EQ(rc, 0);
+    EXPECT_EQ(response->payload[0], PLDM_PLATFORM_INVALID_EFFECTER_ID);
+}
+#endif
+
+#if HAVE_LIBPLDM_API_TESTING
+TEST(SetStateEffecterEnables, testBadEncodeResponseNullArguments)
+{
+    PLDM_MSG_DEFINE_P(response,
+                      PLDM_PLATFORM_SET_STATE_EFFECTER_ENABLES_RESP_BYTES);
+    size_t payloadLength = PLDM_PLATFORM_SET_STATE_EFFECTER_ENABLES_RESP_BYTES;
+
+    EXPECT_EQ(encode_pldm_platform_set_state_effecter_enables_resp(
+                  0, PLDM_SUCCESS, nullptr, &payloadLength),
+              -EINVAL);
+    EXPECT_EQ(encode_pldm_platform_set_state_effecter_enables_resp(
+                  0, PLDM_SUCCESS, response, nullptr),
+              -EINVAL);
+}
+#endif
+
+#if HAVE_LIBPLDM_API_TESTING
+TEST(SetStateEffecterEnables, testBadEncodeResponsePayloadTooShort)
+{
+    PLDM_MSG_DEFINE_P(response,
+                      PLDM_PLATFORM_SET_STATE_EFFECTER_ENABLES_RESP_BYTES);
+    size_t payloadLength =
+        PLDM_PLATFORM_SET_STATE_EFFECTER_ENABLES_RESP_BYTES - 1;
+
+    EXPECT_EQ(encode_pldm_platform_set_state_effecter_enables_resp(
+                  0, PLDM_SUCCESS, response, &payloadLength),
+              -EOVERFLOW);
+}
+#endif
+
+#if HAVE_LIBPLDM_API_TESTING
+TEST(SetStateEffecterEnables, testBadEncodeResponseInstanceIdTooLarge)
+{
+    PLDM_MSG_DEFINE_P(response,
+                      PLDM_PLATFORM_SET_STATE_EFFECTER_ENABLES_RESP_BYTES);
+    size_t payloadLength = PLDM_PLATFORM_SET_STATE_EFFECTER_ENABLES_RESP_BYTES;
+
+    EXPECT_EQ(
+        encode_pldm_platform_set_state_effecter_enables_resp(
+            PLDM_INSTANCE_MAX + 1, PLDM_SUCCESS, response, &payloadLength),
+        -EINVAL);
+}
+#endif
+
+#if HAVE_LIBPLDM_API_TESTING
+TEST(SetStateEffecterEnables, testGoodDecodeResponse)
+{
+    PLDM_MSG_DEFINE_P(response,
+                      PLDM_PLATFORM_SET_STATE_EFFECTER_ENABLES_RESP_BYTES);
+    response->payload[0] = PLDM_SUCCESS;
+    uint8_t completionCode = UINT8_MAX;
+
+    auto rc = decode_pldm_platform_set_state_effecter_enables_resp(
+        response, PLDM_PLATFORM_SET_STATE_EFFECTER_ENABLES_RESP_BYTES,
+        &completionCode);
+    ASSERT_EQ(rc, 0);
+    EXPECT_EQ(completionCode, PLDM_SUCCESS);
+}
+#endif
+
+#if HAVE_LIBPLDM_API_TESTING
+TEST(SetStateEffecterEnables, testGoodDecodeResponseErrorCompletionCode)
+{
+    PLDM_MSG_DEFINE_P(response,
+                      PLDM_PLATFORM_SET_STATE_EFFECTER_ENABLES_RESP_BYTES);
+    response->payload[0] = PLDM_PLATFORM_INVALID_EFFECTER_ID;
+    uint8_t completionCode = PLDM_SUCCESS;
+
+    // A nonzero completion code is a successfully decoded response
+    auto rc = decode_pldm_platform_set_state_effecter_enables_resp(
+        response, PLDM_PLATFORM_SET_STATE_EFFECTER_ENABLES_RESP_BYTES,
+        &completionCode);
+    ASSERT_EQ(rc, 0);
+    EXPECT_EQ(completionCode, PLDM_PLATFORM_INVALID_EFFECTER_ID);
+}
+#endif
+
+#if HAVE_LIBPLDM_API_TESTING
+TEST(SetStateEffecterEnables, testBadDecodeResponseTruncatedPayload)
+{
+    PLDM_MSG_DEFINE_P(response,
+                      PLDM_PLATFORM_SET_STATE_EFFECTER_ENABLES_RESP_BYTES);
+    uint8_t completionCode = 0;
+
+    EXPECT_EQ(decode_pldm_platform_set_state_effecter_enables_resp(
+                  response,
+                  PLDM_PLATFORM_SET_STATE_EFFECTER_ENABLES_RESP_BYTES - 1,
+                  &completionCode),
+              -EOVERFLOW);
+}
+#endif
+
+#if HAVE_LIBPLDM_API_TESTING
+TEST(SetStateEffecterEnables, testBadDecodeResponseTrailingData)
+{
+    PLDM_MSG_DEFINE_P(response,
+                      PLDM_PLATFORM_SET_STATE_EFFECTER_ENABLES_RESP_BYTES + 1);
+    uint8_t completionCode = 0;
+
+    EXPECT_EQ(decode_pldm_platform_set_state_effecter_enables_resp(
+                  response,
+                  PLDM_PLATFORM_SET_STATE_EFFECTER_ENABLES_RESP_BYTES + 1,
+                  &completionCode),
+              -EBADMSG);
+}
+#endif
+
+#if HAVE_LIBPLDM_API_TESTING
+TEST(SetStateEffecterEnables, testBadDecodeResponseNullArguments)
+{
+    PLDM_MSG_DEFINE_P(response,
+                      PLDM_PLATFORM_SET_STATE_EFFECTER_ENABLES_RESP_BYTES);
+    uint8_t completionCode = 0;
+
+    EXPECT_EQ(decode_pldm_platform_set_state_effecter_enables_resp(
+                  nullptr, PLDM_PLATFORM_SET_STATE_EFFECTER_ENABLES_RESP_BYTES,
+                  &completionCode),
+              -EINVAL);
+    EXPECT_EQ(decode_pldm_platform_set_state_effecter_enables_resp(
+                  response, PLDM_PLATFORM_SET_STATE_EFFECTER_ENABLES_RESP_BYTES,
+                  nullptr),
+              -EINVAL);
+}
+#endif
+
 TEST(SetStateEffecterStates, testEncodeResponse)
 {
     std::array<uint8_t,
