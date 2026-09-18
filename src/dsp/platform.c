@@ -173,6 +173,232 @@ int encode_state_sensor_pdr(
 	return PLDM_SUCCESS;
 }
 
+LIBPLDM_CC_NONNULL
+static bool is_pldm_platform_set_state_effecter_enables_op_field_valid(
+	const struct pldm_platform_set_state_effecter_enables_op_field *op_field)
+{
+	switch (op_field->effecter_operational_state) {
+	case PLDM_PLATFORM_SET_STATE_EFFECTER_ENABLES_ENABLED:
+	case PLDM_PLATFORM_SET_STATE_EFFECTER_ENABLES_DISABLED:
+	case PLDM_PLATFORM_SET_STATE_EFFECTER_ENABLES_UNAVAILABLE:
+		break;
+	default:
+		return false;
+	}
+
+	switch (op_field->event_msg_enable) {
+	case PLDM_PLATFORM_SET_STATE_EFFECTER_ENABLES_ENABLE_EVENTS:
+	case PLDM_PLATFORM_SET_STATE_EFFECTER_ENABLES_DISABLE_EVENTS:
+	case PLDM_PLATFORM_SET_STATE_EFFECTER_ENABLES_NO_CHANGE:
+		break;
+	default:
+		return false;
+	}
+
+	return true;
+}
+
+LIBPLDM_CC_NONNULL
+static bool is_pldm_platform_set_state_effecter_enables_valid(
+	const struct pldm_platform_set_state_effecter_enables_req *req)
+{
+	if (!req->composite_effecter_count ||
+	    req->composite_effecter_count >
+		    PLDM_PLATFORM_SET_STATE_EFFECTER_ENABLES_MAX_COUNT) {
+		return false;
+	}
+
+	for (size_t index = 0; index < req->composite_effecter_count; ++index) {
+		if (!is_pldm_platform_set_state_effecter_enables_op_field_valid(
+			    &req->op_fields[index])) {
+			return false;
+		}
+	}
+
+	return true;
+}
+
+LIBPLDM_CC_NONNULL
+static int encode_pldm_platform_set_state_effecter_enables_op_field(
+	struct pldm_msgbuf_rw *buf,
+	const struct pldm_platform_set_state_effecter_enables_op_field *op_field)
+{
+	int rc;
+
+	rc = pldm_msgbuf_insert(buf, op_field->effecter_operational_state);
+	if (rc) {
+		return rc;
+	}
+
+	return pldm_msgbuf_insert(buf, op_field->event_msg_enable);
+}
+
+LIBPLDM_CC_NONNULL
+static int decode_pldm_platform_set_state_effecter_enables_op_field(
+	struct pldm_msgbuf_ro *buf,
+	struct pldm_platform_set_state_effecter_enables_op_field *op_field)
+{
+	int rc;
+
+	rc = pldm_msgbuf_extract(buf, op_field->effecter_operational_state);
+	if (rc) {
+		return rc;
+	}
+
+	return pldm_msgbuf_extract(buf, op_field->event_msg_enable);
+}
+
+LIBPLDM_ABI_TESTING
+int encode_pldm_platform_set_state_effecter_enables_req(
+	uint8_t instance_id,
+	const struct pldm_platform_set_state_effecter_enables_req *req,
+	struct pldm_msg *msg, size_t *payload_length)
+{
+	PLDM_MSGBUF_RW_DEFINE_P(buf);
+	int rc;
+
+	if (!req || !msg || !payload_length || !req->effecter_id ||
+	    req->effecter_id == UINT16_MAX ||
+	    !is_pldm_platform_set_state_effecter_enables_valid(req)) {
+		return -EINVAL;
+	}
+
+	struct pldm_header_info header = {
+		.msg_type = PLDM_REQUEST,
+		.instance = instance_id,
+		.pldm_type = PLDM_PLATFORM,
+		.command = PLDM_SET_STATE_EFFECTER_ENABLES,
+	};
+	rc = pack_pldm_header_errno(&header, &msg->hdr);
+	if (rc) {
+		return rc;
+	}
+
+	rc = pldm_msgbuf_init_errno(
+		buf, PLDM_PLATFORM_SET_STATE_EFFECTER_ENABLES_REQ_MIN_BYTES,
+		msg->payload, *payload_length);
+	if (rc) {
+		return rc;
+	}
+
+	pldm_msgbuf_insert(buf, req->effecter_id);
+	pldm_msgbuf_insert(buf, req->composite_effecter_count);
+	for (size_t index = 0; index < req->composite_effecter_count; ++index) {
+		rc = encode_pldm_platform_set_state_effecter_enables_op_field(
+			buf, &req->op_fields[index]);
+		if (rc) {
+			return pldm_msgbuf_discard(buf, rc);
+		}
+	}
+
+	return pldm_msgbuf_complete_used(buf, *payload_length, payload_length);
+}
+
+LIBPLDM_ABI_TESTING
+int decode_pldm_platform_set_state_effecter_enables_req(
+	const struct pldm_msg *msg, size_t payload_length,
+	struct pldm_platform_set_state_effecter_enables_req *req)
+{
+	PLDM_MSGBUF_RO_DEFINE_P(buf);
+	int rc;
+
+	if (!msg || !req) {
+		return -EINVAL;
+	}
+
+	rc = pldm_msgbuf_init_errno(buf, 3, msg->payload, payload_length);
+	if (rc) {
+		return rc;
+	}
+
+	pldm_msgbuf_extract(buf, req->effecter_id);
+	rc = pldm_msgbuf_extract(buf, req->composite_effecter_count);
+	if (rc) {
+		return pldm_msgbuf_discard(buf, rc);
+	}
+	if (!req->composite_effecter_count ||
+	    req->composite_effecter_count >
+		    PLDM_PLATFORM_SET_STATE_EFFECTER_ENABLES_MAX_COUNT) {
+		return pldm_msgbuf_discard(buf, -EPROTO);
+	}
+
+	for (size_t index = 0; index < req->composite_effecter_count; ++index) {
+		rc = decode_pldm_platform_set_state_effecter_enables_op_field(
+			buf, &req->op_fields[index]);
+		if (rc) {
+			return pldm_msgbuf_discard(buf, rc);
+		}
+	}
+
+	rc = pldm_msgbuf_complete_consumed(buf);
+	if (rc) {
+		return rc;
+	}
+
+	if (!is_pldm_platform_set_state_effecter_enables_valid(req)) {
+		return -EPROTO;
+	}
+
+	return 0;
+}
+
+LIBPLDM_ABI_TESTING
+int encode_pldm_platform_set_state_effecter_enables_resp(
+	uint8_t instance_id, uint8_t completion_code, struct pldm_msg *msg,
+	size_t *payload_length)
+{
+	PLDM_MSGBUF_RW_DEFINE_P(buf);
+	int rc;
+
+	if (!msg || !payload_length) {
+		return -EINVAL;
+	}
+
+	struct pldm_header_info header = {
+		.msg_type = PLDM_RESPONSE,
+		.instance = instance_id,
+		.pldm_type = PLDM_PLATFORM,
+		.command = PLDM_SET_STATE_EFFECTER_ENABLES,
+	};
+	rc = pack_pldm_header_errno(&header, &msg->hdr);
+	if (rc) {
+		return rc;
+	}
+
+	rc = pldm_msgbuf_init_errno(
+		buf, PLDM_PLATFORM_SET_STATE_EFFECTER_ENABLES_RESP_BYTES,
+		msg->payload, *payload_length);
+	if (rc) {
+		return rc;
+	}
+
+	pldm_msgbuf_insert(buf, completion_code);
+	return pldm_msgbuf_complete_used(buf, *payload_length, payload_length);
+}
+
+LIBPLDM_ABI_TESTING
+int decode_pldm_platform_set_state_effecter_enables_resp(
+	const struct pldm_msg *msg, size_t payload_length,
+	uint8_t *completion_code)
+{
+	PLDM_MSGBUF_RO_DEFINE_P(buf);
+	int rc;
+
+	if (!msg || !completion_code) {
+		return -EINVAL;
+	}
+
+	rc = pldm_msgbuf_init_errno(
+		buf, PLDM_PLATFORM_SET_STATE_EFFECTER_ENABLES_RESP_BYTES,
+		msg->payload, payload_length);
+	if (rc) {
+		return rc;
+	}
+
+	pldm_msgbuf_extract(buf, *completion_code);
+	return pldm_msgbuf_complete_consumed(buf);
+}
+
 LIBPLDM_ABI_STABLE
 int encode_set_state_effecter_states_resp(uint8_t instance_id,
 					  uint8_t completion_code,
