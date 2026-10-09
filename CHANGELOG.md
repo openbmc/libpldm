@@ -47,6 +47,10 @@ Change categories:
 - bindings: cpp: Preserve downstream device ID records when copying and
   comparing packages
 
+- platform: Use `PLDM_SENSOR_DATA_SIZE_*` rather than
+  `PLDM_EFFECTER_DATA_SIZE_*` to validate the sensor data size in
+  `encode_get_sensor_reading_resp()`
+
 ### Security
 
 ## [v0.18.0] - 2026-10-29
