@@ -103,9 +103,9 @@ Change categories:
 
 ### Fixed
 
+- dsp: firmware_update: Decode self-contained activation failures in GetStatus
 - dsp: firmware_update: Reject reserved downstream package-data flags
 - dsp: firmware_update: Fix RequestDownstreamDeviceUpdate response lengths
-
 - dsp: firmware_update: Reject downstream devices without descriptors
 - firmware-update: Reject component images overlapping the package header in the
   C decoder, also covering the C++ bindings
