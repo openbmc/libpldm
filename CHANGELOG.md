@@ -40,6 +40,7 @@ Change categories:
 
 ### Fixed
 
+- dsp: firmware_update: Decode self-contained activation failures in GetStatus
 - firmware-update: Reject component images overlapping the package header in the
   C decoder, also covering the C++ bindings
 
