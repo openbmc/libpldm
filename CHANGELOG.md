@@ -54,6 +54,7 @@ Change categories:
 
 ### Fixed
 
+- dsp: firmware_update: Reject reserved downstream package-data flags
 - dsp: firmware_update: Fix RequestDownstreamDeviceUpdate response lengths
 
 - dsp: firmware_update: Reject downstream devices without descriptors
