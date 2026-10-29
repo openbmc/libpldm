@@ -2016,6 +2016,11 @@ int encode_request_downstream_device_update_resp(
 		return 0;
 	}
 
+	if (resp_data->downstream_device_will_send_get_package_data >
+	    PLDM_DOWNSTREAM_DEVICE_WILL_SEND_GET_PACKAGE_DATA_WITH_LIMIT) {
+		return -EPROTO;
+	}
+
 	rc = pldm_msgbuf_init_errno(
 		buf, PLDM_DOWNSTREAM_DEVICE_UPDATE_RESPONSE_MIN_BYTES,
 		msg->payload, *payload_length);
@@ -2067,6 +2072,10 @@ int decode_request_downstream_device_update_resp(
 		buf, resp_data->downstream_device_will_send_get_package_data);
 	if (rc) {
 		return pldm_msgbuf_discard(buf, rc);
+	}
+	if (resp_data->downstream_device_will_send_get_package_data >
+	    PLDM_DOWNSTREAM_DEVICE_WILL_SEND_GET_PACKAGE_DATA_WITH_LIMIT) {
+		return pldm_msgbuf_discard(buf, -EPROTO);
 	}
 	if (resp_data->downstream_device_will_send_get_package_data ==
 	    PLDM_DOWNSTREAM_DEVICE_WILL_SEND_GET_PACKAGE_DATA_WITH_LIMIT) {
