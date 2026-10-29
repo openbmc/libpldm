@@ -3367,7 +3367,6 @@ TEST(RequestUpdate, errorPathDecodeResponse)
     EXPECT_EQ(rc, PLDM_ERROR_INVALID_LENGTH);
 }
 
-#if HAVE_LIBPLDM_API_TESTING
 TEST(RequestDownstreamDeviceUpdate, goodPathEncodeRequest)
 {
     constexpr uint8_t instanceId = 1;
@@ -3396,9 +3395,7 @@ TEST(RequestDownstreamDeviceUpdate, goodPathEncodeRequest)
         outRequest{0x81, 0x05, 0x20, 0x00, 0x02, 0x00, 0x00, 0x02, 0x34, 0x12};
     EXPECT_EQ(request, outRequest);
 }
-#endif // LIBPLDM_API_TESTING
 
-#if HAVE_LIBPLDM_API_TESTING
 TEST(RequestDownstreamDeviceUpdate, errorPathEncodeRequest)
 {
     constexpr uint8_t instanceId = 1;
@@ -3467,9 +3464,7 @@ TEST(RequestDownstreamDeviceUpdate, errorPathEncodeRequest)
         instanceId, &req_data, requestMsg, &enc_payload_len);
     EXPECT_EQ(rc, 0);
 }
-#endif // LIBPLDM_API_TESTING
 
-#if HAVE_LIBPLDM_API_TESTING
 TEST(RequestDownstreamDeviceUpdate, goodPathDecodeResponse)
 {
     /* Test a success completion code */
@@ -3516,9 +3511,7 @@ TEST(RequestDownstreamDeviceUpdate, goodPathDecodeResponse)
     EXPECT_EQ(rc, 0);
     EXPECT_EQ(resp_data2.completion_code, PLDM_FWUP_ALREADY_IN_UPDATE_MODE);
 }
-#endif // LIBPLDM_API_TESTING
 
-#if HAVE_LIBPLDM_API_TESTING
 TEST(RequestDownstreamDeviceUpdate, errorPathDecodeResponse)
 {
     std::array<uint8_t,
@@ -3549,9 +3542,7 @@ TEST(RequestDownstreamDeviceUpdate, errorPathDecodeResponse)
                                                                 &resp_data);
     EXPECT_EQ(rc, -EOVERFLOW);
 }
-#endif // LIBPLDM_API_TESTING
 
-#if HAVE_LIBPLDM_API_TESTING
 TEST(RequestDownstreamDeviceUpdate, decodeResponseWithoutTransferLimit)
 {
     PLDM_MSG_DEFINE_P(
@@ -3572,9 +3563,7 @@ TEST(RequestDownstreamDeviceUpdate, decodeResponseWithoutTransferLimit)
     EXPECT_EQ(decoded.downstream_device_will_send_get_package_data, 1);
     EXPECT_EQ(decoded.get_package_data_maximum_transfer_size, 0xa5a5);
 }
-#endif // LIBPLDM_API_TESTING
 
-#if HAVE_LIBPLDM_API_TESTING
 TEST(RequestDownstreamDeviceUpdate, decodeResponseMissingTransferLimit)
 {
     PLDM_MSG_DEFINE_P(
@@ -3590,9 +3579,7 @@ TEST(RequestDownstreamDeviceUpdate, decodeResponseMissingTransferLimit)
                   msg, response.size() - hdrSize, &decoded),
               -EOVERFLOW);
 }
-#endif // LIBPLDM_API_TESTING
 
-#if HAVE_LIBPLDM_API_TESTING
 TEST(RequestDownstreamDeviceUpdate, decodeResponseUnexpectedTransferLimit)
 {
     PLDM_MSG_DEFINE_P(msg,
@@ -3608,9 +3595,7 @@ TEST(RequestDownstreamDeviceUpdate, decodeResponseUnexpectedTransferLimit)
                   msg, response.size() - hdrSize, &decoded),
               -EBADMSG);
 }
-#endif // LIBPLDM_API_TESTING
 
-#if HAVE_LIBPLDM_API_TESTING
 TEST(RequestDownstreamDeviceUpdate, decodeResponseEmptyPayload)
 {
     /* The byte beyond the empty payload must not be read as a CC */
@@ -3622,9 +3607,7 @@ TEST(RequestDownstreamDeviceUpdate, decodeResponseEmptyPayload)
                   &response, 0, &decoded),
               -EOVERFLOW);
 }
-#endif // LIBPLDM_API_TESTING
 
-#if HAVE_LIBPLDM_API_TESTING
 TEST(RequestDownstreamDeviceUpdate, decodeResponseReservedPackageDataFlag)
 {
     PLDM_MSG_DEFINE_P(
@@ -3640,7 +3623,6 @@ TEST(RequestDownstreamDeviceUpdate, decodeResponseReservedPackageDataFlag)
                   msg, response.size() - hdrSize, &decoded),
               -EPROTO);
 }
-#endif // LIBPLDM_API_TESTING
 
 #if HAVE_LIBPLDM_API_TESTING
 TEST(RequestDownstreamDeviceUpdate, encodeResponseWithoutTransferLimit)
