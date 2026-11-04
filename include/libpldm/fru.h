@@ -147,12 +147,12 @@ struct pldm_set_fru_record_table_req {
 	uint32_t data_transfer_handle;
 	uint8_t transfer_flag;
 	uint8_t fru_record_table_data[1];
-} __attribute__((packed));
+} __attribute__((packed)) LIBPLDM_API_DEPRECATED;
 
 struct pldm_set_fru_record_table_resp {
 	uint8_t completion_code;
 	uint32_t next_data_transfer_handle;
-} __attribute__((packed));
+} __attribute__((packed)) LIBPLDM_API_DEPRECATED;
 
 /** @struct pldm_fru_record_tlv
  *
@@ -482,6 +482,100 @@ int get_fru_record_by_option(const uint8_t *table, size_t table_size,
 
 /* SetFruRecordTable */
 
+/** @struct pldm_fru_set_fru_record_table_req
+ *
+ *  Structure representing a SetFRURecordTable request, DSP0257 Table 11
+ */
+struct pldm_fru_set_fru_record_table_req {
+	uint32_t data_transfer_handle;
+	uint8_t transfer_flag;
+	struct variable_field fru_record_table_data;
+};
+
+/** @brief Encode a SetFRURecordTable request message
+ *
+ *  @param[in] instance_id - Message's instance id
+ *  @param[in] req - The request to encode
+ *  @param[out] msg - Message will be written to this
+ *  @param[in,out] payload_length - Size of the payload buffer on input, length
+ *                 of the encoded payload on output
+ *  @return 0 on success
+ *          -EINVAL if the arguments are invalid, or the portion of the FRU
+ *          Record Table is empty
+ *          -EOVERFLOW if the payload buffer is too small for the request
+ *  @note  Caller is responsible for memory alloc and dealloc of param
+ *         'msg.payload'
+ */
+int encode_pldm_fru_set_fru_record_table_req(
+	uint8_t instance_id,
+	const struct pldm_fru_set_fru_record_table_req *req,
+	struct pldm_msg *msg, size_t *payload_length);
+
+/** @brief Decode a SetFRURecordTable request message
+ *
+ *  @param[in] msg - Request message
+ *  @param[in] payload_length - Length of request message payload
+ *  @param[out] req - The decoded request
+ *  @return 0 on success
+ *          -EINVAL if the arguments are invalid
+ *          -EOVERFLOW if the request message is too short, or contains no
+ *          portion of the FRU Record Table
+ *
+ *  @note The value of req->transfer_flag is not validated, so that the caller
+ *        can reject it with PLDM_FRU_INVALID_TRANSFER_FLAG. The span
+ *        req->fru_record_table_data refers to the contents of msg.
+ */
+int decode_pldm_fru_set_fru_record_table_req(
+	const struct pldm_msg *msg, size_t payload_length,
+	struct pldm_fru_set_fru_record_table_req *req);
+
+/** @struct pldm_fru_set_fru_record_table_resp
+ *
+ *  Structure representing a SetFRURecordTable response, DSP0257 Table 11
+ */
+struct pldm_fru_set_fru_record_table_resp {
+	uint8_t completion_code;
+	uint32_t next_data_transfer_handle;
+};
+
+/** @brief Encode a SetFRURecordTable response message
+ *
+ *  @param[in] instance_id - Message's instance id
+ *  @param[in] resp - The response to encode
+ *  @param[out] msg - Message will be written to this
+ *  @param[in,out] payload_length - Size of the payload buffer on input, length
+ *                 of the encoded payload on output
+ *  @return 0 on success
+ *          -EINVAL if the arguments are invalid
+ *          -EOVERFLOW if the payload buffer is too small for the response
+ *
+ *  @note  If resp->completion_code is not PLDM_SUCCESS then only the completion
+ *         code is encoded, and resp->next_data_transfer_handle is ignored.
+ *  @note  Caller is responsible for memory alloc and dealloc of param
+ *         'msg.payload'
+ */
+int encode_pldm_fru_set_fru_record_table_resp(
+	uint8_t instance_id,
+	const struct pldm_fru_set_fru_record_table_resp *resp,
+	struct pldm_msg *msg, size_t *payload_length);
+
+/** @brief Decode a SetFRURecordTable response message
+ *
+ *  @param[in] msg - Response message
+ *  @param[in] payload_length - Length of response message payload
+ *  @param[out] resp - The decoded response
+ *  @return 0 on success
+ *          -EINVAL if the arguments are invalid
+ *          -EOVERFLOW if the response message is too short
+ *          -EBADMSG if the response message is too long
+ *
+ *  @note Only the value of resp->completion_code is defined if its value is not
+ *        PLDM_SUCCESS.
+ */
+int decode_pldm_fru_set_fru_record_table_resp(
+	const struct pldm_msg *msg, size_t payload_length,
+	struct pldm_fru_set_fru_record_table_resp *resp);
+
 /** @brief Decode SetFruRecordTable request data
  *
  *  @param[in] msg - PLDM request message payload
@@ -494,6 +588,8 @@ int get_fru_record_by_option(const uint8_t *table, size_t table_size,
  *                               to the fru record table and the length of table
  *                               data
  *  @return pldm_completion_codes
+ *
+ *  @deprecated Use decode_pldm_fru_set_fru_record_table_req() instead.
  */
 int decode_set_fru_record_table_req(const struct pldm_msg *msg,
 				    size_t payload_length,
@@ -509,6 +605,8 @@ int decode_set_fru_record_table_req(const struct pldm_msg *msg,
  *                                    of the transfer
  *  @param[in] payload_length - Length of payload message
  *  @param[out] msg - Argument to capture the Message
+ *
+ *  @deprecated Use encode_pldm_fru_set_fru_record_table_resp() instead.
  */
 int encode_set_fru_record_table_resp(uint8_t instance_id,
 				     uint8_t completion_code,
