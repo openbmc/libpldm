@@ -19,6 +19,13 @@ Change categories:
 
 ### Added
 
+- dsp: fru: Add SetFRURecordTable codecs
+
+  - `encode_pldm_fru_set_fru_record_table_req()`
+  - `decode_pldm_fru_set_fru_record_table_req()`
+  - `encode_pldm_fru_set_fru_record_table_resp()`
+  - `decode_pldm_fru_set_fru_record_table_resp()`
+
 - dsp: pdr: Add correctly spelled containment types
 
   - `PLDM_ENTITY_ASSOCIATION_PHYSICAL`
@@ -84,6 +91,16 @@ Change categories:
   same type but preserves their multiplicity.
 
 ### Deprecated
+
+- dsp: fru: Deprecate the legacy SetFRURecordTable responder APIs
+
+  Users should switch to `decode_pldm_fru_set_fru_record_table_req()` and
+  `encode_pldm_fru_set_fru_record_table_resp()`.
+
+  - `decode_set_fru_record_table_req()`
+  - `encode_set_fru_record_table_resp()`
+  - `struct pldm_set_fru_record_table_req`
+  - `struct pldm_set_fru_record_table_resp`
 
 - Misspelled enum members:
 
