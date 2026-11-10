@@ -34,6 +34,10 @@ Change categories:
 
 ### Changed
 
+- dsp: platform: Stabilise `encode_pldm_platform_state_effecter_pdr()` and
+  `encode_pldm_platform_state_effecter_possible_states()`
+- dsp: platform: Stabilise `decode_pldm_platform_state_effecter_pdr()` and
+  `decode_pldm_platform_state_effecter_possible_states()`
 - dsp: platform: Stabilise state effecter PDR iterator APIs:
 
   - `pldm_platform_state_effecter_pdr_iter_init()`
