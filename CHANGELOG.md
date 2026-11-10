@@ -122,6 +122,8 @@ Change categories:
 
 ### Removed
 
+- dsp: platform: Remove `encode_state_effecter_pdr()`
+
 ### Fixed
 
 - dsp: Use return values consistent for the API
