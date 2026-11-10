@@ -54,6 +54,8 @@ Change categories:
 
 ### Removed
 
+- dsp: platform: Remove `encode_state_effecter_pdr()`
+
 ### Fixed
 
 - firmware-update: Reject component images overlapping the package header in the
