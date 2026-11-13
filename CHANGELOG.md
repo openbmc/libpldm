@@ -24,6 +24,11 @@ Change categories:
 
 ### Changed
 
+- Stabilise:
+
+  - `encode_pldm_platform_set_numeric_sensor_enable_req()`
+  - `decode_pldm_platform_set_numeric_sensor_enable_resp()`
+
 - libpldm++: Expose package header identifier as a `PackagePin`, header format
   revision, release timestamp, and package version string in
   `pldm::fw_update::PackageHeaderInformation`
