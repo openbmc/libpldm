@@ -24,6 +24,7 @@ Change categories:
 
 ### Changed
 
+- dsp: firmware_update: Rename downstream device update symbols
 - Stabilise:
 
   - `encode_pldm_platform_set_numeric_sensor_enable_req()`
