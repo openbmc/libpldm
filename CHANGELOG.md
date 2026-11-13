@@ -24,6 +24,7 @@ Change categories:
 
 ### Changed
 
+- dsp: firmware_update: Rename downstream device update symbols
 - libpldm++: Expose package header identifier as a `PackagePin`, header format
   revision, release timestamp, and package version string in
   `pldm::fw_update::PackageHeaderInformation`
