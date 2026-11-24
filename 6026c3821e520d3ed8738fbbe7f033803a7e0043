@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2be7e88d_54274535",
+        "filename": "src/dsp/rde.c",
+        "patchSetId": 40
+      },
+      "lineNbr": 1464,
+      "author": {
+        "id": 1003102
+      },
+      "writtenOn": "2026-11-24T13:39:57Z",
+      "side": 1,
+      "message": "The etag is documented as non-empty, but the encode path can receive etag.string_data.length \u003d\u003d 0. Enforce it in the encode path or relax the doc.",
+      "revId": "6026c3821e520d3ed8738fbbe7f033803a7e0043",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6d47adf_bfcaf0ae",
+        "filename": "tests/fuzz/fuzz.c",
+        "patchSetId": 40
+      },
+      "lineNbr": 1436,
+      "author": {
+        "id": 1003102
+      },
+      "writtenOn": "2026-11-24T13:39:57Z",
+      "side": 1,
+      "message": "etag_len \u003d 0 is set when the tail is short, so the harness never reaches the success encode. Use a non-empty etag.",
+      "revId": "6026c3821e520d3ed8738fbbe7f033803a7e0043",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    }
+  ]
+}
