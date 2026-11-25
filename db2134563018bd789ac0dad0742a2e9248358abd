@@ -18,6 +18,24 @@
       "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b198cd50_72da8332",
+        "filename": "bindings/cpp/firmware_update.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 1001712
+      },
+      "writtenOn": "2026-11-25T13:13:31Z",
+      "side": 1,
+      "message": "in `parse` we call\n\n`decode_pldm_firmware_update_package`\nwhich calls\n`decode_pldm_package_header_info_errno`\n\nwhich already checks for unsupported header identifier.\n\nSo this mapping should not fail and for a user code there should be no behavior change.",
+      "parentUuid": "99adaf2c_e1e82da2",
+      "revId": "db2134563018bd789ac0dad0742a2e9248358abd",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c691a1dc_6af1ce7e",
@@ -48,6 +66,42 @@
       "writtenOn": "2026-11-25T12:18:57Z",
       "side": 1,
       "message": "Package::packageReleaseDateTime does not exist. The member is PackageHeaderInformation::packageReleaseDateTime.",
+      "revId": "db2134563018bd789ac0dad0742a2e9248358abd",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77e90062_2a400d6a",
+        "filename": "bindings/cpp/types.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1001712
+      },
+      "writtenOn": "2026-11-25T13:13:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1e36b623_a3040094",
+      "revId": "db2134563018bd789ac0dad0742a2e9248358abd",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "065c0a55_566ba79c",
+        "filename": "bindings/cpp/types.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1001712
+      },
+      "writtenOn": "2026-11-25T13:13:31Z",
+      "side": 1,
+      "message": "Thanks, fixed it here and refer to `packageReleaseDateTime` now, since the class is implied as we are inside the member function.",
+      "parentUuid": "c691a1dc_6af1ce7e",
       "revId": "db2134563018bd789ac0dad0742a2e9248358abd",
       "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
     }
