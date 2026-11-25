@@ -16,6 +16,24 @@
       "message": "iter-\u003efield.ptr \u003d NULL runs before the completeness check, so a failed decode leaves the iterator modified. Document this or restore the state.",
       "revId": "f3ddcf9bea915a5762da79258a3bccaef4bda7da",
       "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9bc1de8b_2b48283f",
+        "filename": "src/dsp/rde.c",
+        "patchSetId": 40
+      },
+      "lineNbr": 1560,
+      "author": {
+        "id": 1002838
+      },
+      "writtenOn": "2026-11-25T13:15:14Z",
+      "side": 1,
+      "message": "Done thanks.",
+      "parentUuid": "13df81b1_7ddc1727",
+      "revId": "f3ddcf9bea915a5762da79258a3bccaef4bda7da",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
     }
   ]
 }
