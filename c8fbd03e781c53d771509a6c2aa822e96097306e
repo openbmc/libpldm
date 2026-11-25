@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0cb0099f_493132d6",
+        "filename": "src/dsp/rde.c",
+        "patchSetId": 42
+      },
+      "lineNbr": 2023,
+      "author": {
+        "id": 1003102
+      },
+      "writtenOn": "2026-11-25T12:18:14Z",
+      "side": 1,
+      "message": "#if SIZE_MAX \u003e UINT32_MAX wraps the guard at line 2024. The guard must run on all targets, so remove the #if and its comment.",
+      "revId": "c8fbd03e781c53d771509a6c2aa822e96097306e",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    }
+  ]
+}
