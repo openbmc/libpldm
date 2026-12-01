@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "b3c00f32_90f11551",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 38
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002395
+      },
+      "writtenOn": "2026-12-01T04:24:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e0d84ed4_3b8b1119",
+      "revId": "1a74bf4bc50d75db291b0c1facea7de7bcb5d779",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "cb07e11a_cd47a0f1",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 38
@@ -52,6 +70,24 @@
       "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "77c0e655_c3aa69fd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 38
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002395
+      },
+      "writtenOn": "2026-12-01T04:24:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "142de861_9f01fe33",
+      "revId": "1a74bf4bc50d75db291b0c1facea7de7bcb5d779",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "329d2f47_c7356f95",
@@ -65,6 +101,24 @@
       "writtenOn": "2026-11-04T04:22:38Z",
       "side": 1,
       "message": "Update this to match the commit message subject once you\u0027ve changed it.",
+      "revId": "1a74bf4bc50d75db291b0c1facea7de7bcb5d779",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6afe01a_c224a61b",
+        "filename": "CHANGELOG.md",
+        "patchSetId": 38
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1002395
+      },
+      "writtenOn": "2026-12-01T04:24:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "329d2f47_c7356f95",
       "revId": "1a74bf4bc50d75db291b0c1facea7de7bcb5d779",
       "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
     },
@@ -86,6 +140,24 @@
       "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "15a08bcd_cf786070",
+        "filename": "include/libpldm/platform.h",
+        "patchSetId": 38
+      },
+      "lineNbr": 1488,
+      "author": {
+        "id": 1002395
+      },
+      "writtenOn": "2026-12-01T04:24:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0cb7c96a_df0ee53f",
+      "revId": "1a74bf4bc50d75db291b0c1facea7de7bcb5d779",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "da64c033_d85328d7",
@@ -99,6 +171,30 @@
       "writtenOn": "2026-11-04T03:50:48Z",
       "side": 1,
       "message": "This comment is covered in the header. Can you please just refer to that from here rather than duplicate it?",
+      "range": {
+        "startLine": 4143,
+        "startChar": 1,
+        "endLine": 4154,
+        "endChar": 4
+      },
+      "revId": "1a74bf4bc50d75db291b0c1facea7de7bcb5d779",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b00dbd6c_bd285f1a",
+        "filename": "src/dsp/platform.c",
+        "patchSetId": 38
+      },
+      "lineNbr": 4154,
+      "author": {
+        "id": 1002395
+      },
+      "writtenOn": "2026-12-01T04:24:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da64c033_d85328d7",
       "range": {
         "startLine": 4143,
         "startChar": 1,
@@ -132,6 +228,30 @@
       "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "63e0694c_ad938e04",
+        "filename": "src/dsp/platform.c",
+        "patchSetId": 38
+      },
+      "lineNbr": 4211,
+      "author": {
+        "id": 1002395
+      },
+      "writtenOn": "2026-12-01T04:24:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "079c6df1_77d92c74",
+      "range": {
+        "startLine": 4209,
+        "startChar": 1,
+        "endLine": 4211,
+        "endChar": 2
+      },
+      "revId": "1a74bf4bc50d75db291b0c1facea7de7bcb5d779",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9928feb7_55a87093",
@@ -145,6 +265,24 @@
       "writtenOn": "2026-11-04T03:50:48Z",
       "side": 1,
       "message": "This implementation could instead be a call to `encode_cc_only_resp()`. I prefer that you keep the API itself though (for consistency).",
+      "revId": "1a74bf4bc50d75db291b0c1facea7de7bcb5d779",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "851b4c51_8fd6e938",
+        "filename": "src/dsp/platform.c",
+        "patchSetId": 38
+      },
+      "lineNbr": 4236,
+      "author": {
+        "id": 1002395
+      },
+      "writtenOn": "2026-12-01T04:24:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9928feb7_55a87093",
       "revId": "1a74bf4bc50d75db291b0c1facea7de7bcb5d779",
       "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
     },
@@ -172,6 +310,30 @@
       "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "32dd967f_de2267be",
+        "filename": "tests/unit/dsp/platform.cpp",
+        "patchSetId": 38
+      },
+      "lineNbr": 1035,
+      "author": {
+        "id": 1002395
+      },
+      "writtenOn": "2026-12-01T04:24:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5ca637a6_4d056bd8",
+      "range": {
+        "startLine": 1032,
+        "startChar": 64,
+        "endLine": 1035,
+        "endChar": 55
+      },
+      "revId": "1a74bf4bc50d75db291b0c1facea7de7bcb5d779",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "343b6da8_96d5cfcd",
@@ -185,6 +347,30 @@
       "writtenOn": "2026-11-04T03:50:48Z",
       "side": 1,
       "message": "Should this not be `-EPROTO`?",
+      "range": {
+        "startLine": 1087,
+        "startChar": 18,
+        "endLine": 1087,
+        "endChar": 25
+      },
+      "revId": "1a74bf4bc50d75db291b0c1facea7de7bcb5d779",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b51612bb_37e39cc9",
+        "filename": "tests/unit/dsp/platform.cpp",
+        "patchSetId": 38
+      },
+      "lineNbr": 1087,
+      "author": {
+        "id": 1002395
+      },
+      "writtenOn": "2026-12-01T04:24:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "343b6da8_96d5cfcd",
       "range": {
         "startLine": 1087,
         "startChar": 18,
