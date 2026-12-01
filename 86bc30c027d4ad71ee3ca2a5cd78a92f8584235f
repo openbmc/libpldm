@@ -16,6 +16,24 @@
       "message": "The decoder can return -EBADMSG for trailing unconsumed bytes via pldm_msgbuf_complete_consumed(), but the new return documentation lists only -EINVAL and -EOVERFLOW. Please include -EBADMSG or describe the error return more generally",
       "revId": "86bc30c027d4ad71ee3ca2a5cd78a92f8584235f",
       "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8bf539dd_7f5b7c84",
+        "filename": "include/libpldm/platform.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 3010,
+      "author": {
+        "id": 1002395
+      },
+      "writtenOn": "2026-12-01T04:26:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ffa4624_ff56d7d0",
+      "revId": "86bc30c027d4ad71ee3ca2a5cd78a92f8584235f",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
     }
   ]
 }
