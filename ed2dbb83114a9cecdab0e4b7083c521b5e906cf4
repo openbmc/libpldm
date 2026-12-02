@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a130c1c7_2a5753f7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2026-12-02T02:46:17Z",
+      "side": 1,
+      "message": "This was present from v1.0.0, which we now prefer you refer to: https://github.com/openbmc/libpldm/blob/3f5c1095ab40501d7044e87b326eb2f22ad7e7fc/CONTRIBUTING.md#L49",
+      "range": {
+        "startLine": 13,
+        "startChar": 8,
+        "endLine": 13,
+        "endChar": 14
+      },
+      "revId": "ed2dbb83114a9cecdab0e4b7083c521b5e906cf4",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1d1d986_52aa72c4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2026-12-02T02:46:17Z",
+      "side": 1,
+      "message": "If this is the case ... (see the comment on the changelog)",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 22
+      },
+      "revId": "ed2dbb83114a9cecdab0e4b7083c521b5e906cf4",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "afce6523_42a56393",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2026-12-02T02:46:17Z",
+      "side": 1,
+      "message": "Changing them would be an backwards-incompatible break in the protocol definition, so I don\u0027t expect that will ever happen. It\u0027s possible the definitions might diverge, but even that would be a thoughtless effort on the part of the spec body. I don\u0027t really think this first part of the sentence is a strong argument. I think I prefer we remove it. The second part is okay though.",
+      "range": {
+        "startLine": 17,
+        "startChar": 23,
+        "endLine": 18,
+        "endChar": 7
+      },
+      "revId": "ed2dbb83114a9cecdab0e4b7083c521b5e906cf4",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ace83e49_cd960dde",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2026-12-02T02:46:17Z",
+      "side": 1,
+      "message": "Hi Harshit, thanks for the change. I have a few requests to help align this with expectations laid out in the contributing docs.",
+      "revId": "ed2dbb83114a9cecdab0e4b7083c521b5e906cf4",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2fa64103_abb40f2f",
+        "filename": "CHANGELOG.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2026-12-02T02:46:17Z",
+      "side": 1,
+      "message": "(continued comment from commit message)\n... then this is unnecessary\nSee: https://github.com/openbmc/libpldm/blob/3f5c1095ab40501d7044e87b326eb2f22ad7e7fc/CONTRIBUTING.md#L79-L82\n\nAlso, this is really a matter of the simple case discussed here: https://github.com/openbmc/libpldm/blob/main/CONTRIBUTING.md?plain\u003d1#L586-L616\n\nAnd if we were to retain it, it should go at the top of the list: https://github.com/openbmc/libpldm/blob/3f5c1095ab40501d7044e87b326eb2f22ad7e7fc/CONTRIBUTING.md#L77",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 36
+      },
+      "revId": "ed2dbb83114a9cecdab0e4b7083c521b5e906cf4",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    }
+  ]
+}
