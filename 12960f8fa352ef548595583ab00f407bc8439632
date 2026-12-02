@@ -1,0 +1,294 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7eddbf09_feb5803d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 24
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2026-12-02T04:15:05Z",
+      "side": 1,
+      "message": "Given this, I ask that you follow the advice here:\n\nhttps://github.com/openbmc/libpldm/blob/3f5c1095ab40501d7044e87b326eb2f22ad7e7fc/CONTRIBUTING.md#L390-L407",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 16
+      },
+      "revId": "12960f8fa352ef548595583ab00f407bc8439632",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2dbc05fe_e4dabe1f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 24
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2026-12-02T04:15:05Z",
+      "side": 1,
+      "message": "Hi Harshit, thanks for your patience here.",
+      "revId": "12960f8fa352ef548595583ab00f407bc8439632",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96d779a6_06af2f7b",
+        "filename": "CHANGELOG.md",
+        "patchSetId": 24
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2026-12-02T04:15:05Z",
+      "side": 1,
+      "message": "New entries should go at the top of the list:\n\nhttps://github.com/openbmc/libpldm/blob/3f5c1095ab40501d7044e87b326eb2f22ad7e7fc/CONTRIBUTING.md#L77",
+      "revId": "12960f8fa352ef548595583ab00f407bc8439632",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf30fe45_c96ef43e",
+        "filename": "CHANGELOG.md",
+        "patchSetId": 24
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2026-12-02T04:15:05Z",
+      "side": 1,
+      "message": "These aren\u0027t really breaking the ABI, though may make existing users non-exhaustive in their tests.",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 26
+      },
+      "revId": "12960f8fa352ef548595583ab00f407bc8439632",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "826073cf_a6099322",
+        "filename": "CHANGELOG.md",
+        "patchSetId": 24
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2026-12-02T04:15:05Z",
+      "side": 1,
+      "message": "Can you please add more whitespace between the bullet points to reduce the visual clutter? I find it tiring to look at in its current form.",
+      "revId": "12960f8fa352ef548595583ab00f407bc8439632",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04359b9b_a57e7318",
+        "filename": "include/libpldm/platform.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 795,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2026-12-02T04:15:05Z",
+      "side": 1,
+      "message": "I guess we\u0027ll have to bite the bullet here...",
+      "revId": "12960f8fa352ef548595583ab00f407bc8439632",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ecf04e4d_e548e83e",
+        "filename": "include/libpldm/platform.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 1275,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2026-12-02T04:15:05Z",
+      "side": 1,
+      "message": "See the current advice about placement of declarations and definitions: https://github.com/openbmc/libpldm/blob/main/CONTRIBUTING.md?plain\u003d1#L105-L106",
+      "revId": "12960f8fa352ef548595583ab00f407bc8439632",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea311718_5decd341",
+        "filename": "include/libpldm/platform.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 1439,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2026-12-02T04:15:05Z",
+      "side": 1,
+      "message": "As above.",
+      "revId": "12960f8fa352ef548595583ab00f407bc8439632",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4313ff8f_cac76712",
+        "filename": "include/libpldm/platform.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 1734,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2026-12-02T04:15:05Z",
+      "side": 1,
+      "message": "We should probably fix throughout these blank lines between the doxygen comments and the function declaration.",
+      "revId": "12960f8fa352ef548595583ab00f407bc8439632",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6775ba2_f0f1d5fa",
+        "filename": "include/libpldm/platform.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 1764,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2026-12-02T04:15:05Z",
+      "side": 1,
+      "message": "Please add a parameter to capture the size of this struct. See comment about extensible structs below.",
+      "revId": "12960f8fa352ef548595583ab00f407bc8439632",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "865e5895_1d078b63",
+        "filename": "include/libpldm/platform.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 2416,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2026-12-02T04:15:05Z",
+      "side": 1,
+      "message": "Maybe I should have addressed this earlier, however: My concern with this is it continues on an API design path that I consider to be a mistake. `const void *sensor_data` is pretty unfriendly to callers in terms of type safety and pointer arithmetic.\n\n\n\nA couple of approaches:\n\n1. We could instead use progressive decoding where we get an initial struct back containing the format version, tid and event class, along with an intermediate `struct variable_field` that is the span for the remainder of the message buffer containing `eventData`. Then switch on event class to delegate to the different decoders, and pass them the populated `struct variable_field *`. That way the decoders may update the `struct variable_field` directly in the case of multiple elements, and all the arithmetic is handled internal to libpldm where can protect ourselves by using the msgbuf APIs.\n\n2. We create a struct with a tagged union over the different event classes and decode it all through one public API. Treat this outer struct as an extensible struct also (see next comment).",
+      "revId": "12960f8fa352ef548595583ab00f407bc8439632",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "149b6811_8fa3e503",
+        "filename": "include/libpldm/platform.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 2416,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2026-12-02T04:15:05Z",
+      "side": 1,
+      "message": "Regarding `struct pldm_platform_numeric_sensor_event_data`, we should treat it as an extensible struct and pass the struct size in as an argument as well.\n\nFor reference: https://lwn.net/Articles/830666/",
+      "range": {
+        "startLine": 2416,
+        "startChar": 1,
+        "endLine": 2416,
+        "endChar": 59
+      },
+      "revId": "12960f8fa352ef548595583ab00f407bc8439632",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f831756_cfdaa60e",
+        "filename": "include/libpldm/platform.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 2702,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2026-12-02T04:15:05Z",
+      "side": 1,
+      "message": "Also needs a size parameter for `resp`. See extensible struct comment above.",
+      "revId": "12960f8fa352ef548595583ab00f407bc8439632",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b0129cc_aee2b162",
+        "filename": "src/dsp/platform.c",
+        "patchSetId": 24
+      },
+      "lineNbr": 1810,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2026-12-02T04:15:05Z",
+      "side": 1,
+      "message": "Can we rather add the usual tests to define `LIBPLDM_CC_FALLTHROUGH`?\n\nhttps://gcc.gnu.org/onlinedocs/gcc/Common-Attributes.html#index-fallthrough",
+      "revId": "12960f8fa352ef548595583ab00f407bc8439632",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf202880_9bfd1823",
+        "filename": "src/msgbuf/platform.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2026-12-02T04:15:05Z",
+      "side": 1,
+      "message": "Ha! This is a bug, as the msgbuf APIs now all return negative errnos.\n\nWe should audit the call-sites of `pldm_msgbuf_extract_sensor_data()`",
+      "revId": "12960f8fa352ef548595583ab00f407bc8439632",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "519990e6_68acdb19",
+        "filename": "src/msgbuf/platform.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2026-12-02T04:15:05Z",
+      "side": 1,
+      "message": "Arguably this (and the similar existing APIs) should also be `LIBPLDM_CC_WARN_UNUSED_RESULT`.",
+      "revId": "12960f8fa352ef548595583ab00f407bc8439632",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    }
+  ]
+}
