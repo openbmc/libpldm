@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e32c5421_9ae9f182",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2026-12-04T06:42:51Z",
+      "side": 1,
+      "message": "Please add a `Fixes:` tag:\n\nhttps://github.com/openbmc/libpldm/blob/145ca2086dd7c40c74b8bf1c5582139ffc85e7de/CONTRIBUTING.md#L92-L96",
+      "revId": "88fa0491c2eca6120fa0b4ab672aa3482644eae2",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3d80f94_d514911a",
+        "filename": "src/dsp/file.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2026-12-04T06:42:51Z",
+      "side": 1,
+      "message": "Please rather use this as the reference implementation:\n\nhttps://github.com/openbmc/libpldm/blob/main/src/dsp/base.c#L1116-L1131",
+      "range": {
+        "startLine": 360,
+        "startChar": 1,
+        "endLine": 373,
+        "endChar": 2
+      },
+      "revId": "88fa0491c2eca6120fa0b4ab672aa3482644eae2",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    }
+  ]
+}
