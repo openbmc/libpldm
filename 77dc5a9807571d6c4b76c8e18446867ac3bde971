@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f74828ea_357c4980",
+        "filename": "src/dsp/firmware_update.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 2073,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2026-12-04T05:00:23Z",
+      "side": 1,
+      "message": "See note on previous patch, though fixing it in the previous patch will fix it here so long as the relation chain remains as is.",
+      "range": {
+        "startLine": 2073,
+        "startChar": 16,
+        "endLine": 2073,
+        "endChar": 60
+      },
+      "revId": "77dc5a9807571d6c4b76c8e18446867ac3bde971",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1cda2c4b_1d99e809",
+        "filename": "tests/unit/dsp/firmware_update.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 3601,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2026-12-04T05:00:23Z",
+      "side": 1,
+      "message": "Please guard each test individually",
+      "revId": "77dc5a9807571d6c4b76c8e18446867ac3bde971",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2de5ff9_f1a07740",
+        "filename": "tests/unit/dsp/firmware_update.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 3670,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2026-12-04T05:00:23Z",
+      "side": 1,
+      "message": "Please guard each test individually",
+      "revId": "77dc5a9807571d6c4b76c8e18446867ac3bde971",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    }
+  ]
+}
