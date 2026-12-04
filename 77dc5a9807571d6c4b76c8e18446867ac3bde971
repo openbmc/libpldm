@@ -41,6 +41,24 @@
       "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "02274026_813dd1dd",
+        "filename": "tests/unit/dsp/firmware_update.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 3601,
+      "author": {
+        "id": 1002297
+      },
+      "writtenOn": "2026-12-04T18:12:21Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "1cda2c4b_1d99e809",
+      "revId": "77dc5a9807571d6c4b76c8e18446867ac3bde971",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e2de5ff9_f1a07740",
@@ -54,6 +72,24 @@
       "writtenOn": "2026-12-04T05:00:23Z",
       "side": 1,
       "message": "Please guard each test individually",
+      "revId": "77dc5a9807571d6c4b76c8e18446867ac3bde971",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39b11da5_e1c2e373",
+        "filename": "tests/unit/dsp/firmware_update.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 3670,
+      "author": {
+        "id": 1002297
+      },
+      "writtenOn": "2026-12-04T18:12:21Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "e2de5ff9_f1a07740",
       "revId": "77dc5a9807571d6c4b76c8e18446867ac3bde971",
       "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
     }
