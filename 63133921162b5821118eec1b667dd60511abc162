@@ -24,6 +24,30 @@
       "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "be1cf2cf_f8c0fefc",
+        "filename": "src/dsp/firmware_update.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 2067,
+      "author": {
+        "id": 1002297
+      },
+      "writtenOn": "2026-12-04T18:11:23Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "8f4b6ff1_b03f96f3",
+      "range": {
+        "startLine": 2066,
+        "startChar": 1,
+        "endLine": 2067,
+        "endChar": 64
+      },
+      "revId": "63133921162b5821118eec1b667dd60511abc162",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "daec1d2e_c5e698d3",
@@ -37,6 +61,24 @@
       "writtenOn": "2026-12-04T04:47:05Z",
       "side": 1,
       "message": "Please guard each new test individually with `#if HAVE_LIBPLDM_API_TESTING`:\n\nhttps://github.com/openbmc/libpldm/blob/145ca2086dd7c40c74b8bf1c5582139ffc85e7de/CONTRIBUTING.md#L267-L269",
+      "revId": "63133921162b5821118eec1b667dd60511abc162",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18ffe3a6_dcff5293",
+        "filename": "tests/unit/dsp/firmware_update.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 3542,
+      "author": {
+        "id": 1002297
+      },
+      "writtenOn": "2026-12-04T18:11:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "daec1d2e_c5e698d3",
       "revId": "63133921162b5821118eec1b667dd60511abc162",
       "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
     }
