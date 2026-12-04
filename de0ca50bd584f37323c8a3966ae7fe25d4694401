@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "affb4879_9b9b9f4f",
+        "filename": "tests/unit/dsp/firmware_update.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 3627,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2026-12-04T05:27:24Z",
+      "side": 1,
+      "message": "This is why I ask that each test is guarded individually. If we don\u0027t do so they we start re-guarding ranges all over the place.",
+      "revId": "de0ca50bd584f37323c8a3966ae7fe25d4694401",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    }
+  ]
+}
