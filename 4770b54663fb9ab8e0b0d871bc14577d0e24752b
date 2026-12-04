@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "771bd643_020e007e",
+        "filename": "src/dsp/firmware_update.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2026-12-04T02:00:51Z",
+      "side": 1,
+      "message": "Rather than this can you please enumerate all remaining states as cases and have them return true, and then switch this to\n\n```\ndefault:\n    assert(false);\n    return false;\n```",
+      "range": {
+        "startLine": 290,
+        "startChar": 1,
+        "endLine": 291,
+        "endChar": 14
+      },
+      "revId": "4770b54663fb9ab8e0b0d871bc14577d0e24752b",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    }
+  ]
+}
