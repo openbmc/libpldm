@@ -19,6 +19,11 @@ Change categories:
 
 ### Added
 
+- dsp: pdr: Add correctly spelled containment types
+
+  - `PLDM_ENTITY_ASSOCIATION_PHYSICAL`
+  - `PLDM_ENTITY_ASSOCIATION_LOGICAL`
+
 - dsp: platform: Add iterators for effecter auxiliary names
 - dsp: platform: Add SetNumericEffecterEnable related APIs
 
@@ -68,6 +73,20 @@ Change categories:
   same type but preserves their multiplicity.
 
 ### Deprecated
+
+- Misspelled enum members:
+
+  - `PLDM_ENTITY_ASSOCIAION_PHYSICAL`
+  - `PLDM_ENTITY_ASSOCIAION_LOGICAL`
+
+  Users can migrate using the provided ast-grep configs:
+
+  ```text
+  ast-grep scan --update-all --rule evolutions/current/pldm-entity-associaion-physical.c.yml
+  ast-grep scan --update-all --rule evolutions/current/pldm-entity-associaion-logical.c.yml
+  ```
+
+  Configurations are also supplied for C++
 
 ### Removed
 

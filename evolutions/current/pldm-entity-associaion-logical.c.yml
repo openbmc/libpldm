@@ -1,0 +1,4 @@
+id: pldm-entity-associaion-logical
+language: c
+rule: { pattern: PLDM_ENTITY_ASSOCIAION_LOGICAL }
+fix: PLDM_ENTITY_ASSOCIATION_LOGICAL

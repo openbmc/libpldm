@@ -1,0 +1,4 @@
+id: pldm-entity-associaion-physical
+language: c
+rule: { pattern: PLDM_ENTITY_ASSOCIAION_PHYSICAL }
+fix: PLDM_ENTITY_ASSOCIATION_PHYSICAL
