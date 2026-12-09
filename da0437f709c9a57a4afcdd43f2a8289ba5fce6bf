@@ -69,6 +69,24 @@
       "parentUuid": "afb63972_b53896d3",
       "revId": "da0437f709c9a57a4afcdd43f2a8289ba5fce6bf",
       "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "150a127e_6337d7d8",
+        "filename": "src/dsp/firmware_update.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2026-12-09T01:28:05Z",
+      "side": 1,
+      "message": "It\u0027s a precondition that the state arguments are known to be valid. From there it\u0027s an invariant that the switch over `current_state` is exhaustive. Invariants are upheld by `assert()`:\n\n\nhttps://github.com/openbmc/libpldm/blob/0582d98b3ce3763a3063ad58c415f66bf9ec3a39/CONTRIBUTING.md#L273-L280\n\nGiven that we have documentation for the static function, it would be good to document the pre-condition.",
+      "parentUuid": "a01c2790_683cf17c",
+      "revId": "da0437f709c9a57a4afcdd43f2a8289ba5fce6bf",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
     }
   ]
 }
