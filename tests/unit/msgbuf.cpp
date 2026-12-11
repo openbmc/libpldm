@@ -980,41 +980,52 @@ TEST(msgbuf, pldm_msgbuf_span_string_ascii_under)
     EXPECT_EQ(pldm_msgbuf_complete(ctxExtract), -EOVERFLOW);
 }
 
-static size_t str16len(char16_t* startptr)
+static size_t str16len(void* start, size_t len)
 {
-    char16_t* endptr = startptr;
-    while (*endptr)
+    uint8_t* end = static_cast<uint8_t*>(start);
+    uint16_t val;
+
+    (void)len;
+    assert(len);
+    assert(!(len & 1));
+
+    do
     {
-        endptr++;
-    }
-    return endptr - startptr;
+        memcpy(&val, end, sizeof(val));
+        end += sizeof(val);
+        len -= sizeof(val);
+    } while (len && val);
+
+    assert(end != start);
+
+    return ((end - static_cast<uint8_t*>(start)) / sizeof(val)) - 1;
 }
 
 TEST(msgbuf, pldm_msgbuf_span_string_utf16_good)
 {
     struct pldm_msgbuf_ro _ctxExtract;
     struct pldm_msgbuf_ro* ctxExtract = &_ctxExtract;
-    uint8_t src[] __attribute__((aligned(alignof(char16_t)))) = {
-        0x11, 0x22, 0x11, 0x68, 0x22, 0x65, 0x33, 0x6c,
-        0x44, 0x6c, 0x55, 0x6f, 0x00, 0x00, 0x34, 0x12};
+    uint8_t src[] = {0x11, 0x22, 0x11, 0x68, 0x22, 0x65, 0x33, 0x6c,
+                     0x44, 0x6c, 0x55, 0x6f, 0x00, 0x00, 0x34, 0x12};
     const char expectData[] = {0x11, 0x68, 0x22, 0x65, 0x33, 0x6c,
                                0x44, 0x6c, 0x55, 0x6f, 0x00, 0x00};
     uint16_t testVal;
     uint16_t testVal1;
     void* retBuff = NULL;
+    size_t retLen = 0;
 
     ASSERT_EQ(pldm_msgbuf_init_errno(ctxExtract, 0, src, sizeof(src)), 0);
     EXPECT_EQ(pldm_msgbuf_extract_uint16(ctxExtract, testVal), 0);
     EXPECT_EQ(0x2211, testVal);
 
-    ASSERT_EQ(
-        pldm_msgbuf_span_string_utf16(ctxExtract, (const void**)&retBuff, NULL),
-        0);
+    ASSERT_EQ(pldm_msgbuf_span_string_utf16(ctxExtract, (const void**)&retBuff,
+                                            &retLen),
+              0);
     EXPECT_EQ(pldm_msgbuf_extract_uint16(ctxExtract, testVal1), 0);
     EXPECT_EQ(0x1234, testVal1);
 
     ASSERT_EQ(0ul, (uintptr_t)retBuff & (alignof(char16_t) - 1));
-    EXPECT_EQ(6ul, str16len((char16_t*)retBuff) + 1);
+    EXPECT_EQ(6ul, str16len(retBuff, retLen) + 1);
     EXPECT_EQ(0, memcmp(expectData, retBuff, sizeof(expectData)));
     EXPECT_EQ(pldm_msgbuf_complete(ctxExtract), 0);
 }
@@ -1040,14 +1051,14 @@ TEST(msgbuf, pldm_msgbuf_span_string_utf16_good2)
     EXPECT_EQ(pldm_msgbuf_extract_uint16(ctxExtract, testVal), 0);
     EXPECT_EQ(0x2211, testVal);
 
-    EXPECT_EQ(
-        pldm_msgbuf_span_string_utf16(ctxExtract, (const void**)&retBuff, NULL),
-        0);
+    EXPECT_EQ(pldm_msgbuf_span_string_utf16(ctxExtract, (const void**)&retBuff,
+                                            &length),
+              0);
 
     ASSERT_EQ(0ul, (uintptr_t)retBuff & (alignof(char16_t) - 1));
-    EXPECT_EQ(6ul, str16len((char16_t*)retBuff) + 1);
+    EXPECT_EQ(6ul, str16len(retBuff, length) + 1);
     EXPECT_EQ(memcmp(expectData, retBuff,
-                     sizeof(char16_t) * (str16len((char16_t*)retBuff) + 1)),
+                     sizeof(char16_t) * (str16len(retBuff, length) + 1)),
               0);
 
     EXPECT_EQ(pldm_msgbuf_extract_uint16(ctxExtract, testVal1), 0);
@@ -1156,12 +1167,12 @@ TEST(msgbuf, pldm_msgbuf_span_string_utf16_mix)
     EXPECT_EQ(strncmp(expectTag0, tag, strlen(tag) + 1), 0);
 
     EXPECT_EQ(
-        pldm_msgbuf_span_string_utf16(ctxExtract, (const void**)&name, NULL),
+        pldm_msgbuf_span_string_utf16(ctxExtract, (const void**)&name, &length),
         0);
     ASSERT_EQ(0ul, (uintptr_t)name & (alignof(char16_t) - 1));
-    EXPECT_EQ(5ul, str16len((char16_t*)name) + 1);
+    EXPECT_EQ(5ul, str16len(name, length) + 1);
     EXPECT_EQ(memcmp(expectName0, name,
-                     sizeof(char16_t) * (str16len((char16_t*)name) + 1)),
+                     sizeof(char16_t) * (str16len(name, length) + 1)),
               0);
 
     EXPECT_EQ(
@@ -1178,13 +1189,13 @@ TEST(msgbuf, pldm_msgbuf_span_string_utf16_mix)
         pldm_msgbuf_span_string_ascii(ctxExtract, (const void**)&tag2, NULL),
         0);
     EXPECT_EQ(strncmp(expectTag2, tag2, strlen(tag2) + 1), 0);
-    EXPECT_EQ(
-        pldm_msgbuf_span_string_utf16(ctxExtract, (const void**)&name2, NULL),
-        0);
+    EXPECT_EQ(pldm_msgbuf_span_string_utf16(ctxExtract, (const void**)&name2,
+                                            &length),
+              0);
     ASSERT_EQ(0ul, (uintptr_t)name2 & (alignof(char16_t) - 1));
-    EXPECT_EQ(4ul, str16len((char16_t*)name2) + 1);
+    EXPECT_EQ(4ul, str16len(name2, length) + 1);
     EXPECT_EQ(memcmp(expectName2, name2,
-                     sizeof(char16_t) * (str16len((char16_t*)name2) + 1)),
+                     sizeof(char16_t) * (str16len(name2, length) + 1)),
               0);
 
     EXPECT_EQ(pldm_msgbuf_extract_uint16(ctxExtract, test_val), 0);

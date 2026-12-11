@@ -14,6 +14,8 @@
 #include <cstring>
 #include <vector>
 
+#include "array.h"
+
 #include <gtest/gtest.h>
 
 constexpr auto hdrSize = sizeof(pldm_msg_hdr);
@@ -819,7 +821,7 @@ TEST(SetNumericEffecterValue, testGoodDecodeRequest)
 
     uint16_t reteffecter_id;
     uint8_t reteffecter_data_size;
-    uint8_t reteffecter_value[4];
+    uint32_t reteffecter_value;
 
     // NOLINTNEXTLINE(cppcoreguidelines-pro-type-reinterpret-cast)
     auto req = reinterpret_cast<pldm_msg*>(requestMsg.data());
@@ -836,14 +838,12 @@ TEST(SetNumericEffecterValue, testGoodDecodeRequest)
 
     auto rc = decode_set_numeric_effecter_value_req(
         req, requestMsg.size() - hdrSize, &reteffecter_id,
-        &reteffecter_data_size, reteffecter_value);
+        &reteffecter_data_size, (uint8_t*)&reteffecter_value);
 
-    // NOLINTNEXTLINE(cppcoreguidelines-pro-type-reinterpret-cast)
-    uint32_t value = *(reinterpret_cast<uint32_t*>(reteffecter_value));
     EXPECT_EQ(rc, PLDM_SUCCESS);
     EXPECT_EQ(reteffecter_id, effecter_id);
     EXPECT_EQ(reteffecter_data_size, effecter_data_size);
-    EXPECT_EQ(value, effecter_value);
+    EXPECT_EQ(reteffecter_value, effecter_value);
 }
 
 TEST(SetNumericEffecterValue, testBadDecodeRequest)
@@ -909,9 +909,10 @@ TEST(SetNumericEffecterValue, testGoodEncodeRequest)
     }
 
     EXPECT_EQ(effecter_data_size, req->effecter_data_size);
-    uint16_t* val = (uint16_t*)req->effecter_value;
-    *val = le16toh(*val);
-    EXPECT_EQ(effecter_value, *val);
+    uint16_t val;
+    memcpy(&val, req->effecter_value, sizeof(val));
+    val = le16toh(val);
+    EXPECT_EQ(effecter_value, val);
 }
 
 TEST(SetNumericEffecterValue, testBadEncodeRequest)
@@ -3583,8 +3584,8 @@ TEST(GetNumericEffecterValue, testGoodDecodeResponse)
     uint8_t retcompletionCode;
     uint8_t reteffecter_dataSize;
     uint8_t reteffecter_operState;
-    uint8_t retpendingValue[2];
-    uint8_t retpresentValue[2];
+    uint16_t retpendingValue;
+    uint16_t retpresentValue;
 
     // NOLINTNEXTLINE(cppcoreguidelines-pro-type-reinterpret-cast)
     auto response = reinterpret_cast<pldm_msg*>(responseMsg.data());
@@ -3606,17 +3607,15 @@ TEST(GetNumericEffecterValue, testGoodDecodeResponse)
 
     auto rc = decode_get_numeric_effecter_value_resp(
         response, responseMsg.size() - hdrSize, &retcompletionCode,
-        &reteffecter_dataSize, &reteffecter_operState, retpendingValue,
-        retpresentValue);
+        &reteffecter_dataSize, &reteffecter_operState,
+        (uint8_t*)&retpendingValue, (uint8_t*)&retpresentValue);
 
     EXPECT_EQ(rc, PLDM_SUCCESS);
     EXPECT_EQ(completionCode, retcompletionCode);
     EXPECT_EQ(effecter_dataSize, reteffecter_dataSize);
     EXPECT_EQ(effecter_operState, reteffecter_operState);
-    // NOLINTNEXTLINE(cppcoreguidelines-pro-type-reinterpret-cast)
-    EXPECT_EQ(pendingValue, *(reinterpret_cast<uint16_t*>(retpendingValue)));
-    // NOLINTNEXTLINE(cppcoreguidelines-pro-type-reinterpret-cast)
-    EXPECT_EQ(presentValue, *(reinterpret_cast<uint16_t*>(retpresentValue)));
+    EXPECT_EQ(pendingValue, retpendingValue);
+    EXPECT_EQ(presentValue, retpresentValue);
 }
 
 TEST(GetNumericEffecterValue, testBadDecodeResponse)
@@ -3980,7 +3979,7 @@ TEST(GetSensorReading, testGoodDecodeResponse)
     uint8_t retpresentState;
     uint8_t retpreviousState;
     uint8_t reteventState;
-    uint8_t retpresentReading[4];
+    uint32_t retpresentReading;
 
     // NOLINTNEXTLINE(cppcoreguidelines-pro-type-reinterpret-cast)
     auto response = reinterpret_cast<pldm_msg*>(responseMsg.data());
@@ -4005,7 +4004,7 @@ TEST(GetSensorReading, testGoodDecodeResponse)
         response, responseMsg.size() - hdrSize, &retcompletionCode,
         &retsensor_dataSize, &retsensor_operationalState,
         &retsensor_event_messageEnable, &retpresentState, &retpreviousState,
-        &reteventState, retpresentReading);
+        &reteventState, (uint8_t*)&retpresentReading);
 
     EXPECT_EQ(rc, PLDM_SUCCESS);
     EXPECT_EQ(completionCode, retcompletionCode);
@@ -4015,9 +4014,7 @@ TEST(GetSensorReading, testGoodDecodeResponse)
     EXPECT_EQ(presentState, retpresentState);
     EXPECT_EQ(previousState, retpreviousState);
     EXPECT_EQ(eventState, reteventState);
-    EXPECT_EQ(presentReading,
-              // NOLINTNEXTLINE(cppcoreguidelines-pro-type-reinterpret-cast)
-              *(reinterpret_cast<uint32_t*>(retpresentReading)));
+    EXPECT_EQ(presentReading, retpresentReading);
 }
 
 TEST(GetSensorReading, testBadDecodeResponse)
@@ -4069,8 +4066,7 @@ TEST(GetSensorReading, testBadDecodeResponse)
         response, responseMsg.size() - hdrSize, &retcompletionCode,
         &retsensor_dataSize, &retsensor_operationalState,
         &retsensor_event_messageEnable, &retpresent_state, &retprevious_state,
-        // NOLINTNEXTLINE(cppcoreguidelines-pro-type-reinterpret-cast)
-        &retevent_state, reinterpret_cast<uint8_t*>(&retpresentReading));
+        &retevent_state, &retpresentReading);
 
     EXPECT_EQ(rc, PLDM_ERROR_INVALID_DATA);
 }
@@ -6532,14 +6528,25 @@ TEST(GetStateEffecterStates, testBadDecodeResponse)
     EXPECT_EQ(rc, -EINVAL);
 }
 
-[[maybe_unused]] static size_t str16len(char16_t* startptr)
+static size_t str16len(void* start, size_t len)
 {
-    char16_t* endptr = startptr;
-    while (*endptr)
+    uint8_t* end = static_cast<uint8_t*>(start);
+    uint16_t val;
+
+    (void)len;
+    assert(len);
+    assert(!(len & 1));
+
+    do
     {
-        endptr++;
-    }
-    return endptr - startptr;
+        memcpy(&val, end, sizeof(val));
+        end += sizeof(val);
+        len -= sizeof(val);
+    } while (len && val);
+
+    assert(end != start);
+
+    return ((end - static_cast<uint8_t*>(start)) / sizeof(val)) - 1;
 }
 
 TEST(decodeEntityAuxNamePdrData, GoodTest)
@@ -6620,9 +6627,9 @@ TEST(decodeEntityAuxNamePdrData, GoodTest)
     ASSERT_EQ(0ul,
               (uintptr_t)decodedPdr->names[0].name & (alignof(char16_t) - 1));
     // NOLINTEND(clang-analyzer-unix.Malloc)
-    length = str16len((char16_t*)decodedPdr->names[0].name);
-    EXPECT_EQ(str16len((char16_t*)expectName0), length);
-    EXPECT_EQ(3ul, str16len((char16_t*)expectName0));
+    length = str16len(decodedPdr->names[0].name, ARRAY_SIZE(expectName0));
+    EXPECT_EQ(str16len((void*)expectName0, ARRAY_SIZE(expectName0)), length);
+    EXPECT_EQ(3ul, str16len((void*)expectName0, ARRAY_SIZE(expectName0)));
     EXPECT_EQ(memcmp(expectName0, decodedPdr->names[0].name,
                      sizeof(char16_t) * (length + 1)),
               0);
@@ -6635,9 +6642,10 @@ TEST(decodeEntityAuxNamePdrData, GoodTest)
     ASSERT_EQ(0ul,
               (uintptr_t)decodedPdr->names[1].name & (alignof(char16_t) - 1));
     // NOLINTEND(clang-analyzer-unix.Malloc)
-    length = str16len((char16_t*)decodedPdr->names[1].name);
-    EXPECT_EQ(str16len((char16_t*)expectName1), length);
-    EXPECT_EQ(2ul, str16len((char16_t*)expectName1));
+    length =
+        str16len((void*)decodedPdr->names[1].name, ARRAY_SIZE(expectName1));
+    EXPECT_EQ(str16len((void*)expectName1, ARRAY_SIZE(expectName1)), length);
+    EXPECT_EQ(2ul, str16len((void*)expectName1, ARRAY_SIZE(expectName1)));
     EXPECT_EQ(memcmp(expectName1, decodedPdr->names[1].name,
                      sizeof(char16_t) * (length + 1)),
               0);
@@ -6650,9 +6658,10 @@ TEST(decodeEntityAuxNamePdrData, GoodTest)
     ASSERT_EQ(0ul,
               (uintptr_t)decodedPdr->names[2].name & (alignof(char16_t) - 1));
     // NOLINTEND(clang-analyzer-unix.Malloc)
-    length = str16len((char16_t*)decodedPdr->names[2].name);
-    EXPECT_EQ(str16len((char16_t*)expectName2), length);
-    EXPECT_EQ(3ul, str16len((char16_t*)expectName2));
+    length =
+        str16len((void*)decodedPdr->names[2].name, ARRAY_SIZE(expectName2));
+    EXPECT_EQ(str16len((void*)expectName2, ARRAY_SIZE(expectName2)), length);
+    EXPECT_EQ(3ul, str16len((void*)expectName2, ARRAY_SIZE(expectName2)));
     EXPECT_EQ(memcmp(expectName2, decodedPdr->names[2].name,
                      sizeof(char16_t) * (length + 1)),
               0);
