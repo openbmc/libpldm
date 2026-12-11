@@ -29,6 +29,7 @@ compiler_args = [
     '-Wimplicit-fallthrough=5',
     '-Winit-self',
     '-Wlogical-op',
+    '-Wmissing-declarations',
     '-Wpointer-arith',
     '-Wsizeof-array-div',
     '-Wsizeof-pointer-div',

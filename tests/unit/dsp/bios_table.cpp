@@ -18,7 +18,7 @@
 using testing::ElementsAreArray;
 using Table = std::vector<uint8_t>;
 
-void buildTable(Table& table)
+static void buildTable(Table& table)
 {
     auto padSize = ((table.size() % 4) ? (4 - table.size() % 4) : 0);
     table.insert(table.end(), padSize, 0);
