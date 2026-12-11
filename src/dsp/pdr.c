@@ -1013,8 +1013,9 @@ static int64_t entity_association_pdr_add_children(
 	hdr->length = htole16(size - sizeof(struct pldm_pdr_hdr));
 	start += sizeof(struct pldm_pdr_hdr);
 
-	uint16_t *container_id = (uint16_t *)start;
-	*container_id = htole16(curr->first_child->entity.entity_container_id);
+	uint16_t container_id =
+		htole16(curr->first_child->entity.entity_container_id);
+	memcpy(start, &container_id, sizeof(container_id));
 	start += sizeof(uint16_t);
 	*start = association_type;
 	start += sizeof(uint8_t);

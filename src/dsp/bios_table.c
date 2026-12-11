@@ -218,11 +218,11 @@ int pldm_bios_table_attr_entry_enum_encode(
 	}
 	struct pldm_bios_attr_table_entry *attr_entry = entry;
 	attr_entry->metadata[0] = info->pv_num;
-	uint16_t *pv_hdls =
-		(uint16_t *)(attr_entry->metadata + 1 /* sizeof(pv num) */);
+	uint8_t *cursor = attr_entry->metadata + 1;
 	size_t i;
-	for (i = 0; i < info->pv_num; i++) {
-		pv_hdls[i] = htole16(info->pv_handle[i]);
+	for (i = 0; i < info->pv_num; cursor += sizeof(*info->pv_handle), i++) {
+		uint16_t pv_hdl = htole16(info->pv_handle[i]);
+		memcpy(cursor, &pv_hdl, sizeof(pv_hdl));
 	}
 	attr_entry->metadata[1 + info->pv_num * sizeof(uint16_t)] =
 		info->def_num;
@@ -267,11 +267,12 @@ int pldm_bios_table_attr_entry_enum_decode_pv_hdls(
 	ATTR_TYPE_EXPECT(entry->attr_type, PLDM_BIOS_ENUMERATION);
 	uint8_t num = entry->metadata[0];
 	num = num < pv_num ? num : pv_num;
+	const uint8_t *cursor = entry->metadata + sizeof(uint8_t);
 	size_t i;
-	for (i = 0; i < num; i++) {
-		uint16_t *hdl = (uint16_t *)(entry->metadata + sizeof(uint8_t) +
-					     i * sizeof(uint16_t));
-		pv_hdls[i] = le16toh(*hdl);
+	for (i = 0; i < num; cursor += sizeof(*pv_hdls), i++) {
+		uint16_t hdl;
+		memcpy(&hdl, cursor, sizeof(hdl));
+		pv_hdls[i] = le16toh(hdl);
 	}
 	return PLDM_SUCCESS;
 }
@@ -1239,7 +1240,9 @@ bool pldm_bios_table_checksum(const uint8_t *table, size_t size)
 		return false;
 	}
 
-	uint32_t src_crc = le32toh(*(uint32_t *)(table + size - 4));
+	uint32_t val;
+	memcpy(&val, table + size - 4, sizeof(val));
+	uint32_t src_crc = le32toh(val);
 	uint32_t dst_crc = pldm_edac_crc32(table, size - 4);
 
 	return src_crc == dst_crc;
