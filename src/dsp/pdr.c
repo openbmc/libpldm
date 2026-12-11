@@ -1019,11 +1019,15 @@ static int64_t entity_association_pdr_add_children(
 	*start = association_type;
 	start += sizeof(uint8_t);
 
-	pldm_entity *entity = (pldm_entity *)start;
-	entity->entity_type = htole16(curr->entity.entity_type);
-	entity->entity_instance_num = htole16(curr->entity.entity_instance_num);
-	entity->entity_container_id = htole16(curr->entity.entity_container_id);
-	start += sizeof(pldm_entity);
+	{
+		pldm_entity *entity = (pldm_entity *)start;
+		entity->entity_type = htole16(curr->entity.entity_type);
+		entity->entity_instance_num =
+			htole16(curr->entity.entity_instance_num);
+		entity->entity_container_id =
+			htole16(curr->entity.entity_container_id);
+		start += sizeof(pldm_entity);
+	}
 
 	*start = contained_count;
 	start += sizeof(uint8_t);

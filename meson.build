@@ -49,6 +49,7 @@ add_project_arguments(
 c_args = [
     '-Wbad-function-cast',
     '-Wnull-dereference',
+    '-Wshadow',
     '-Wstrict-prototypes',
 ]
 add_project_arguments(
