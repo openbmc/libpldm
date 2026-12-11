@@ -49,6 +49,42 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e0ef10a7_d2721057",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 12
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1003057
+      },
+      "writtenOn": "2026-12-11T09:32:58Z",
+      "side": 1,
+      "message": "Done, removed the parenthetical command/version detail entirely since it wasn\u0027t referenced elsewhere.",
+      "parentUuid": "e1d4503b_876db00f",
+      "revId": "5d64daf5fbe7032a54186cbd2d73da5453667bda",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4cf39378_796594aa",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 12
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1003057
+      },
+      "writtenOn": "2026-12-11T09:32:58Z",
+      "side": 1,
+      "message": "Done - removed the version reference along with the rest of that detail (see the other reply on this line) rather than just correcting it to v1.0.0, since it wasn\u0027t needed either way.",
+      "parentUuid": "f1bc4050_36f18e1b",
+      "revId": "5d64daf5fbe7032a54186cbd2d73da5453667bda",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7830e3e2_a2ae8e65",
         "filename": "/COMMIT_MSG",
         "patchSetId": 12
@@ -66,6 +102,24 @@
         "endLine": 11,
         "endChar": 30
       },
+      "revId": "5d64daf5fbe7032a54186cbd2d73da5453667bda",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "058f127b_7b66b4b1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 12
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1003057
+      },
+      "writtenOn": "2026-12-11T09:32:58Z",
+      "side": 1,
+      "message": "Done, removed.",
+      "parentUuid": "7830e3e2_a2ae8e65",
       "revId": "5d64daf5fbe7032a54186cbd2d73da5453667bda",
       "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
     },
@@ -95,6 +149,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5a17d3f0_1c652226",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 12
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1003057
+      },
+      "writtenOn": "2026-12-11T09:32:58Z",
+      "side": 1,
+      "message": "Done, removed the Usage section.",
+      "parentUuid": "e0a8b556_c28b0c48",
+      "revId": "5d64daf5fbe7032a54186cbd2d73da5453667bda",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cb4b50cd_25fa1d86",
         "filename": "/COMMIT_MSG",
         "patchSetId": 12
@@ -106,6 +178,24 @@
       "writtenOn": "2026-12-04T06:23:56Z",
       "side": 1,
       "message": "So it\u0027s great that this has been tested using pldmtool. However, what\u0027s \"the effector\"? Which effector? Which device? No one can really repeat what you did. It\u0027s also a fairly obvious way to test the functionality, so I prefer we remove this statement.",
+      "revId": "5d64daf5fbe7032a54186cbd2d73da5453667bda",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb657974_46f99ae2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 12
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1003057
+      },
+      "writtenOn": "2026-12-11T09:32:58Z",
+      "side": 1,
+      "message": "Done, removed the Tested section.",
+      "parentUuid": "cb4b50cd_25fa1d86",
       "revId": "5d64daf5fbe7032a54186cbd2d73da5453667bda",
       "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
     },
@@ -135,6 +225,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cd3b1d5f_de11d821",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 12
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1003057
+      },
+      "writtenOn": "2026-12-11T09:32:58Z",
+      "side": 1,
+      "message": "Done, updated to \"Vatsala Gupta\".",
+      "parentUuid": "00f3ca35_b1984d74",
+      "revId": "5d64daf5fbe7032a54186cbd2d73da5453667bda",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ea0825e9_fd143bb7",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 12
@@ -146,6 +254,24 @@
       "writtenOn": "2026-11-27T02:27:28Z",
       "side": 1,
       "message": "Can we have another patch to stabilize these APIs so that they can be used in other patch without breaking the CI?\nhttps://gerrit.openbmc.org/c/openbmc/pldm/+/94885",
+      "revId": "5d64daf5fbe7032a54186cbd2d73da5453667bda",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "adce65b7_b805380d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003057
+      },
+      "writtenOn": "2026-12-11T09:32:58Z",
+      "side": 1,
+      "message": "Agreed - once this lands I\u0027ll follow up with a dedicated stabilisation patch (similar in spirit to 94885/95360) so pldmtool and other consumers aren\u0027t stuck depending on ABI_TESTING. Tracking that as a follow-up rather than folding it into this change.",
+      "parentUuid": "ea0825e9_fd143bb7",
       "revId": "5d64daf5fbe7032a54186cbd2d73da5453667bda",
       "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
     },
@@ -175,6 +301,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "488d48e7_3cb4a266",
+        "filename": "include/libpldm/platform.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 1485,
+      "author": {
+        "id": 1003057
+      },
+      "writtenOn": "2026-12-11T09:32:58Z",
+      "side": 1,
+      "message": "Done, trimmed the doc comment to just \"SetStateEffecterEnables request parameters.\"",
+      "parentUuid": "15e3df05_e878313f",
+      "revId": "5d64daf5fbe7032a54186cbd2d73da5453667bda",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bf15db1d_a9eb1001",
         "filename": "include/libpldm/platform.h",
         "patchSetId": 12
@@ -198,6 +342,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a486b5f1_e6788009",
+        "filename": "include/libpldm/platform.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 1500,
+      "author": {
+        "id": 1003057
+      },
+      "writtenOn": "2026-12-11T09:32:58Z",
+      "side": 1,
+      "message": "Done. Removed the single-field pldm_platform_set_state_effecter_enables_resp struct entirely; encode_pldm_platform_set_state_effecter_enables_resp() now takes completion_code directly as uint8_t, and decode_pldm_platform_set_state_effecter_enables_resp() takes uint8_t *completion_code, matching the pattern already used for decode_pldm_platform_set_numeric_sensor_enable_resp().",
+      "parentUuid": "bf15db1d_a9eb1001",
+      "revId": "5d64daf5fbe7032a54186cbd2d73da5453667bda",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6180680d_106f9a10",
         "filename": "include/libpldm/platform.h",
         "patchSetId": 12
@@ -215,6 +377,24 @@
         "endLine": 1506,
         "endChar": 60
       },
+      "revId": "5d64daf5fbe7032a54186cbd2d73da5453667bda",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3adc3920_db912f15",
+        "filename": "include/libpldm/platform.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 1506,
+      "author": {
+        "id": 1003057
+      },
+      "writtenOn": "2026-12-11T09:32:58Z",
+      "side": 1,
+      "message": "Done, replaced with \"Message\u0027s instance id\" on both the request and response encode docs, matching the convention used elsewhere in this header.",
+      "parentUuid": "6180680d_106f9a10",
       "revId": "5d64daf5fbe7032a54186cbd2d73da5453667bda",
       "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
     },
@@ -261,6 +441,42 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b8864949_415da63b",
+        "filename": "src/dsp/platform.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1003057
+      },
+      "writtenOn": "2026-12-11T09:32:58Z",
+      "side": 1,
+      "message": "Done, renamed to is_pldm_platform_set_state_effecter_enables_valid().",
+      "parentUuid": "e5e699f4_6af6f4bf",
+      "revId": "5d64daf5fbe7032a54186cbd2d73da5453667bda",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbef27e9_22a79f35",
+        "filename": "src/dsp/platform.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1003057
+      },
+      "writtenOn": "2026-12-11T09:32:58Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "f3e54d8b_a2da9f31",
+      "revId": "5d64daf5fbe7032a54186cbd2d73da5453667bda",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c45d91d4_bffeaad9",
         "filename": "src/dsp/platform.c",
         "patchSetId": 12
@@ -278,6 +494,24 @@
         "endLine": 204,
         "endChar": 3
       },
+      "revId": "5d64daf5fbe7032a54186cbd2d73da5453667bda",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98471f2c_ef270f26",
+        "filename": "src/dsp/platform.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1003057
+      },
+      "writtenOn": "2026-12-11T09:32:58Z",
+      "side": 1,
+      "message": "Done, extracted to is_pldm_platform_set_state_effecter_enables_op_field_valid(), annotated LIBPLDM_CC_NONNULL, and the main validator now loops over it.",
+      "parentUuid": "c45d91d4_bffeaad9",
       "revId": "5d64daf5fbe7032a54186cbd2d73da5453667bda",
       "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
     },
@@ -307,6 +541,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a5bed823_e51f4ab7",
+        "filename": "src/dsp/platform.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1003057
+      },
+      "writtenOn": "2026-12-11T09:32:58Z",
+      "side": 1,
+      "message": "Done - rewrote this as PLDM_PLATFORM_SET_STATE_EFFECTER_ENABLES_REQ_MIN_BYTES + 2 * (req-\u003ecomposite_effecter_count - 1), reusing the existing macro for the fixed 3-byte prefix instead of the bare literal (composite_effecter_count is already guaranteed \u003e\u003d 1 by this point). Let me know if you intended something else here, e.g. redefining REQ_MIN_BYTES itself.",
+      "parentUuid": "84434633_54680730",
+      "revId": "5d64daf5fbe7032a54186cbd2d73da5453667bda",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f5119a3a_b4c027bd",
         "filename": "src/dsp/platform.c",
         "patchSetId": 12
@@ -330,6 +582,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9978f610_e46dd347",
+        "filename": "src/dsp/platform.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1003057
+      },
+      "writtenOn": "2026-12-11T09:32:58Z",
+      "side": 1,
+      "message": "Done, extracted to encode_pldm_platform_set_state_effecter_enables_op_field().",
+      "parentUuid": "f5119a3a_b4c027bd",
+      "revId": "5d64daf5fbe7032a54186cbd2d73da5453667bda",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fc8edf71_e101820a",
         "filename": "src/dsp/platform.c",
         "patchSetId": 12
@@ -341,6 +611,24 @@
       "writtenOn": "2026-12-04T06:23:56Z",
       "side": 1,
       "message": "Need to test the return value here for errors as you use `req-\u003ecomposite_effecter_count` below.",
+      "revId": "5d64daf5fbe7032a54186cbd2d73da5453667bda",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79534fee_f14ef781",
+        "filename": "src/dsp/platform.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1003057
+      },
+      "writtenOn": "2026-12-11T09:32:58Z",
+      "side": 1,
+      "message": "Done, now capturing the return value of the composite_effecter_count extract and bailing out via pldm_msgbuf_discard() before the count is used.",
+      "parentUuid": "fc8edf71_e101820a",
       "revId": "5d64daf5fbe7032a54186cbd2d73da5453667bda",
       "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
     },
@@ -370,6 +658,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a20dd7d6_611cffa8",
+        "filename": "src/dsp/platform.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1003057
+      },
+      "writtenOn": "2026-12-11T09:32:58Z",
+      "side": 1,
+      "message": "Done, extracted to decode_pldm_platform_set_state_effecter_enables_op_field().",
+      "parentUuid": "7888b156_424dbeb1",
+      "revId": "5d64daf5fbe7032a54186cbd2d73da5453667bda",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8a29142e_a2936a6c",
         "filename": "tests/fuzz/fuzz.c",
         "patchSetId": 12
@@ -381,6 +687,24 @@
       "writtenOn": "2026-12-04T06:23:56Z",
       "side": 1,
       "message": "Unlike the unit tests I don\u0027t require that we guard functions in the fuzz sources. The fuzz sources always require the testing ABI be enabled.\n\nPlease remove.",
+      "revId": "5d64daf5fbe7032a54186cbd2d73da5453667bda",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e73354c5_cc79efe1",
+        "filename": "tests/fuzz/fuzz.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1003057
+      },
+      "writtenOn": "2026-12-11T09:32:58Z",
+      "side": 1,
+      "message": "Done, removed the guard around both decode fuzz functions.",
+      "parentUuid": "8a29142e_a2936a6c",
       "revId": "5d64daf5fbe7032a54186cbd2d73da5453667bda",
       "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
     },
@@ -404,6 +728,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "12352142_0e4e4202",
+        "filename": "tests/fuzz/fuzz.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1003057
+      },
+      "writtenOn": "2026-12-11T09:32:58Z",
+      "side": 1,
+      "message": "Done, removed - the two decode entries are now unconditional in the array.",
+      "parentUuid": "3f9fe6a4_c4436881",
+      "revId": "5d64daf5fbe7032a54186cbd2d73da5453667bda",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4f1fdc5c_aeb6699f",
         "filename": "tests/fuzz/fuzz.c",
         "patchSetId": 12
@@ -415,6 +757,24 @@
       "writtenOn": "2026-12-04T06:23:56Z",
       "side": 1,
       "message": "Please keep the list in sorted order.",
+      "revId": "5d64daf5fbe7032a54186cbd2d73da5453667bda",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4b835d1_85da2756",
+        "filename": "tests/fuzz/fuzz.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1003057
+      },
+      "writtenOn": "2026-12-11T09:32:58Z",
+      "side": 1,
+      "message": "They\u0027re already in req-before-resp order relative to each other. The rest of the array isn\u0027t strictly alphabetical either, so I left the existing entries as-is rather than reordering unrelated lines - happy to do a full re-sort if that\u0027s what you\u0027d prefer.",
+      "parentUuid": "4f1fdc5c_aeb6699f",
       "revId": "5d64daf5fbe7032a54186cbd2d73da5453667bda",
       "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
     },
@@ -438,6 +798,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a2c8749c_26a6ec02",
+        "filename": "tests/fuzz/fuzz.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 489,
+      "author": {
+        "id": 1003057
+      },
+      "writtenOn": "2026-12-11T09:32:58Z",
+      "side": 1,
+      "message": "Done, removed the guard around both encode fuzz functions.",
+      "parentUuid": "679deaef_863080c0",
+      "revId": "5d64daf5fbe7032a54186cbd2d73da5453667bda",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a70d2df5_b7138208",
         "filename": "tests/fuzz/fuzz.c",
         "patchSetId": 12
@@ -449,6 +827,24 @@
       "writtenOn": "2026-12-04T06:23:56Z",
       "side": 1,
       "message": "Regarding the comment on line 507, you\u0027ll need to test the return value here.",
+      "revId": "5d64daf5fbe7032a54186cbd2d73da5453667bda",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76f8df17_aa8dd859",
+        "filename": "tests/fuzz/fuzz.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 506,
+      "author": {
+        "id": 1003057
+      },
+      "writtenOn": "2026-12-11T09:32:58Z",
+      "side": 1,
+      "message": "Done, now checking the return value before using composite_effecter_count as the loop bound.",
+      "parentUuid": "a70d2df5_b7138208",
       "revId": "5d64daf5fbe7032a54186cbd2d73da5453667bda",
       "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
     },
@@ -478,6 +874,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a2abfa79_a5e2da54",
+        "filename": "tests/fuzz/fuzz.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 507,
+      "author": {
+        "id": 1003057
+      },
+      "writtenOn": "2026-12-11T09:32:58Z",
+      "side": 1,
+      "message": "Done, the loop now terminates at req.composite_effecter_count (also bounded by ARRAY_SIZE for safety).",
+      "parentUuid": "ff61e839_f9f90287",
+      "revId": "5d64daf5fbe7032a54186cbd2d73da5453667bda",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3ec84fba_b71ea260",
         "filename": "tests/fuzz/fuzz.c",
         "patchSetId": 12
@@ -489,6 +903,24 @@
       "writtenOn": "2026-12-04T06:23:56Z",
       "side": 1,
       "message": "Remove this please.",
+      "revId": "5d64daf5fbe7032a54186cbd2d73da5453667bda",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b61d06df_eb2f2444",
+        "filename": "tests/fuzz/fuzz.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 556,
+      "author": {
+        "id": 1003057
+      },
+      "writtenOn": "2026-12-11T09:32:58Z",
+      "side": 1,
+      "message": "Done, removed.",
+      "parentUuid": "3ec84fba_b71ea260",
       "revId": "5d64daf5fbe7032a54186cbd2d73da5453667bda",
       "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
     },
@@ -512,6 +944,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "67b65292_15a6994d",
+        "filename": "tests/fuzz/fuzz.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 558,
+      "author": {
+        "id": 1003057
+      },
+      "writtenOn": "2026-12-11T09:32:58Z",
+      "side": 1,
+      "message": "Same as the decode-side list - already in req/resp order; happy to fully re-sort if you\u0027d like.",
+      "parentUuid": "9b27c21c_9648b92a",
+      "revId": "5d64daf5fbe7032a54186cbd2d73da5453667bda",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0645c8c9_a547c5da",
         "filename": "tests/unit/dsp/platform.cpp",
         "patchSetId": 12
@@ -529,6 +979,24 @@
         "endLine": 108,
         "endChar": 5
       },
+      "revId": "5d64daf5fbe7032a54186cbd2d73da5453667bda",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a938c305_dce9f89c",
+        "filename": "tests/unit/dsp/platform.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1003057
+      },
+      "writtenOn": "2026-12-11T09:32:58Z",
+      "side": 1,
+      "message": "Done, split into encodeRequestWireFormat and decodeRequestWireFormat.",
+      "parentUuid": "0645c8c9_a547c5da",
       "revId": "5d64daf5fbe7032a54186cbd2d73da5453667bda",
       "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
     },
@@ -569,6 +1037,42 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a37d4b64_ca42b5c2",
+        "filename": "tests/unit/dsp/platform.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1003057
+      },
+      "writtenOn": "2026-12-11T09:32:58Z",
+      "side": 1,
+      "message": "Done, split into encodeRequestInvalidCount, encodeRequestBoundaryCounts, encodeRequestShortBuffer, decodeRequestInvalidCount, and decodeRequestTruncatedAndTrailingPayload - each testing one boundary/behaviour explicitly instead of sweeping the full count/length space.",
+      "parentUuid": "d6cb65cb_f342ffb9",
+      "revId": "5d64daf5fbe7032a54186cbd2d73da5453667bda",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "caeb9aa3_4e5fef2b",
+        "filename": "tests/unit/dsp/platform.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1003057
+      },
+      "writtenOn": "2026-12-11T09:32:58Z",
+      "side": 1,
+      "message": "Done, every new test now has its own #if HAVE_LIBPLDM_API_TESTING / #endif.",
+      "parentUuid": "e22752f2_75e42350",
+      "revId": "5d64daf5fbe7032a54186cbd2d73da5453667bda",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d7389327_cda089b6",
         "filename": "tests/unit/dsp/platform.cpp",
         "patchSetId": 12
@@ -580,6 +1084,24 @@
       "writtenOn": "2026-12-04T06:23:56Z",
       "side": 1,
       "message": "no magic numbers please.",
+      "revId": "5d64daf5fbe7032a54186cbd2d73da5453667bda",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de943dd1_77630317",
+        "filename": "tests/unit/dsp/platform.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1003057
+      },
+      "writtenOn": "2026-12-11T09:32:58Z",
+      "side": 1,
+      "message": "Done, replaced the hardcoded sizes with the REQ_MIN_BYTES/REQ_MAX_BYTES constants.",
+      "parentUuid": "d7389327_cda089b6",
       "revId": "5d64daf5fbe7032a54186cbd2d73da5453667bda",
       "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
     },
@@ -609,6 +1131,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c72d0b4b_a1007ae4",
+        "filename": "tests/unit/dsp/platform.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1003057
+      },
+      "writtenOn": "2026-12-11T09:32:58Z",
+      "side": 1,
+      "message": "Done, the manual byte-by-byte loop is gone now that the test only checks explicit boundary cases instead of sweeping all lengths.",
+      "parentUuid": "a5919e4f_a020ba7f",
+      "revId": "5d64daf5fbe7032a54186cbd2d73da5453667bda",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cddf42ad_b12fd738",
         "filename": "tests/unit/dsp/platform.cpp",
         "patchSetId": 12
@@ -620,6 +1160,24 @@
       "writtenOn": "2026-12-04T06:23:56Z",
       "side": 1,
       "message": "Magic numbers again.",
+      "revId": "5d64daf5fbe7032a54186cbd2d73da5453667bda",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7333913a_7a907c7f",
+        "filename": "tests/unit/dsp/platform.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1003057
+      },
+      "writtenOn": "2026-12-11T09:32:58Z",
+      "side": 1,
+      "message": "Done, same fix as above.",
+      "parentUuid": "cddf42ad_b12fd738",
       "revId": "5d64daf5fbe7032a54186cbd2d73da5453667bda",
       "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
     },
@@ -649,6 +1207,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "519f66b0_dc4ff1cb",
+        "filename": "tests/unit/dsp/platform.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1003057
+      },
+      "writtenOn": "2026-12-11T09:32:58Z",
+      "side": 1,
+      "message": "Done, split requestFieldValues into encodeDecodeRequestOperationalStateValues and encodeDecodeRequestEventMsgEnableValues, each with a single flat loop over representative valid/invalid values instead of the triple-nested sweep over all 256 byte values at all 8 indices.",
+      "parentUuid": "c73a033a_e6e44505",
+      "revId": "5d64daf5fbe7032a54186cbd2d73da5453667bda",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5796cc2a_8cf8de85",
         "filename": "tests/unit/dsp/platform.cpp",
         "patchSetId": 12
@@ -660,6 +1236,24 @@
       "writtenOn": "2026-12-04T06:23:56Z",
       "side": 1,
       "message": "Please stop with the loops.",
+      "revId": "5d64daf5fbe7032a54186cbd2d73da5453667bda",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd71d665_8fe87cc9",
+        "filename": "tests/unit/dsp/platform.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1003057
+      },
+      "writtenOn": "2026-12-11T09:32:58Z",
+      "side": 1,
+      "message": "Done, requestIdentifiersAndUnusedFields is now straight-line code with no loop.",
+      "parentUuid": "5796cc2a_8cf8de85",
       "revId": "5d64daf5fbe7032a54186cbd2d73da5453667bda",
       "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
     }
