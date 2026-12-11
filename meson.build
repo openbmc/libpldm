@@ -50,6 +50,7 @@ add_project_arguments(
 
 c_args = [
     '-Wbad-function-cast',
+    '-Wjump-misses-init',
     '-Wnull-dereference',
     '-Wshadow',
     '-Wstrict-prototypes',

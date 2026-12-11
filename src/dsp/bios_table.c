@@ -1207,11 +1207,13 @@ int pldm_bios_table_attr_value_copy_and_update(
 		copied_length += length;
 	}
 
-	size_t pad_checksum_size =
-		pldm_bios_table_pad_checksum_size(copied_length);
-	if ((pad_checksum_size + copied_length) > buffer_length) {
-		rc = PLDM_ERROR_INVALID_LENGTH;
-		goto out;
+	{
+		size_t pad_checksum_size =
+			pldm_bios_table_pad_checksum_size(copied_length);
+		if ((pad_checksum_size + copied_length) > buffer_length) {
+			rc = PLDM_ERROR_INVALID_LENGTH;
+			goto out;
+		}
 	}
 
 	rc = pldm_bios_table_append_pad_checksum(dest_table, buffer_length,
