@@ -37,6 +37,7 @@ compiler_args = [
     '-Wstringop-overflow=4',
     '-Wundef',
     '-Wuninitialized',
+    '-Wunused-macros',
     '-Wvla',
     '-Wzero-length-bounds',
     '-fdelete-null-pointer-checks',

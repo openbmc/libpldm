@@ -232,12 +232,6 @@ int pldm_bios_table_attr_entry_enum_encode(
 	return PLDM_SUCCESS;
 }
 
-#define ATTR_TYPE_EXPECT(type, expected)                                       \
-	do {                                                                   \
-		if ((type) != (expected) && (type) != ((expected) | 0x80))     \
-			return PLDM_ERROR_INVALID_DATA;                        \
-	} while (0)
-
 LIBPLDM_ABI_STABLE
 int pldm_bios_table_attr_entry_enum_decode_pv_num(
 	const struct pldm_bios_attr_table_entry *entry, uint8_t *pv_num)
