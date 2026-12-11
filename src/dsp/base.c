@@ -269,7 +269,7 @@ int encode_get_commands_resp(uint8_t instance_id, uint8_t completion_code,
 		if (commands == NULL) {
 			return PLDM_ERROR_INVALID_DATA;
 		}
-		memcpy(response->commands, &(commands->byte),
+		memcpy(response->commands, commands,
 		       PLDM_MAX_CMDS_PER_TYPE / 8);
 	}
 
@@ -296,8 +296,7 @@ int decode_get_commands_resp(const struct pldm_msg *msg, size_t payload_length,
 	struct pldm_get_commands_resp *response =
 		(struct pldm_get_commands_resp *)msg->payload;
 
-	memcpy(&(commands->byte), response->commands,
-	       PLDM_MAX_CMDS_PER_TYPE / 8);
+	memcpy(commands, response->commands, PLDM_MAX_CMDS_PER_TYPE / 8);
 
 	return PLDM_SUCCESS;
 }

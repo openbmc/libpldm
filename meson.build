@@ -25,6 +25,7 @@ add_project_arguments('-D_GNU_SOURCE', language: ['c'])
 cc = meson.get_compiler('c')
 
 compiler_args = [
+    '-Warray-bounds=2',
     '-Wimplicit-fallthrough=5',
     '-Winit-self',
     '-Wlogical-op',

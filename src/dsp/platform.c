@@ -3059,7 +3059,11 @@ int decode_numeric_effecter_pdr_data(
 		return pldm_xlate_errno(rc);
 	}
 
-	memcpy(&pdr_value->hdr, &hdr, sizeof(hdr));
+	pdr_value->hdr.record_handle = hdr.record_handle;
+	pdr_value->hdr.version = hdr.version;
+	pdr_value->hdr.type = hdr.type;
+	pdr_value->hdr.record_change_num = hdr.record_change_num;
+	pdr_value->hdr.length = hdr.length;
 
 	pldm_msgbuf_extract(buf, pdr_value->terminus_handle);
 	pldm_msgbuf_extract(buf, pdr_value->effecter_id);
