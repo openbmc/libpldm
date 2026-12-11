@@ -24,6 +24,18 @@ Change categories:
 
 ### Changed
 
+- meson: Ratchet up the warnings for C and C++
+
+  `abi-compliance-checker` asserts that as a consequence, there are changes to
+  the argument register selections for the following functions:
+
+  - `pldm_pdr_remove_fru_record_set_by_rsi()`
+  - `decode_get_pdr_repository_info_resp()`
+  - `encode_bios_attribute_update_event_req()`
+  - `encode_platform_event_message_req()`
+
+  Capture the changes.
+
 - dsp: firmware_update: Stabilise RequestDownstreamDeviceUpdate requester APIs
 - dsp: firmware_update: Rename downstream device update symbols
 - Stabilise:

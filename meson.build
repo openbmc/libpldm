@@ -23,15 +23,47 @@ endif
 add_project_arguments('-D_GNU_SOURCE', language: ['c'])
 
 cc = meson.get_compiler('c')
-if cc.has_argument('-Wvla')
-    add_project_arguments('-Wvla', language: ['c'])
-endif
+
+compiler_args = [
+    '-Wimplicit-fallthrough=5',
+    '-Winit-self',
+    '-Wlogical-op',
+    '-Wpointer-arith',
+    '-Wsizeof-array-div',
+    '-Wsizeof-pointer-div',
+    '-Wsizeof-pointer-memaccess',
+    '-Wstrict-overflow=2',
+    '-Wstringop-overflow=4',
+    '-Wuninitialized',
+    '-Wvla',
+    '-Wzero-length-bounds',
+    '-fdelete-null-pointer-checks',
+    '-ftree-vrp',
+]
+add_project_arguments(
+    cc.get_supported_arguments(compiler_args),
+    language: ['c'],
+)
+
+c_args = [
+    '-Wbad-function-cast',
+    '-Wnull-dereference',
+    '-Wstrict-prototypes',
+]
+add_project_arguments(
+    cc.get_supported_arguments(c_args),
+    language: ['c'],
+)
 
 if get_option('bindings').contains('cpp') or get_option('tests')
     cpp = meson.get_compiler('cpp')
     if cpp.has_argument('-Wno-psabi')
         add_project_arguments('-Wno-psabi', language: ['cpp'])
     endif
+    add_project_arguments(
+        cpp.get_supported_arguments(compiler_args),
+        language: ['cpp'],
+    )
 endif
 
 # avoid using different compilers across C/C++

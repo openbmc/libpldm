@@ -2,7 +2,7 @@ $VAR1 = {
   'ABI_DUMPER_VERSION' => '1.4',
   'ABI_DUMP_VERSION' => '3.5',
   'Arch' => 'x86_64',
-  'GccVersion' => '16.0.1',
+  'GccVersion' => '16.2.0',
   'Headers' => {
     'firmware_update.hpp' => 1,
     'types.hpp' => 1
@@ -38,28 +38,28 @@ $VAR1 = {
     'types.cpp' => 1
   },
   'SymbolInfo' => {
-    '119298' => {
-      'Class' => '119225',
+    '119317' => {
+      'Class' => '119244',
       'Header' => 'firmware_update.hpp',
       'Line' => '361',
       'MnglName' => '_ZN4pldm9fw_update13PackageParser5parseERKSt4spanIKhLm18446744073709551615EENS0_10PackagePinE',
       'Param' => {
         '0' => {
           'name' => 'pkg',
-          'type' => '119904'
+          'type' => '119923'
         },
         '1' => {
           'name' => 'pin',
-          'type' => '117235'
+          'type' => '117254'
         }
       },
-      'Return' => '73157',
+      'Return' => '73167',
       'ShortName' => 'parse',
       'Source' => 'firmware_update.cpp',
       'SourceLine' => '443',
       'Static' => 1
     },
-    '124369' => {
+    '124388' => {
       'Destructor' => 1,
       'Header' => 'firmware_update.hpp',
       'Line' => '315',
@@ -67,13 +67,13 @@ $VAR1 = {
       'Param' => {
         '0' => {
           'name' => 'this',
-          'type' => '121955'
+          'type' => '121974'
         }
       }
     },
-    '181182' => {
+    '181205' => {
       'Artificial' => 1,
-      'Class' => '119031',
+      'Class' => '119050',
       'Constructor' => 1,
       'Header' => 'firmware_update.hpp',
       'InLine' => 1,
@@ -82,18 +82,18 @@ $VAR1 = {
       'Param' => {
         '0' => {
           'name' => 'this',
-          'type' => '122115'
+          'type' => '122134'
         },
         '1' => {
           'name' => 'p1',
-          'type' => '122923'
+          'type' => '122942'
         }
       },
       'ShortName' => 'PackageParserError'
     },
-    '181183' => {
+    '181206' => {
       'Artificial' => 1,
-      'Class' => '119031',
+      'Class' => '119050',
       'Constructor' => 1,
       'Header' => 'firmware_update.hpp',
       'InLine' => 1,
@@ -102,18 +102,18 @@ $VAR1 = {
       'Param' => {
         '0' => {
           'name' => 'this',
-          'type' => '122115'
+          'type' => '122134'
         },
         '1' => {
           'name' => 'p1',
-          'type' => '122923'
+          'type' => '122942'
         }
       },
       'ShortName' => 'PackageParserError'
     },
-    '232584' => {
+    '232605' => {
       'Artificial' => 1,
-      'Class' => '119031',
+      'Class' => '119050',
       'Constructor' => 1,
       'Header' => 'firmware_update.hpp',
       'InLine' => 1,
@@ -122,11 +122,11 @@ $VAR1 = {
       'Param' => {
         '0' => {
           'name' => 'this',
-          'type' => '122115'
+          'type' => '122134'
         },
         '1' => {
           'name' => 'p1',
-          'type' => '122908'
+          'type' => '122927'
         }
       },
       'Reg' => {
@@ -134,9 +134,9 @@ $VAR1 = {
       },
       'ShortName' => 'PackageParserError'
     },
-    '232585' => {
+    '232606' => {
       'Artificial' => 1,
-      'Class' => '119031',
+      'Class' => '119050',
       'Constructor' => 1,
       'Header' => 'firmware_update.hpp',
       'InLine' => 1,
@@ -145,11 +145,11 @@ $VAR1 = {
       'Param' => {
         '0' => {
           'name' => 'this',
-          'type' => '122115'
+          'type' => '122134'
         },
         '1' => {
           'name' => 'p1',
-          'type' => '122908'
+          'type' => '122927'
         }
       },
       'Reg' => {
@@ -157,9 +157,9 @@ $VAR1 = {
       },
       'ShortName' => 'PackageParserError'
     },
-    '251938' => {
+    '251958' => {
       'Artificial' => 1,
-      'Class' => '119031',
+      'Class' => '119050',
       'Destructor' => 1,
       'Header' => 'firmware_update.hpp',
       'InLine' => 1,
@@ -168,14 +168,14 @@ $VAR1 = {
       'Param' => {
         '0' => {
           'name' => 'this',
-          'type' => '122115'
+          'type' => '122134'
         }
       },
       'ShortName' => 'PackageParserError'
     },
-    '251939' => {
+    '251959' => {
       'Artificial' => 1,
-      'Class' => '119031',
+      'Class' => '119050',
       'Destructor' => 1,
       'Header' => 'firmware_update.hpp',
       'InLine' => 1,
@@ -184,13 +184,13 @@ $VAR1 = {
       'Param' => {
         '0' => {
           'name' => 'this',
-          'type' => '122115'
+          'type' => '122134'
         }
       },
       'ShortName' => 'PackageParserError'
     },
-    '488079' => {
-      'Class' => '118803',
+    '488103' => {
+      'Class' => '118822',
       'Destructor' => 1,
       'Header' => 'firmware_update.hpp',
       'Line' => '315',
@@ -198,16 +198,16 @@ $VAR1 = {
       'Param' => {
         '0' => {
           'name' => 'this',
-          'type' => '121955'
+          'type' => '121974'
         }
       },
       'ShortName' => 'Package',
       'Source' => 'types.cpp',
       'SourceLine' => '424'
     },
-    '489088' => {
+    '489112' => {
       'Artificial' => 1,
-      'Class' => '117083',
+      'Class' => '117102',
       'Constructor' => 1,
       'Header' => 'types.hpp',
       'InLine' => 1,
@@ -216,14 +216,14 @@ $VAR1 = {
       'Param' => {
         '0' => {
           'name' => 'this',
-          'type' => '489056'
+          'type' => '489080'
         }
       },
       'ShortName' => 'GrowableStruct'
     },
-    '489089' => {
+    '489113' => {
       'Artificial' => 1,
-      'Class' => '117083',
+      'Class' => '117102',
       'Constructor' => 1,
       'Header' => 'types.hpp',
       'InLine' => 1,
@@ -232,14 +232,14 @@ $VAR1 = {
       'Param' => {
         '0' => {
           'name' => 'this',
-          'type' => '489056'
+          'type' => '489080'
         }
       },
       'ShortName' => 'GrowableStruct'
     },
-    '491731' => {
+    '491755' => {
       'Artificial' => 1,
-      'Class' => '116998',
+      'Class' => '117017',
       'Constructor' => 1,
       'Header' => 'types.hpp',
       'InLine' => 1,
@@ -248,14 +248,14 @@ $VAR1 = {
       'Param' => {
         '0' => {
           'name' => 'this',
-          'type' => '491699'
+          'type' => '491723'
         }
       },
       'ShortName' => 'GrowableStruct'
     },
-    '491732' => {
+    '491756' => {
       'Artificial' => 1,
-      'Class' => '116998',
+      'Class' => '117017',
       'Constructor' => 1,
       'Header' => 'types.hpp',
       'InLine' => 1,
@@ -264,14 +264,14 @@ $VAR1 = {
       'Param' => {
         '0' => {
           'name' => 'this',
-          'type' => '491699'
+          'type' => '491723'
         }
       },
       'ShortName' => 'GrowableStruct'
     },
-    '494002' => {
+    '494024' => {
       'Artificial' => 1,
-      'Class' => '116658',
+      'Class' => '116677',
       'Constructor' => 1,
       'Header' => 'types.hpp',
       'InLine' => 1,
@@ -280,14 +280,14 @@ $VAR1 = {
       'Param' => {
         '0' => {
           'name' => 'this',
-          'type' => '493970'
+          'type' => '493992'
         }
       },
       'ShortName' => 'GrowableStruct'
     },
-    '494003' => {
+    '494025' => {
       'Artificial' => 1,
-      'Class' => '116658',
+      'Class' => '116677',
       'Constructor' => 1,
       'Header' => 'types.hpp',
       'InLine' => 1,
@@ -296,14 +296,14 @@ $VAR1 = {
       'Param' => {
         '0' => {
           'name' => 'this',
-          'type' => '493970'
+          'type' => '493992'
         }
       },
       'ShortName' => 'GrowableStruct'
     },
-    '499613' => {
+    '499635' => {
       'Artificial' => 1,
-      'Class' => '116913',
+      'Class' => '116932',
       'Constructor' => 1,
       'Header' => 'types.hpp',
       'InLine' => 1,
@@ -312,14 +312,14 @@ $VAR1 = {
       'Param' => {
         '0' => {
           'name' => 'this',
-          'type' => '499581'
+          'type' => '499603'
         }
       },
       'ShortName' => 'GrowableStruct'
     },
-    '499614' => {
+    '499636' => {
       'Artificial' => 1,
-      'Class' => '116913',
+      'Class' => '116932',
       'Constructor' => 1,
       'Header' => 'types.hpp',
       'InLine' => 1,
@@ -328,14 +328,14 @@ $VAR1 = {
       'Param' => {
         '0' => {
           'name' => 'this',
-          'type' => '499581'
+          'type' => '499603'
         }
       },
       'ShortName' => 'GrowableStruct'
     },
-    '506947' => {
+    '506968' => {
       'Artificial' => 1,
-      'Class' => '116828',
+      'Class' => '116847',
       'Constructor' => 1,
       'Header' => 'types.hpp',
       'InLine' => 1,
@@ -344,14 +344,14 @@ $VAR1 = {
       'Param' => {
         '0' => {
           'name' => 'this',
-          'type' => '506915'
+          'type' => '506936'
         }
       },
       'ShortName' => 'GrowableStruct'
     },
-    '506948' => {
+    '506969' => {
       'Artificial' => 1,
-      'Class' => '116828',
+      'Class' => '116847',
       'Constructor' => 1,
       'Header' => 'types.hpp',
       'InLine' => 1,
@@ -360,14 +360,14 @@ $VAR1 = {
       'Param' => {
         '0' => {
           'name' => 'this',
-          'type' => '506915'
+          'type' => '506936'
         }
       },
       'ShortName' => 'GrowableStruct'
     },
-    '510864' => {
+    '510885' => {
       'Artificial' => 1,
-      'Class' => '116743',
+      'Class' => '116762',
       'Constructor' => 1,
       'Header' => 'types.hpp',
       'InLine' => 1,
@@ -376,14 +376,14 @@ $VAR1 = {
       'Param' => {
         '0' => {
           'name' => 'this',
-          'type' => '510832'
+          'type' => '510853'
         }
       },
       'ShortName' => 'GrowableStruct'
     },
-    '510865' => {
+    '510886' => {
       'Artificial' => 1,
-      'Class' => '116743',
+      'Class' => '116762',
       'Constructor' => 1,
       'Header' => 'types.hpp',
       'InLine' => 1,
@@ -392,14 +392,14 @@ $VAR1 = {
       'Param' => {
         '0' => {
           'name' => 'this',
-          'type' => '510832'
+          'type' => '510853'
         }
       },
       'ShortName' => 'GrowableStruct'
     },
-    '518479' => {
+    '518500' => {
       'Artificial' => 1,
-      'Class' => '116573',
+      'Class' => '116592',
       'Constructor' => 1,
       'Header' => 'types.hpp',
       'InLine' => 1,
@@ -408,14 +408,14 @@ $VAR1 = {
       'Param' => {
         '0' => {
           'name' => 'this',
-          'type' => '518447'
+          'type' => '518468'
         }
       },
       'ShortName' => 'GrowableStruct'
     },
-    '518480' => {
+    '518501' => {
       'Artificial' => 1,
-      'Class' => '116573',
+      'Class' => '116592',
       'Constructor' => 1,
       'Header' => 'types.hpp',
       'InLine' => 1,
@@ -424,14 +424,14 @@ $VAR1 = {
       'Param' => {
         '0' => {
           'name' => 'this',
-          'type' => '518447'
+          'type' => '518468'
         }
       },
       'ShortName' => 'GrowableStruct'
     },
-    '549492' => {
+    '549482' => {
       'Artificial' => 1,
-      'Class' => '119031',
+      'Class' => '119050',
       'Destructor' => 1,
       'Header' => 'firmware_update.hpp',
       'InLine' => 1,
@@ -440,7 +440,7 @@ $VAR1 = {
       'Param' => {
         '0' => {
           'name' => 'this',
-          'type' => '122115'
+          'type' => '122134'
         }
       },
       'ShortName' => 'PackageParserError'
@@ -571,7 +571,7 @@ $VAR1 = {
   'Target' => 'unix',
   'TypeInfo' => {
     '282' => {
-      'BaseType' => '98710',
+      'BaseType' => '98729',
       'Header' => 'c++config.h',
       'Line' => '344',
       'Name' => 'std::size_t',
@@ -580,9 +580,9 @@ $VAR1 = {
       'Size' => '8',
       'Type' => 'Typedef'
     },
-    '1650' => {
+    '1653' => {
       'Header' => 'span',
-      'Line' => '101',
+      'Line' => '99',
       'Memb' => {
         '0' => {
           'access' => 'private',
@@ -598,13 +598,13 @@ $VAR1 = {
       'TParam' => {
         '0' => {
           'key' => '_Extent',
-          'type' => '98710',
+          'type' => '98729',
           'val' => '18446744073709551615'
         }
       },
       'Type' => 'Class'
     },
-    '4323' => {
+    '4330' => {
       'Header' => 'new_allocator.h',
       'Line' => '63',
       'Name' => 'std::__new_allocator<char>',
@@ -614,14 +614,14 @@ $VAR1 = {
       'TParam' => {
         '0' => {
           'key' => '_Tp',
-          'type' => '108140'
+          'type' => '108159'
         }
       },
       'Type' => 'Class'
     },
-    '4567' => {
+    '4574' => {
       'Base' => {
-        '4323' => {
+        '4330' => {
           'pos' => '0'
         }
       },
@@ -638,7 +638,7 @@ $VAR1 = {
       },
       'Type' => 'Class'
     },
-    '8090' => {
+    '8097' => {
       'Copied' => 1,
       'Header' => 'alloc_traits.h',
       'Line' => '584',
@@ -648,13 +648,13 @@ $VAR1 = {
       'Size' => '1',
       'TParam' => {
         '0' => {
-          'type' => '4567'
+          'type' => '4574'
         }
       },
       'Type' => 'Struct'
     },
-    '8104' => {
-      'BaseType' => '108400',
+    '8111' => {
+      'BaseType' => '108419',
       'Header' => 'alloc_traits.h',
       'Line' => '593',
       'Name' => 'std::allocator_traits<std::allocator<char> >::pointer',
@@ -663,7 +663,7 @@ $VAR1 = {
       'Size' => '8',
       'Type' => 'Typedef'
     },
-    '8167' => {
+    '8174' => {
       'BaseType' => '282',
       'Header' => 'alloc_traits.h',
       'Line' => '608',
@@ -673,7 +673,7 @@ $VAR1 = {
       'Size' => '8',
       'Type' => 'Typedef'
     },
-    '8390' => {
+    '8397' => {
       'Header' => 'basic_string.h',
       'Line' => '93',
       'Memb' => {
@@ -681,19 +681,19 @@ $VAR1 = {
           'access' => 'private',
           'name' => '_M_dataplus',
           'offset' => '0',
-          'type' => '8403'
+          'type' => '8410'
         },
         '1' => {
           'access' => 'private',
           'name' => '_M_string_length',
           'offset' => '8',
-          'type' => '8600'
+          'type' => '8607'
         },
         '2' => {
           'access' => 'private',
           'name' => 'unnamed0',
           'offset' => '22',
-          'type' => '8563'
+          'type' => '8570'
         }
       },
       'Name' => 'std::__cxx11::basic_string<char>',
@@ -703,14 +703,14 @@ $VAR1 = {
       'TParam' => {
         '0' => {
           'key' => '_CharT',
-          'type' => '108140'
+          'type' => '108159'
         }
       },
       'Type' => 'Class'
     },
-    '8403' => {
+    '8410' => {
       'Base' => {
-        '4567' => {
+        '4574' => {
           'pos' => '0'
         }
       },
@@ -720,7 +720,7 @@ $VAR1 = {
         '0' => {
           'name' => '_M_p',
           'offset' => '0',
-          'type' => '8528'
+          'type' => '8535'
         }
       },
       'Name' => 'struct std::__cxx11::basic_string<char>::_Alloc_hider',
@@ -730,8 +730,8 @@ $VAR1 = {
       'Size' => '8',
       'Type' => 'Struct'
     },
-    '8528' => {
-      'BaseType' => '99169',
+    '8535' => {
+      'BaseType' => '99188',
       'Header' => 'basic_string.h',
       'Line' => '118',
       'Name' => 'std::__cxx11::basic_string<char>::pointer',
@@ -740,19 +740,19 @@ $VAR1 = {
       'Size' => '8',
       'Type' => 'Typedef'
     },
-    '8563' => {
+    '8570' => {
       'Header' => 'basic_string.h',
       'Line' => '220',
       'Memb' => {
         '0' => {
           'name' => '_M_local_buf',
           'offset' => '0',
-          'type' => '113648'
+          'type' => '113667'
         },
         '1' => {
           'name' => '_M_allocated_capacity',
           'offset' => '0',
-          'type' => '8600'
+          'type' => '8607'
         }
       },
       'Name' => 'std::__cxx11::basic_string<char>::anon-union-basic_string.h-220',
@@ -762,8 +762,8 @@ $VAR1 = {
       'Size' => '16',
       'Type' => 'Union'
     },
-    '8600' => {
-      'BaseType' => '99193',
+    '8607' => {
+      'BaseType' => '99212',
       'Header' => 'basic_string.h',
       'Line' => '114',
       'Name' => 'std::__cxx11::basic_string<char>::size_type',
@@ -772,14 +772,14 @@ $VAR1 = {
       'Size' => '8',
       'Type' => 'Typedef'
     },
-    '16797' => {
+    '16805' => {
       'Header' => 'bitset',
       'Line' => '414',
       'Memb' => {
         '0' => {
           'name' => '_M_w',
           'offset' => '0',
-          'type' => '16811'
+          'type' => '16819'
         }
       },
       'Name' => 'struct std::_Base_bitset<1ul>',
@@ -789,14 +789,14 @@ $VAR1 = {
       'TParam' => {
         '0' => {
           'key' => '_Nw',
-          'type' => '98710',
+          'type' => '98729',
           'val' => '1'
         }
       },
       'Type' => 'Struct'
     },
-    '16811' => {
-      'BaseType' => '98710',
+    '16819' => {
+      'BaseType' => '98729',
       'Header' => 'bitset',
       'Line' => '416',
       'Name' => 'std::_Base_bitset<1ul>::_WordT',
@@ -805,7 +805,7 @@ $VAR1 = {
       'Size' => '8',
       'Type' => 'Typedef'
     },
-    '17893' => {
+    '17901' => {
       'Header' => 'stl_tree.h',
       'Line' => '105',
       'Memb' => {
@@ -824,7 +824,7 @@ $VAR1 = {
       'Size' => '4',
       'Type' => 'Enum'
     },
-    '17923' => {
+    '17931' => {
       'Copied' => 1,
       'Header' => 'stl_tree.h',
       'Line' => '107',
@@ -832,22 +832,22 @@ $VAR1 = {
         '0' => {
           'name' => '_M_color',
           'offset' => '0',
-          'type' => '17893'
+          'type' => '17901'
         },
         '1' => {
           'name' => '_M_parent',
           'offset' => '8',
-          'type' => '17949'
+          'type' => '17957'
         },
         '2' => {
           'name' => '_M_left',
           'offset' => '22',
-          'type' => '17949'
+          'type' => '17957'
         },
         '3' => {
           'name' => '_M_right',
           'offset' => '36',
-          'type' => '17949'
+          'type' => '17957'
         }
       },
       'Name' => 'struct std::_Rb_tree_node_base',
@@ -856,8 +856,8 @@ $VAR1 = {
       'Size' => '32',
       'Type' => 'Struct'
     },
-    '17949' => {
-      'BaseType' => '116154',
+    '17957' => {
+      'BaseType' => '116173',
       'Header' => 'stl_tree.h',
       'Line' => '109',
       'Name' => 'std::_Rb_tree_node_base::_Base_ptr',
@@ -866,14 +866,14 @@ $VAR1 = {
       'Size' => '8',
       'Type' => 'Typedef'
     },
-    '18085' => {
+    '18093' => {
       'Header' => 'stl_tree.h',
       'Line' => '166',
       'Memb' => {
         '0' => {
           'name' => '_M_header',
           'offset' => '0',
-          'type' => '17923'
+          'type' => '17931'
         },
         '1' => {
           'name' => '_M_node_count',
@@ -887,8 +887,8 @@ $VAR1 = {
       'Size' => '40',
       'Type' => 'Struct'
     },
-    '18236' => {
-      'BaseType' => '8390',
+    '18244' => {
+      'BaseType' => '8397',
       'Header' => 'stringfwd.h',
       'Line' => '79',
       'Name' => 'std::string',
@@ -897,25 +897,25 @@ $VAR1 = {
       'Size' => '32',
       'Type' => 'Typedef'
     },
-    '18248' => {
-      'BaseType' => '18236',
+    '18256' => {
+      'BaseType' => '18244',
       'Name' => 'std::string const',
       'Size' => '32',
       'Type' => 'Const'
     },
-    '18508' => {
+    '18516' => {
       'Header' => 'optional',
-      'Line' => '131',
+      'Line' => '133',
       'Memb' => {
         '0' => {
           'name' => '_M_payload',
           'offset' => '0',
-          'type' => '18530'
+          'type' => '18538'
         },
         '1' => {
           'name' => '_M_engaged',
           'offset' => '50',
-          'type' => '98675'
+          'type' => '98694'
         }
       },
       'Name' => 'struct std::_Optional_payload_base<std::__cxx11::basic_string<char> >',
@@ -925,33 +925,33 @@ $VAR1 = {
       'TParam' => {
         '0' => {
           'key' => '_Tp',
-          'type' => '8390'
+          'type' => '8397'
         }
       },
       'Type' => 'Struct'
     },
-    '18521' => {
+    '18529' => {
       'Header' => 'optional',
-      'Line' => '219',
+      'Line' => '221',
       'Name' => 'struct std::_Optional_payload_base<std::__cxx11::basic_string<char> >::_Empty_byte',
       'NameSpace' => 'std::_Optional_payload_base<std::__cxx11::basic_string<char> >',
       'PrivateABI' => 1,
       'Size' => '1',
       'Type' => 'Struct'
     },
-    '18530' => {
+    '18538' => {
       'Header' => 'optional',
-      'Line' => '222',
+      'Line' => '224',
       'Memb' => {
         '0' => {
           'name' => '_M_empty',
           'offset' => '0',
-          'type' => '18521'
+          'type' => '18529'
         },
         '1' => {
           'name' => '_M_value',
           'offset' => '0',
-          'type' => '8390'
+          'type' => '8397'
         }
       },
       'Name' => 'union std::_Optional_payload_base<std::__cxx11::basic_string<char> >::_Storage<std::__cxx11::basic_string<char> >',
@@ -961,19 +961,19 @@ $VAR1 = {
       'TParam' => {
         '0' => {
           'key' => '_Up',
-          'type' => '8390'
+          'type' => '8397'
         }
       },
       'Type' => 'Union'
     },
-    '19315' => {
+    '19324' => {
       'Base' => {
-        '18508' => {
+        '18516' => {
           'pos' => '0'
         }
       },
       'Header' => 'optional',
-      'Line' => '432',
+      'Line' => '439',
       'Name' => 'struct std::_Optional_payload<std::__cxx11::basic_string<char> >',
       'NameSpace' => 'std',
       'PrivateABI' => 1,
@@ -981,19 +981,19 @@ $VAR1 = {
       'TParam' => {
         '0' => {
           'key' => '_Tp',
-          'type' => '8390'
+          'type' => '8397'
         }
       },
       'Type' => 'Struct'
     },
-    '19763' => {
+    '19772' => {
       'Header' => 'optional',
-      'Line' => '501',
+      'Line' => '508',
       'Memb' => {
         '0' => {
           'name' => '_M_payload',
           'offset' => '0',
-          'type' => '19315'
+          'type' => '19324'
         }
       },
       'Name' => 'struct std::_Optional_base<std::__cxx11::basic_string<char> >',
@@ -1003,12 +1003,12 @@ $VAR1 = {
       'TParam' => {
         '0' => {
           'key' => '_Tp',
-          'type' => '8390'
+          'type' => '8397'
         }
       },
       'Type' => 'Struct'
     },
-    '20190' => {
+    '20199' => {
       'Header' => 'enable_special_members.h',
       'Line' => '89',
       'Name' => 'struct std::_Enable_copy_move<true, true, true, true, std::optional<std::__cxx11::basic_string<char> > >',
@@ -1018,34 +1018,34 @@ $VAR1 = {
       'TParam' => {
         '0' => {
           'key' => '_Copy',
-          'type' => '98675',
+          'type' => '98694',
           'val' => '1'
         },
         '1' => {
           'key' => '_CopyAssignment',
-          'type' => '98675',
+          'type' => '98694',
           'val' => '1'
         },
         '2' => {
           'key' => '_Move',
-          'type' => '98675',
+          'type' => '98694',
           'val' => '1'
         },
         '3' => {
           'key' => '_MoveAssignment',
-          'type' => '98675',
+          'type' => '98694',
           'val' => '1'
         },
         '4' => {
           'key' => '_Tag',
-          'type' => '20281'
+          'type' => '20290'
         }
       },
       'Type' => 'Struct'
     },
-    '20253' => {
+    '20262' => {
       'Header' => 'type_traits',
-      'Line' => '1793',
+      'Line' => '1797',
       'Name' => 'struct std::remove_cv<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >',
       'NameSpace' => 'std',
       'PrivateABI' => 1,
@@ -1057,27 +1057,27 @@ $VAR1 = {
       },
       'Type' => 'Struct'
     },
-    '20267' => {
-      'BaseType' => '8390',
+    '20276' => {
+      'BaseType' => '8397',
       'Header' => 'type_traits',
-      'Line' => '1794',
+      'Line' => '1798',
       'Name' => 'std::remove_cv<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >::type',
       'NameSpace' => 'std::remove_cv<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > >',
       'PrivateABI' => 1,
       'Size' => '32',
       'Type' => 'Typedef'
     },
-    '20281' => {
+    '20290' => {
       'Base' => {
-        '19763' => {
+        '19772' => {
           'pos' => '0'
         },
-        '20190' => {
+        '20199' => {
           'pos' => '1'
         }
       },
       'Header' => 'optional',
-      'Line' => '805',
+      'Line' => '812',
       'Name' => 'std::optional<std::__cxx11::basic_string<char> >',
       'NameSpace' => 'std',
       'PrivateABI' => 1,
@@ -1085,18 +1085,18 @@ $VAR1 = {
       'TParam' => {
         '0' => {
           'key' => '_Tp',
-          'type' => '8390'
+          'type' => '8397'
         }
       },
       'Type' => 'Class'
     },
-    '21046' => {
-      'BaseType' => '20281',
+    '21055' => {
+      'BaseType' => '20290',
       'Name' => 'std::optional<std::__cxx11::basic_string<char> >const',
       'Size' => '40',
       'Type' => 'Const'
     },
-    '21051' => {
+    '21060' => {
       'Header' => 'new_allocator.h',
       'Line' => '63',
       'Name' => 'std::__new_allocator<unsigned char>',
@@ -1106,14 +1106,14 @@ $VAR1 = {
       'TParam' => {
         '0' => {
           'key' => '_Tp',
-          'type' => '98722'
+          'type' => '98741'
         }
       },
       'Type' => 'Class'
     },
-    '21295' => {
+    '21304' => {
       'Base' => {
-        '21051' => {
+        '21060' => {
           'pos' => '0'
         }
       },
@@ -1130,7 +1130,7 @@ $VAR1 = {
       },
       'Type' => 'Class'
     },
-    '21551' => {
+    '21560' => {
       'Copied' => 1,
       'Header' => 'alloc_traits.h',
       'Line' => '584',
@@ -1140,13 +1140,13 @@ $VAR1 = {
       'Size' => '1',
       'TParam' => {
         '0' => {
-          'type' => '21295'
+          'type' => '21304'
         }
       },
       'Type' => 'Struct'
     },
-    '21565' => {
-      'BaseType' => '119654',
+    '21574' => {
+      'BaseType' => '119673',
       'Header' => 'alloc_traits.h',
       'Line' => '593',
       'Name' => 'std::allocator_traits<std::allocator<unsigned char> >::pointer',
@@ -1155,14 +1155,14 @@ $VAR1 = {
       'Size' => '8',
       'Type' => 'Typedef'
     },
-    '21837' => {
+    '21846' => {
       'Header' => 'stl_vector.h',
       'Line' => '91',
       'Memb' => {
         '0' => {
           'name' => '_M_impl',
           'offset' => '0',
-          'type' => '22036'
+          'type' => '22045'
         }
       },
       'Name' => 'struct std::_Vector_base<unsigned char, std::allocator<unsigned char> >',
@@ -1172,33 +1172,33 @@ $VAR1 = {
       'TParam' => {
         '0' => {
           'key' => '_Tp',
-          'type' => '98722'
+          'type' => '98741'
         },
         '1' => {
           'key' => '_Alloc',
-          'type' => '21295'
+          'type' => '21304'
         }
       },
       'Type' => 'Struct'
     },
-    '21850' => {
+    '21859' => {
       'Header' => 'stl_vector.h',
       'Line' => '98',
       'Memb' => {
         '0' => {
           'name' => '_M_start',
           'offset' => '0',
-          'type' => '22024'
+          'type' => '22033'
         },
         '1' => {
           'name' => '_M_finish',
           'offset' => '8',
-          'type' => '22024'
+          'type' => '22033'
         },
         '2' => {
           'name' => '_M_end_of_storage',
           'offset' => '22',
-          'type' => '22024'
+          'type' => '22033'
         }
       },
       'Name' => 'struct std::_Vector_base<unsigned char, std::allocator<unsigned char> >::_Vector_impl_data',
@@ -1207,8 +1207,8 @@ $VAR1 = {
       'Size' => '24',
       'Type' => 'Struct'
     },
-    '22024' => {
-      'BaseType' => '100077',
+    '22033' => {
+      'BaseType' => '100096',
       'Header' => 'stl_vector.h',
       'Line' => '96',
       'Name' => 'std::_Vector_base<unsigned char, std::allocator<unsigned char> >::pointer',
@@ -1217,12 +1217,12 @@ $VAR1 = {
       'Size' => '8',
       'Type' => 'Typedef'
     },
-    '22036' => {
+    '22045' => {
       'Base' => {
-        '21295' => {
+        '21304' => {
           'pos' => '0'
         },
-        '21850' => {
+        '21859' => {
           'pos' => '1'
         }
       },
@@ -1234,9 +1234,9 @@ $VAR1 = {
       'Size' => '24',
       'Type' => 'Struct'
     },
-    '22837' => {
+    '22846' => {
       'Base' => {
-        '21837' => {
+        '21846' => {
           'access' => 'protected',
           'pos' => '0'
         }
@@ -1250,18 +1250,18 @@ $VAR1 = {
       'TParam' => {
         '0' => {
           'key' => '_Tp',
-          'type' => '98722'
+          'type' => '98741'
         }
       },
       'Type' => 'Class'
     },
-    '25970' => {
-      'BaseType' => '22837',
+    '25979' => {
+      'BaseType' => '22846',
       'Name' => 'std::vector<unsigned char>const',
       'Size' => '24',
       'Type' => 'Const'
     },
-    '26249' => {
+    '26258' => {
       'Header' => 'stl_multimap.h',
       'Line' => '105',
       'Memb' => {
@@ -1269,7 +1269,7 @@ $VAR1 = {
           'access' => 'private',
           'name' => '_M_t',
           'offset' => '0',
-          'type' => '26262'
+          'type' => '26271'
         }
       },
       'Name' => 'std::multimap<unsigned short, std::unique_ptr<pldm::fw_update::DescriptorData, std::default_delete<pldm::fw_update::DescriptorData> > >',
@@ -1279,17 +1279,17 @@ $VAR1 = {
       'TParam' => {
         '0' => {
           'key' => '_Key',
-          'type' => '98734'
+          'type' => '98753'
         },
         '1' => {
           'key' => '_Tp',
-          'type' => '45697'
+          'type' => '45704'
         }
       },
       'Type' => 'Class'
     },
-    '26262' => {
-      'BaseType' => '40556',
+    '26271' => {
+      'BaseType' => '40563',
       'Header' => 'stl_multimap.h',
       'Line' => '158',
       'Name' => 'std::multimap<unsigned short, std::unique_ptr<pldm::fw_update::DescriptorData, std::default_delete<pldm::fw_update::DescriptorData> > >::_Rep_type',
@@ -1299,27 +1299,27 @@ $VAR1 = {
       'Size' => '48',
       'Type' => 'Typedef'
     },
-    '28488' => {
-      'BaseType' => '26249',
+    '28497' => {
+      'BaseType' => '26258',
       'Name' => 'std::multimap<unsigned short, std::unique_ptr<pldm::fw_update::DescriptorData, std::default_delete<pldm::fw_update::DescriptorData> > >const',
       'Size' => '48',
       'Type' => 'Const'
     },
-    '28493' => {
+    '28502' => {
       'Header' => 'span',
-      'Line' => '124',
+      'Line' => '122',
       'Memb' => {
         '0' => {
           'access' => 'private',
           'name' => '_M_ptr',
           'offset' => '0',
-          'type' => '28865'
+          'type' => '28872'
         },
         '1' => {
           'access' => 'private',
           'name' => '_M_extent',
           'offset' => '8',
-          'type' => '1650'
+          'type' => '1653'
         }
       },
       'Name' => 'std::span<unsigned char const, 18446744073709551615ul>',
@@ -1329,35 +1329,35 @@ $VAR1 = {
       'TParam' => {
         '0' => {
           'key' => '_Type',
-          'type' => '98729'
+          'type' => '98748'
         },
         '1' => {
           'key' => '_Extent',
-          'type' => '98710',
+          'type' => '98729',
           'val' => '18446744073709551615'
         }
       },
       'Type' => 'Class'
     },
-    '28865' => {
-      'BaseType' => '119699',
+    '28872' => {
+      'BaseType' => '119718',
       'Header' => 'span',
-      'Line' => '160',
+      'Line' => '158',
       'Name' => 'std::span<unsigned char const, 18446744073709551615ul>::pointer',
       'NameSpace' => 'std::span<unsigned char const, 18446744073709551615ul>',
       'PrivateABI' => 1,
       'Size' => '8',
       'Type' => 'Typedef'
     },
-    '29484' => {
-      'BaseType' => '28493',
+    '29491' => {
+      'BaseType' => '28502',
       'Name' => 'std::span<unsigned char const, 18446744073709551615ul>const',
       'Size' => '16',
       'Type' => 'Const'
     },
-    '29489' => {
+    '29496' => {
       'Base' => {
-        '16797' => {
+        '16805' => {
           'pos' => '0'
         }
       },
@@ -1370,21 +1370,21 @@ $VAR1 = {
       'TParam' => {
         '0' => {
           'key' => '_Nb',
-          'type' => '98710',
+          'type' => '98729',
           'val' => '16'
         }
       },
       'Type' => 'Class'
     },
-    '30850' => {
-      'BaseType' => '29489',
+    '30857' => {
+      'BaseType' => '29496',
       'Name' => 'std::bitset<16ul>const',
       'Size' => '8',
       'Type' => 'Const'
     },
-    '30855' => {
+    '30862' => {
       'Base' => {
-        '16797' => {
+        '16805' => {
           'pos' => '0'
         }
       },
@@ -1397,19 +1397,19 @@ $VAR1 = {
       'TParam' => {
         '0' => {
           'key' => '_Nb',
-          'type' => '98710',
+          'type' => '98729',
           'val' => '32'
         }
       },
       'Type' => 'Class'
     },
-    '32216' => {
-      'BaseType' => '30855',
+    '32223' => {
+      'BaseType' => '30862',
       'Name' => 'std::bitset<32ul>const',
       'Size' => '8',
       'Type' => 'Const'
     },
-    '32221' => {
+    '32228' => {
       'Header' => 'new_allocator.h',
       'Line' => '63',
       'Name' => 'std::__new_allocator<unsigned long>',
@@ -1419,14 +1419,14 @@ $VAR1 = {
       'TParam' => {
         '0' => {
           'key' => '_Tp',
-          'type' => '98710'
+          'type' => '98729'
         }
       },
       'Type' => 'Class'
     },
-    '32465' => {
+    '32472' => {
       'Base' => {
-        '32221' => {
+        '32228' => {
           'pos' => '0'
         }
       },
@@ -1443,7 +1443,7 @@ $VAR1 = {
       },
       'Type' => 'Class'
     },
-    '32721' => {
+    '32728' => {
       'Copied' => 1,
       'Header' => 'alloc_traits.h',
       'Line' => '584',
@@ -1453,13 +1453,13 @@ $VAR1 = {
       'Size' => '1',
       'TParam' => {
         '0' => {
-          'type' => '32465'
+          'type' => '32472'
         }
       },
       'Type' => 'Struct'
     },
-    '32735' => {
-      'BaseType' => '116348',
+    '32742' => {
+      'BaseType' => '116367',
       'Header' => 'alloc_traits.h',
       'Line' => '593',
       'Name' => 'std::allocator_traits<std::allocator<unsigned long> >::pointer',
@@ -1468,14 +1468,14 @@ $VAR1 = {
       'Size' => '8',
       'Type' => 'Typedef'
     },
-    '33061' => {
+    '33068' => {
       'Header' => 'stl_vector.h',
       'Line' => '91',
       'Memb' => {
         '0' => {
           'name' => '_M_impl',
           'offset' => '0',
-          'type' => '33260'
+          'type' => '33267'
         }
       },
       'Name' => 'struct std::_Vector_base<unsigned long, std::allocator<unsigned long> >',
@@ -1485,33 +1485,33 @@ $VAR1 = {
       'TParam' => {
         '0' => {
           'key' => '_Tp',
-          'type' => '98710'
+          'type' => '98729'
         },
         '1' => {
           'key' => '_Alloc',
-          'type' => '32465'
+          'type' => '32472'
         }
       },
       'Type' => 'Struct'
     },
-    '33074' => {
+    '33081' => {
       'Header' => 'stl_vector.h',
       'Line' => '98',
       'Memb' => {
         '0' => {
           'name' => '_M_start',
           'offset' => '0',
-          'type' => '33248'
+          'type' => '33255'
         },
         '1' => {
           'name' => '_M_finish',
           'offset' => '8',
-          'type' => '33248'
+          'type' => '33255'
         },
         '2' => {
           'name' => '_M_end_of_storage',
           'offset' => '22',
-          'type' => '33248'
+          'type' => '33255'
         }
       },
       'Name' => 'struct std::_Vector_base<unsigned long, std::allocator<unsigned long> >::_Vector_impl_data',
@@ -1520,8 +1520,8 @@ $VAR1 = {
       'Size' => '24',
       'Type' => 'Struct'
     },
-    '33248' => {
-      'BaseType' => '100369',
+    '33255' => {
+      'BaseType' => '100388',
       'Header' => 'stl_vector.h',
       'Line' => '96',
       'Name' => 'std::_Vector_base<unsigned long, std::allocator<unsigned long> >::pointer',
@@ -1530,12 +1530,12 @@ $VAR1 = {
       'Size' => '8',
       'Type' => 'Typedef'
     },
-    '33260' => {
+    '33267' => {
       'Base' => {
-        '32465' => {
+        '32472' => {
           'pos' => '0'
         },
-        '33074' => {
+        '33081' => {
           'pos' => '1'
         }
       },
@@ -1547,9 +1547,9 @@ $VAR1 = {
       'Size' => '24',
       'Type' => 'Struct'
     },
-    '34061' => {
+    '34068' => {
       'Base' => {
-        '33061' => {
+        '33068' => {
           'access' => 'protected',
           'pos' => '0'
         }
@@ -1563,18 +1563,18 @@ $VAR1 = {
       'TParam' => {
         '0' => {
           'key' => '_Tp',
-          'type' => '98710'
+          'type' => '98729'
         }
       },
       'Type' => 'Class'
     },
-    '37385' => {
-      'BaseType' => '34061',
+    '37392' => {
+      'BaseType' => '34068',
       'Name' => 'std::vector<unsigned long>const',
       'Size' => '24',
       'Type' => 'Const'
     },
-    '37417' => {
+    '37424' => {
       'Header' => 'new_allocator.h',
       'Line' => '63',
       'Name' => 'std::__new_allocator<std::pair<unsigned short const, std::unique_ptr<pldm::fw_update::DescriptorData, std::default_delete<pldm::fw_update::DescriptorData> > > >',
@@ -1584,29 +1584,29 @@ $VAR1 = {
       'TParam' => {
         '0' => {
           'key' => '_Tp',
-          'type' => '37661'
+          'type' => '37668'
         }
       },
       'Type' => 'Class'
     },
-    '37661' => {
+    '37668' => {
       'Base' => {
-        '91430' => {
+        '91443' => {
           'pos' => '0'
         }
       },
       'Header' => 'stl_pair.h',
-      'Line' => '302',
+      'Line' => '305',
       'Memb' => {
         '0' => {
           'name' => 'first',
           'offset' => '0',
-          'type' => '98741'
+          'type' => '98760'
         },
         '1' => {
           'name' => 'second',
           'offset' => '8',
-          'type' => '45697'
+          'type' => '45704'
         }
       },
       'Name' => 'struct std::pair<unsigned short const, std::unique_ptr<pldm::fw_update::DescriptorData, std::default_delete<pldm::fw_update::DescriptorData> > >',
@@ -1616,18 +1616,18 @@ $VAR1 = {
       'TParam' => {
         '0' => {
           'key' => '_T1',
-          'type' => '98741'
+          'type' => '98760'
         },
         '1' => {
           'key' => '_T2',
-          'type' => '45697'
+          'type' => '45704'
         }
       },
       'Type' => 'Struct'
     },
-    '38196' => {
+    '38203' => {
       'Base' => {
-        '37417' => {
+        '37424' => {
           'pos' => '0'
         }
       },
@@ -1639,14 +1639,14 @@ $VAR1 = {
       'Size' => '1',
       'TParam' => {
         '0' => {
-          'type' => '37661'
+          'type' => '37668'
         }
       },
       'Type' => 'Class'
     },
-    '38917' => {
+    '38924' => {
       'Base' => {
-        '17923' => {
+        '17931' => {
           'pos' => '0'
         }
       },
@@ -1657,7 +1657,7 @@ $VAR1 = {
         '0' => {
           'name' => '_M_storage',
           'offset' => '50',
-          'type' => '106879'
+          'type' => '106898'
         }
       },
       'Name' => 'struct std::_Rb_tree_node<std::pair<unsigned short const, std::unique_ptr<pldm::fw_update::DescriptorData, std::default_delete<pldm::fw_update::DescriptorData> > > >',
@@ -1667,14 +1667,14 @@ $VAR1 = {
       'TParam' => {
         '0' => {
           'key' => '_Val',
-          'type' => '37661'
+          'type' => '37668'
         }
       },
       'Type' => 'Struct'
     },
-    '39779' => {
+    '39786' => {
       'Base' => {
-        '40030' => {
+        '40037' => {
           'pos' => '0'
         }
       },
@@ -1686,12 +1686,12 @@ $VAR1 = {
       'Size' => '1',
       'TParam' => {
         '0' => {
-          'type' => '38917'
+          'type' => '38924'
         }
       },
       'Type' => 'Class'
     },
-    '40030' => {
+    '40037' => {
       'Header' => 'new_allocator.h',
       'Line' => '63',
       'Name' => 'std::__new_allocator<std::_Rb_tree_node<std::pair<unsigned short const, std::unique_ptr<pldm::fw_update::DescriptorData, std::default_delete<pldm::fw_update::DescriptorData> > > > >',
@@ -1701,12 +1701,12 @@ $VAR1 = {
       'TParam' => {
         '0' => {
           'key' => '_Tp',
-          'type' => '38917'
+          'type' => '38924'
         }
       },
       'Type' => 'Class'
     },
-    '40279' => {
+    '40286' => {
       'Header' => 'stl_function.h',
       'Line' => '134',
       'Name' => 'struct std::binary_function<unsigned short, unsigned short, bool>',
@@ -1716,22 +1716,22 @@ $VAR1 = {
       'TParam' => {
         '0' => {
           'key' => '_Arg1',
-          'type' => '98734'
+          'type' => '98753'
         },
         '1' => {
           'key' => '_Arg2',
-          'type' => '98734'
+          'type' => '98753'
         },
         '2' => {
           'key' => '_Result',
-          'type' => '98675'
+          'type' => '98694'
         }
       },
       'Type' => 'Struct'
     },
-    '40320' => {
+    '40327' => {
       'Base' => {
-        '40279' => {
+        '40286' => {
           'pos' => '0'
         }
       },
@@ -1745,19 +1745,19 @@ $VAR1 = {
       'TParam' => {
         '0' => {
           'key' => '_Tp',
-          'type' => '98734'
+          'type' => '98753'
         }
       },
       'Type' => 'Struct'
     },
-    '40396' => {
+    '40403' => {
       'Header' => 'stl_tree.h',
       'Line' => '140',
       'Memb' => {
         '0' => {
           'name' => '_M_key_compare',
           'offset' => '0',
-          'type' => '40320'
+          'type' => '40327'
         }
       },
       'Name' => 'struct std::_Rb_tree_key_compare<std::less<unsigned short> >',
@@ -1767,12 +1767,12 @@ $VAR1 = {
       'TParam' => {
         '0' => {
           'key' => '_Key_compare',
-          'type' => '40320'
+          'type' => '40327'
         }
       },
       'Type' => 'Struct'
     },
-    '40556' => {
+    '40563' => {
       'Header' => 'stl_tree.h',
       'Line' => '1020',
       'Memb' => {
@@ -1780,7 +1780,7 @@ $VAR1 = {
           'access' => 'protected',
           'name' => '_M_impl',
           'offset' => '0',
-          'type' => '40570'
+          'type' => '40577'
         }
       },
       'Name' => 'std::_Rb_tree<unsigned short, std::pair<unsigned short const, std::unique_ptr<pldm::fw_update::DescriptorData, std::default_delete<pldm::fw_update::DescriptorData> > >, std::_Select1st<std::pair<unsigned short const, std::unique_ptr<pldm::fw_update::DescriptorData, std::default_delete<pldm::fw_update::DescriptorData> > > >, std::less<unsigned short>, std::allocator<std::pair<unsigned short const, std::unique_ptr<pldm::fw_update::DescriptorData, std::default_delete<pldm::fw_update::DescriptorData> > > > >',
@@ -1790,36 +1790,36 @@ $VAR1 = {
       'TParam' => {
         '0' => {
           'key' => '_Key',
-          'type' => '98734'
+          'type' => '98753'
         },
         '1' => {
           'key' => '_Val',
-          'type' => '37661'
+          'type' => '37668'
         },
         '2' => {
           'key' => '_KeyOfValue',
-          'type' => '92312'
+          'type' => '92331'
         },
         '3' => {
           'key' => '_Compare',
-          'type' => '40320'
+          'type' => '40327'
         },
         '4' => {
           'key' => '_Alloc',
-          'type' => '38196'
+          'type' => '38203'
         }
       },
       'Type' => 'Class'
     },
-    '40570' => {
+    '40577' => {
       'Base' => {
-        '18085' => {
+        '18093' => {
           'pos' => '2'
         },
-        '39779' => {
+        '39786' => {
           'pos' => '0'
         },
-        '40396' => {
+        '40403' => {
           'pos' => '1'
         }
       },
@@ -1833,12 +1833,12 @@ $VAR1 = {
       'TParam' => {
         '0' => {
           'key' => '_Key_compare',
-          'type' => '40320'
+          'type' => '40327'
         }
       },
       'Type' => 'Struct'
     },
-    '45697' => {
+    '45704' => {
       'Header' => 'unique_ptr.h',
       'Line' => '270',
       'Memb' => {
@@ -1846,7 +1846,7 @@ $VAR1 = {
           'access' => 'private',
           'name' => '_M_t',
           'offset' => '0',
-          'type' => '82495'
+          'type' => '82506'
         }
       },
       'Name' => 'std::unique_ptr<pldm::fw_update::DescriptorData, std::default_delete<pldm::fw_update::DescriptorData> >',
@@ -1856,28 +1856,28 @@ $VAR1 = {
       'TParam' => {
         '0' => {
           'key' => '_Tp',
-          'type' => '117284'
+          'type' => '117303'
         },
         '1' => {
           'key' => '_Dp',
-          'type' => '80331'
+          'type' => '80342'
         }
       },
       'Type' => 'Class'
     },
-    '46314' => {
+    '46321' => {
       'Header' => 'optional',
-      'Line' => '131',
+      'Line' => '133',
       'Memb' => {
         '0' => {
           'name' => '_M_payload',
           'offset' => '0',
-          'type' => '46336'
+          'type' => '46343'
         },
         '1' => {
           'name' => '_M_engaged',
           'offset' => '114',
-          'type' => '98675'
+          'type' => '98694'
         }
       },
       'Name' => 'struct std::_Optional_payload_base<pldm::fw_update::ReferenceManifestData>',
@@ -1887,33 +1887,33 @@ $VAR1 = {
       'TParam' => {
         '0' => {
           'key' => '_Tp',
-          'type' => '117526'
+          'type' => '117545'
         }
       },
       'Type' => 'Struct'
     },
-    '46327' => {
+    '46334' => {
       'Header' => 'optional',
-      'Line' => '219',
+      'Line' => '221',
       'Name' => 'struct std::_Optional_payload_base<pldm::fw_update::ReferenceManifestData>::_Empty_byte',
       'NameSpace' => 'std::_Optional_payload_base<pldm::fw_update::ReferenceManifestData>',
       'PrivateABI' => 1,
       'Size' => '1',
       'Type' => 'Struct'
     },
-    '46336' => {
+    '46343' => {
       'Header' => 'optional',
-      'Line' => '222',
+      'Line' => '224',
       'Memb' => {
         '0' => {
           'name' => '_M_empty',
           'offset' => '0',
-          'type' => '46327'
+          'type' => '46334'
         },
         '1' => {
           'name' => '_M_value',
           'offset' => '0',
-          'type' => '117526'
+          'type' => '117545'
         }
       },
       'Name' => 'union std::_Optional_payload_base<pldm::fw_update::ReferenceManifestData>::_Storage<pldm::fw_update::ReferenceManifestData>',
@@ -1923,19 +1923,19 @@ $VAR1 = {
       'TParam' => {
         '0' => {
           'key' => '_Up',
-          'type' => '117526'
+          'type' => '117545'
         }
       },
       'Type' => 'Union'
     },
-    '47176' => {
+    '47184' => {
       'Base' => {
-        '46314' => {
+        '46321' => {
           'pos' => '0'
         }
       },
       'Header' => 'optional',
-      'Line' => '432',
+      'Line' => '439',
       'Name' => 'struct std::_Optional_payload<pldm::fw_update::ReferenceManifestData>',
       'NameSpace' => 'std',
       'PrivateABI' => 1,
@@ -1943,19 +1943,19 @@ $VAR1 = {
       'TParam' => {
         '0' => {
           'key' => '_Tp',
-          'type' => '117526'
+          'type' => '117545'
         }
       },
       'Type' => 'Struct'
     },
-    '47720' => {
+    '47728' => {
       'Header' => 'optional',
-      'Line' => '501',
+      'Line' => '508',
       'Memb' => {
         '0' => {
           'name' => '_M_payload',
           'offset' => '0',
-          'type' => '47176'
+          'type' => '47184'
         }
       },
       'Name' => 'struct std::_Optional_base<pldm::fw_update::ReferenceManifestData>',
@@ -1965,12 +1965,12 @@ $VAR1 = {
       'TParam' => {
         '0' => {
           'key' => '_Tp',
-          'type' => '117526'
+          'type' => '117545'
         }
       },
       'Type' => 'Struct'
     },
-    '48151' => {
+    '48159' => {
       'Header' => 'enable_special_members.h',
       'Line' => '243',
       'Name' => 'struct std::_Enable_copy_move<true, false, true, false, std::optional<pldm::fw_update::ReferenceManifestData> >',
@@ -1980,42 +1980,42 @@ $VAR1 = {
       'TParam' => {
         '0' => {
           'key' => '_Copy',
-          'type' => '98675',
+          'type' => '98694',
           'val' => '1'
         },
         '1' => {
           'key' => '_CopyAssignment',
-          'type' => '98675',
+          'type' => '98694',
           'val' => '0'
         },
         '2' => {
           'key' => '_Move',
-          'type' => '98675',
+          'type' => '98694',
           'val' => '1'
         },
         '3' => {
           'key' => '_MoveAssignment',
-          'type' => '98675',
+          'type' => '98694',
           'val' => '0'
         },
         '4' => {
           'key' => '_Tag',
-          'type' => '48379'
+          'type' => '48387'
         }
       },
       'Type' => 'Struct'
     },
-    '48379' => {
+    '48387' => {
       'Base' => {
-        '47720' => {
+        '47728' => {
           'pos' => '0'
         },
-        '48151' => {
+        '48159' => {
           'pos' => '1'
         }
       },
       'Header' => 'optional',
-      'Line' => '805',
+      'Line' => '812',
       'Name' => 'std::optional<pldm::fw_update::ReferenceManifestData>',
       'NameSpace' => 'std',
       'PrivateABI' => 1,
@@ -2023,30 +2023,30 @@ $VAR1 = {
       'TParam' => {
         '0' => {
           'key' => '_Tp',
-          'type' => '117526'
+          'type' => '117545'
         }
       },
       'Type' => 'Class'
     },
-    '49140' => {
-      'BaseType' => '48379',
+    '49148' => {
+      'BaseType' => '48387',
       'Name' => 'std::optional<pldm::fw_update::ReferenceManifestData>const',
       'Size' => '80',
       'Type' => 'Const'
     },
-    '49155' => {
+    '49163' => {
       'Header' => 'optional',
-      'Line' => '131',
+      'Line' => '133',
       'Memb' => {
         '0' => {
           'name' => '_M_payload',
           'offset' => '0',
-          'type' => '49177'
+          'type' => '49185'
         },
         '1' => {
           'name' => '_M_engaged',
           'offset' => '4',
-          'type' => '98675'
+          'type' => '98694'
         }
       },
       'Name' => 'struct std::_Optional_payload_base<unsigned int>',
@@ -2056,33 +2056,33 @@ $VAR1 = {
       'TParam' => {
         '0' => {
           'key' => '_Tp',
-          'type' => '98746'
+          'type' => '98765'
         }
       },
       'Type' => 'Struct'
     },
-    '49168' => {
+    '49176' => {
       'Header' => 'optional',
-      'Line' => '219',
+      'Line' => '221',
       'Name' => 'struct std::_Optional_payload_base<unsigned int>::_Empty_byte',
       'NameSpace' => 'std::_Optional_payload_base<unsigned int>',
       'PrivateABI' => 1,
       'Size' => '1',
       'Type' => 'Struct'
     },
-    '49177' => {
+    '49185' => {
       'Header' => 'optional',
-      'Line' => '222',
+      'Line' => '224',
       'Memb' => {
         '0' => {
           'name' => '_M_empty',
           'offset' => '0',
-          'type' => '49168'
+          'type' => '49176'
         },
         '1' => {
           'name' => '_M_value',
           'offset' => '0',
-          'type' => '98746'
+          'type' => '98765'
         }
       },
       'Name' => 'union std::_Optional_payload_base<unsigned int>::_Storage<unsigned int>',
@@ -2092,19 +2092,19 @@ $VAR1 = {
       'TParam' => {
         '0' => {
           'key' => '_Up',
-          'type' => '98746'
+          'type' => '98765'
         }
       },
       'Type' => 'Union'
     },
-    '49995' => {
+    '50004' => {
       'Base' => {
-        '49155' => {
+        '49163' => {
           'pos' => '0'
         }
       },
       'Header' => 'optional',
-      'Line' => '374',
+      'Line' => '381',
       'Name' => 'struct std::_Optional_payload<unsigned int>',
       'NameSpace' => 'std',
       'PrivateABI' => 1,
@@ -2112,19 +2112,19 @@ $VAR1 = {
       'TParam' => {
         '0' => {
           'key' => '_Tp',
-          'type' => '98746'
+          'type' => '98765'
         }
       },
       'Type' => 'Struct'
     },
-    '50100' => {
+    '50109' => {
       'Header' => 'optional',
-      'Line' => '501',
+      'Line' => '508',
       'Memb' => {
         '0' => {
           'name' => '_M_payload',
           'offset' => '0',
-          'type' => '49995'
+          'type' => '50004'
         }
       },
       'Name' => 'struct std::_Optional_base<unsigned int>',
@@ -2134,12 +2134,12 @@ $VAR1 = {
       'TParam' => {
         '0' => {
           'key' => '_Tp',
-          'type' => '98746'
+          'type' => '98765'
         }
       },
       'Type' => 'Struct'
     },
-    '50572' => {
+    '50581' => {
       'Header' => 'enable_special_members.h',
       'Line' => '89',
       'Name' => 'struct std::_Enable_copy_move<true, true, true, true, std::optional<unsigned int> >',
@@ -2149,42 +2149,42 @@ $VAR1 = {
       'TParam' => {
         '0' => {
           'key' => '_Copy',
-          'type' => '98675',
+          'type' => '98694',
           'val' => '1'
         },
         '1' => {
           'key' => '_CopyAssignment',
-          'type' => '98675',
+          'type' => '98694',
           'val' => '1'
         },
         '2' => {
           'key' => '_Move',
-          'type' => '98675',
+          'type' => '98694',
           'val' => '1'
         },
         '3' => {
           'key' => '_MoveAssignment',
-          'type' => '98675',
+          'type' => '98694',
           'val' => '1'
         },
         '4' => {
           'key' => '_Tag',
-          'type' => '50635'
+          'type' => '50644'
         }
       },
       'Type' => 'Struct'
     },
-    '50635' => {
+    '50644' => {
       'Base' => {
-        '50100' => {
+        '50109' => {
           'pos' => '0'
         },
-        '50572' => {
+        '50581' => {
           'pos' => '1'
         }
       },
       'Header' => 'optional',
-      'Line' => '805',
+      'Line' => '812',
       'Name' => 'std::optional<unsigned int>',
       'NameSpace' => 'std',
       'PrivateABI' => 1,
@@ -2192,18 +2192,18 @@ $VAR1 = {
       'TParam' => {
         '0' => {
           'key' => '_Tp',
-          'type' => '98746'
+          'type' => '98765'
         }
       },
       'Type' => 'Class'
     },
-    '51373' => {
-      'BaseType' => '50635',
+    '51382' => {
+      'BaseType' => '50644',
       'Name' => 'std::optional<unsigned int>const',
       'Size' => '8',
       'Type' => 'Const'
     },
-    '51378' => {
+    '51387' => {
       'Header' => 'array',
       'Line' => '61',
       'Name' => 'struct std::__array_traits<unsigned char, 13ul>',
@@ -2213,18 +2213,18 @@ $VAR1 = {
       'TParam' => {
         '0' => {
           'key' => '_Tp',
-          'type' => '98722'
+          'type' => '98741'
         },
         '1' => {
           'key' => '_Nm',
-          'type' => '98710',
+          'type' => '98729',
           'val' => '13'
         }
       },
       'Type' => 'Struct'
     },
-    '51391' => {
-      'BaseType' => '120984',
+    '51400' => {
+      'BaseType' => '121003',
       'Header' => 'array',
       'Line' => '63',
       'Name' => 'std::__array_traits<unsigned char, 13ul>::_Type',
@@ -2233,7 +2233,7 @@ $VAR1 = {
       'Size' => '13',
       'Type' => 'Typedef'
     },
-    '51423' => {
+    '51432' => {
       'Copied' => 1,
       'Header' => 'array',
       'Line' => '102',
@@ -2241,7 +2241,7 @@ $VAR1 = {
         '0' => {
           'name' => '_M_elems',
           'offset' => '0',
-          'type' => '51391'
+          'type' => '51400'
         }
       },
       'Name' => 'struct std::array<unsigned char, 13ul>',
@@ -2251,23 +2251,23 @@ $VAR1 = {
       'TParam' => {
         '0' => {
           'key' => '_Tp',
-          'type' => '98722'
+          'type' => '98741'
         },
         '1' => {
           'key' => '_Nm',
-          'type' => '98710',
+          'type' => '98729',
           'val' => '13'
         }
       },
       'Type' => 'Struct'
     },
-    '52421' => {
-      'BaseType' => '51423',
+    '52430' => {
+      'BaseType' => '51432',
       'Name' => 'struct std::array<unsigned char, 13ul>const',
       'Size' => '13',
       'Type' => 'Const'
     },
-    '52436' => {
+    '52445' => {
       'Header' => 'unique_ptr.h',
       'Line' => '68',
       'Name' => 'struct std::default_delete<pldm::fw_update::PackageHeaderInformation>',
@@ -2277,12 +2277,12 @@ $VAR1 = {
       'TParam' => {
         '0' => {
           'key' => '_Tp',
-          'type' => '118575'
+          'type' => '118594'
         }
       },
       'Type' => 'Struct'
     },
-    '52521' => {
+    '52530' => {
       'Header' => 'unique_ptr.h',
       'Line' => '141',
       'Memb' => {
@@ -2290,7 +2290,7 @@ $VAR1 = {
           'access' => 'private',
           'name' => '_M_t',
           'offset' => '0',
-          'type' => '54230'
+          'type' => '54239'
         }
       },
       'Name' => 'std::__uniq_ptr_impl<pldm::fw_update::PackageHeaderInformation, std::default_delete<pldm::fw_update::PackageHeaderInformation> >',
@@ -2300,23 +2300,23 @@ $VAR1 = {
       'TParam' => {
         '0' => {
           'key' => '_Tp',
-          'type' => '118575'
+          'type' => '118594'
         },
         '1' => {
           'key' => '_Dp',
-          'type' => '52436'
+          'type' => '52445'
         }
       },
       'Type' => 'Class'
     },
-    '52974' => {
+    '52983' => {
       'Header' => 'tuple',
       'Line' => '91',
       'Memb' => {
         '0' => {
           'name' => '_M_head_impl',
           'offset' => '0',
-          'type' => '52436'
+          'type' => '52445'
         }
       },
       'Name' => 'struct std::_Head_base<1ul, std::default_delete<pldm::fw_update::PackageHeaderInformation> >',
@@ -2326,19 +2326,19 @@ $VAR1 = {
       'TParam' => {
         '0' => {
           'key' => '_Idx',
-          'type' => '98710',
+          'type' => '98729',
           'val' => '1'
         },
         '1' => {
           'key' => '_Head',
-          'type' => '52436'
+          'type' => '52445'
         }
       },
       'Type' => 'Struct'
     },
-    '53232' => {
+    '53241' => {
       'Base' => {
-        '52974' => {
+        '52983' => {
           'access' => 'private',
           'pos' => '0'
         }
@@ -2352,24 +2352,24 @@ $VAR1 = {
       'TParam' => {
         '0' => {
           'key' => '_Idx',
-          'type' => '98710',
+          'type' => '98729',
           'val' => '1'
         },
         '1' => {
           'key' => undef,
-          'type' => '52436'
+          'type' => '52445'
         }
       },
       'Type' => 'Struct'
     },
-    '53558' => {
+    '53567' => {
       'Header' => 'tuple',
       'Line' => '200',
       'Memb' => {
         '0' => {
           'name' => '_M_head_impl',
           'offset' => '0',
-          'type' => '121040'
+          'type' => '121059'
         }
       },
       'Name' => 'struct std::_Head_base<0ul, pldm::fw_update::PackageHeaderInformation*>',
@@ -2379,22 +2379,22 @@ $VAR1 = {
       'TParam' => {
         '0' => {
           'key' => '_Idx',
-          'type' => '98710',
+          'type' => '98729',
           'val' => '0'
         },
         '1' => {
           'key' => '_Head',
-          'type' => '121040'
+          'type' => '121059'
         }
       },
       'Type' => 'Struct'
     },
-    '53816' => {
+    '53825' => {
       'Base' => {
-        '53232' => {
+        '53241' => {
           'pos' => '0'
         },
-        '53558' => {
+        '53567' => {
           'access' => 'private',
           'pos' => '1'
         }
@@ -2408,19 +2408,19 @@ $VAR1 = {
       'TParam' => {
         '0' => {
           'key' => '_Idx',
-          'type' => '98710',
+          'type' => '98729',
           'val' => '0'
         },
         '1' => {
           'key' => undef,
-          'type' => '121040'
+          'type' => '121059'
         }
       },
       'Type' => 'Struct'
     },
-    '54230' => {
+    '54239' => {
       'Base' => {
-        '53816' => {
+        '53825' => {
           'pos' => '0'
         }
       },
@@ -2435,14 +2435,14 @@ $VAR1 = {
           'name' => 'pldm::fw_update::PackageHeaderInformation*'
         },
         '1' => {
-          'type' => '52436'
+          'type' => '52445'
         }
       },
       'Type' => 'Class'
     },
-    '54600' => {
+    '54609' => {
       'Base' => {
-        '52521' => {
+        '52530' => {
           'pos' => '0'
         }
       },
@@ -2455,16 +2455,16 @@ $VAR1 = {
       'TParam' => {
         '0' => {
           'key' => '_Tp',
-          'type' => '118575'
+          'type' => '118594'
         },
         '1' => {
           'key' => '_Dp',
-          'type' => '52436'
+          'type' => '52445'
         }
       },
       'Type' => 'Struct'
     },
-    '54755' => {
+    '54764' => {
       'Header' => 'unique_ptr.h',
       'Line' => '270',
       'Memb' => {
@@ -2472,7 +2472,7 @@ $VAR1 = {
           'access' => 'private',
           'name' => '_M_t',
           'offset' => '0',
-          'type' => '54600'
+          'type' => '54609'
         }
       },
       'Name' => 'std::unique_ptr<pldm::fw_update::PackageHeaderInformation, std::default_delete<pldm::fw_update::PackageHeaderInformation> >',
@@ -2482,22 +2482,22 @@ $VAR1 = {
       'TParam' => {
         '0' => {
           'key' => '_Tp',
-          'type' => '118575'
+          'type' => '118594'
         },
         '1' => {
           'key' => '_Dp',
-          'type' => '52436'
+          'type' => '52445'
         }
       },
       'Type' => 'Class'
     },
-    '55326' => {
-      'BaseType' => '54755',
+    '55335' => {
+      'BaseType' => '54764',
       'Name' => 'std::unique_ptr<pldm::fw_update::PackageHeaderInformation, std::default_delete<pldm::fw_update::PackageHeaderInformation> >const',
       'Size' => '8',
       'Type' => 'Const'
     },
-    '55331' => {
+    '55340' => {
       'Header' => 'new_allocator.h',
       'Line' => '63',
       'Name' => 'std::__new_allocator<pldm::fw_update::FirmwareDeviceIDRecord>',
@@ -2507,14 +2507,14 @@ $VAR1 = {
       'TParam' => {
         '0' => {
           'key' => '_Tp',
-          'type' => '118016'
+          'type' => '118035'
         }
       },
       'Type' => 'Class'
     },
-    '55575' => {
+    '55584' => {
       'Base' => {
-        '55331' => {
+        '55340' => {
           'pos' => '0'
         }
       },
@@ -2526,12 +2526,12 @@ $VAR1 = {
       'Size' => '1',
       'TParam' => {
         '0' => {
-          'type' => '118016'
+          'type' => '118035'
         }
       },
       'Type' => 'Class'
     },
-    '55831' => {
+    '55840' => {
       'Copied' => 1,
       'Header' => 'alloc_traits.h',
       'Line' => '584',
@@ -2541,13 +2541,13 @@ $VAR1 = {
       'Size' => '1',
       'TParam' => {
         '0' => {
-          'type' => '55575'
+          'type' => '55584'
         }
       },
       'Type' => 'Struct'
     },
-    '55845' => {
-      'BaseType' => '120764',
+    '55854' => {
+      'BaseType' => '120783',
       'Header' => 'alloc_traits.h',
       'Line' => '593',
       'Name' => 'std::allocator_traits<std::allocator<pldm::fw_update::FirmwareDeviceIDRecord> >::pointer',
@@ -2556,14 +2556,14 @@ $VAR1 = {
       'Size' => '8',
       'Type' => 'Typedef'
     },
-    '56171' => {
+    '56180' => {
       'Header' => 'stl_vector.h',
       'Line' => '91',
       'Memb' => {
         '0' => {
           'name' => '_M_impl',
           'offset' => '0',
-          'type' => '56370'
+          'type' => '56379'
         }
       },
       'Name' => 'struct std::_Vector_base<pldm::fw_update::FirmwareDeviceIDRecord, std::allocator<pldm::fw_update::FirmwareDeviceIDRecord> >',
@@ -2573,33 +2573,33 @@ $VAR1 = {
       'TParam' => {
         '0' => {
           'key' => '_Tp',
-          'type' => '118016'
+          'type' => '118035'
         },
         '1' => {
           'key' => '_Alloc',
-          'type' => '55575'
+          'type' => '55584'
         }
       },
       'Type' => 'Struct'
     },
-    '56184' => {
+    '56193' => {
       'Header' => 'stl_vector.h',
       'Line' => '98',
       'Memb' => {
         '0' => {
           'name' => '_M_start',
           'offset' => '0',
-          'type' => '56358'
+          'type' => '56367'
         },
         '1' => {
           'name' => '_M_finish',
           'offset' => '8',
-          'type' => '56358'
+          'type' => '56367'
         },
         '2' => {
           'name' => '_M_end_of_storage',
           'offset' => '22',
-          'type' => '56358'
+          'type' => '56367'
         }
       },
       'Name' => 'struct std::_Vector_base<pldm::fw_update::FirmwareDeviceIDRecord, std::allocator<pldm::fw_update::FirmwareDeviceIDRecord> >::_Vector_impl_data',
@@ -2608,8 +2608,8 @@ $VAR1 = {
       'Size' => '24',
       'Type' => 'Struct'
     },
-    '56358' => {
-      'BaseType' => '102230',
+    '56367' => {
+      'BaseType' => '102249',
       'Header' => 'stl_vector.h',
       'Line' => '96',
       'Name' => 'std::_Vector_base<pldm::fw_update::FirmwareDeviceIDRecord, std::allocator<pldm::fw_update::FirmwareDeviceIDRecord> >::pointer',
@@ -2618,12 +2618,12 @@ $VAR1 = {
       'Size' => '8',
       'Type' => 'Typedef'
     },
-    '56370' => {
+    '56379' => {
       'Base' => {
-        '55575' => {
+        '55584' => {
           'pos' => '0'
         },
-        '56184' => {
+        '56193' => {
           'pos' => '1'
         }
       },
@@ -2635,9 +2635,9 @@ $VAR1 = {
       'Size' => '24',
       'Type' => 'Struct'
     },
-    '57171' => {
+    '57180' => {
       'Base' => {
-        '56171' => {
+        '56180' => {
           'access' => 'protected',
           'pos' => '0'
         }
@@ -2651,18 +2651,18 @@ $VAR1 = {
       'TParam' => {
         '0' => {
           'key' => '_Tp',
-          'type' => '118016'
+          'type' => '118035'
         }
       },
       'Type' => 'Class'
     },
-    '60495' => {
-      'BaseType' => '57171',
+    '60504' => {
+      'BaseType' => '57180',
       'Name' => 'std::vector<pldm::fw_update::FirmwareDeviceIDRecord>const',
       'Size' => '24',
       'Type' => 'Const'
     },
-    '60532' => {
+    '60541' => {
       'Header' => 'new_allocator.h',
       'Line' => '63',
       'Name' => 'std::__new_allocator<pldm::fw_update::ComponentImageInfo>',
@@ -2672,14 +2672,14 @@ $VAR1 = {
       'TParam' => {
         '0' => {
           'key' => '_Tp',
-          'type' => '117726'
+          'type' => '117745'
         }
       },
       'Type' => 'Class'
     },
-    '60776' => {
+    '60785' => {
       'Base' => {
-        '60532' => {
+        '60541' => {
           'pos' => '0'
         }
       },
@@ -2691,12 +2691,12 @@ $VAR1 = {
       'Size' => '1',
       'TParam' => {
         '0' => {
-          'type' => '117726'
+          'type' => '117745'
         }
       },
       'Type' => 'Class'
     },
-    '61032' => {
+    '61041' => {
       'Copied' => 1,
       'Header' => 'alloc_traits.h',
       'Line' => '584',
@@ -2706,13 +2706,13 @@ $VAR1 = {
       'Size' => '1',
       'TParam' => {
         '0' => {
-          'type' => '60776'
+          'type' => '60785'
         }
       },
       'Type' => 'Struct'
     },
-    '61046' => {
-      'BaseType' => '119949',
+    '61055' => {
+      'BaseType' => '119968',
       'Header' => 'alloc_traits.h',
       'Line' => '593',
       'Name' => 'std::allocator_traits<std::allocator<pldm::fw_update::ComponentImageInfo> >::pointer',
@@ -2721,14 +2721,14 @@ $VAR1 = {
       'Size' => '8',
       'Type' => 'Typedef'
     },
-    '61372' => {
+    '61381' => {
       'Header' => 'stl_vector.h',
       'Line' => '91',
       'Memb' => {
         '0' => {
           'name' => '_M_impl',
           'offset' => '0',
-          'type' => '61571'
+          'type' => '61580'
         }
       },
       'Name' => 'struct std::_Vector_base<pldm::fw_update::ComponentImageInfo, std::allocator<pldm::fw_update::ComponentImageInfo> >',
@@ -2738,33 +2738,33 @@ $VAR1 = {
       'TParam' => {
         '0' => {
           'key' => '_Tp',
-          'type' => '117726'
+          'type' => '117745'
         },
         '1' => {
           'key' => '_Alloc',
-          'type' => '60776'
+          'type' => '60785'
         }
       },
       'Type' => 'Struct'
     },
-    '61385' => {
+    '61394' => {
       'Header' => 'stl_vector.h',
       'Line' => '98',
       'Memb' => {
         '0' => {
           'name' => '_M_start',
           'offset' => '0',
-          'type' => '61559'
+          'type' => '61568'
         },
         '1' => {
           'name' => '_M_finish',
           'offset' => '8',
-          'type' => '61559'
+          'type' => '61568'
         },
         '2' => {
           'name' => '_M_end_of_storage',
           'offset' => '22',
-          'type' => '61559'
+          'type' => '61568'
         }
       },
       'Name' => 'struct std::_Vector_base<pldm::fw_update::ComponentImageInfo, std::allocator<pldm::fw_update::ComponentImageInfo> >::_Vector_impl_data',
@@ -2773,8 +2773,8 @@ $VAR1 = {
       'Size' => '24',
       'Type' => 'Struct'
     },
-    '61559' => {
-      'BaseType' => '103656',
+    '61568' => {
+      'BaseType' => '103675',
       'Header' => 'stl_vector.h',
       'Line' => '96',
       'Name' => 'std::_Vector_base<pldm::fw_update::ComponentImageInfo, std::allocator<pldm::fw_update::ComponentImageInfo> >::pointer',
@@ -2783,12 +2783,12 @@ $VAR1 = {
       'Size' => '8',
       'Type' => 'Typedef'
     },
-    '61571' => {
+    '61580' => {
       'Base' => {
-        '60776' => {
+        '60785' => {
           'pos' => '0'
         },
-        '61385' => {
+        '61394' => {
           'pos' => '1'
         }
       },
@@ -2800,9 +2800,9 @@ $VAR1 = {
       'Size' => '24',
       'Type' => 'Struct'
     },
-    '62372' => {
+    '62381' => {
       'Base' => {
-        '61372' => {
+        '61381' => {
           'access' => 'protected',
           'pos' => '0'
         }
@@ -2816,18 +2816,18 @@ $VAR1 = {
       'TParam' => {
         '0' => {
           'key' => '_Tp',
-          'type' => '117726'
+          'type' => '117745'
         }
       },
       'Type' => 'Class'
     },
-    '65696' => {
-      'BaseType' => '62372',
+    '65705' => {
+      'BaseType' => '62381',
       'Name' => 'std::vector<pldm::fw_update::ComponentImageInfo>const',
       'Size' => '24',
       'Type' => 'Const'
     },
-    '65733' => {
+    '65742' => {
       'Header' => 'new_allocator.h',
       'Line' => '63',
       'Name' => 'std::__new_allocator<pldm::fw_update::DownstreamDeviceIDRecord>',
@@ -2837,14 +2837,14 @@ $VAR1 = {
       'TParam' => {
         '0' => {
           'key' => '_Tp',
-          'type' => '118300'
+          'type' => '118319'
         }
       },
       'Type' => 'Class'
     },
-    '65977' => {
+    '65986' => {
       'Base' => {
-        '65733' => {
+        '65742' => {
           'pos' => '0'
         }
       },
@@ -2856,12 +2856,12 @@ $VAR1 = {
       'Size' => '1',
       'TParam' => {
         '0' => {
-          'type' => '118300'
+          'type' => '118319'
         }
       },
       'Type' => 'Class'
     },
-    '66233' => {
+    '66242' => {
       'Copied' => 1,
       'Header' => 'alloc_traits.h',
       'Line' => '584',
@@ -2871,13 +2871,13 @@ $VAR1 = {
       'Size' => '1',
       'TParam' => {
         '0' => {
-          'type' => '65977'
+          'type' => '65986'
         }
       },
       'Type' => 'Struct'
     },
-    '66247' => {
-      'BaseType' => '120944',
+    '66256' => {
+      'BaseType' => '120963',
       'Header' => 'alloc_traits.h',
       'Line' => '593',
       'Name' => 'std::allocator_traits<std::allocator<pldm::fw_update::DownstreamDeviceIDRecord> >::pointer',
@@ -2886,14 +2886,14 @@ $VAR1 = {
       'Size' => '8',
       'Type' => 'Typedef'
     },
-    '66573' => {
+    '66582' => {
       'Header' => 'stl_vector.h',
       'Line' => '91',
       'Memb' => {
         '0' => {
           'name' => '_M_impl',
           'offset' => '0',
-          'type' => '66772'
+          'type' => '66781'
         }
       },
       'Name' => 'struct std::_Vector_base<pldm::fw_update::DownstreamDeviceIDRecord, std::allocator<pldm::fw_update::DownstreamDeviceIDRecord> >',
@@ -2903,33 +2903,33 @@ $VAR1 = {
       'TParam' => {
         '0' => {
           'key' => '_Tp',
-          'type' => '118300'
+          'type' => '118319'
         },
         '1' => {
           'key' => '_Alloc',
-          'type' => '65977'
+          'type' => '65986'
         }
       },
       'Type' => 'Struct'
     },
-    '66586' => {
+    '66595' => {
       'Header' => 'stl_vector.h',
       'Line' => '98',
       'Memb' => {
         '0' => {
           'name' => '_M_start',
           'offset' => '0',
-          'type' => '66760'
+          'type' => '66769'
         },
         '1' => {
           'name' => '_M_finish',
           'offset' => '8',
-          'type' => '66760'
+          'type' => '66769'
         },
         '2' => {
           'name' => '_M_end_of_storage',
           'offset' => '22',
-          'type' => '66760'
+          'type' => '66769'
         }
       },
       'Name' => 'struct std::_Vector_base<pldm::fw_update::DownstreamDeviceIDRecord, std::allocator<pldm::fw_update::DownstreamDeviceIDRecord> >::_Vector_impl_data',
@@ -2938,8 +2938,8 @@ $VAR1 = {
       'Size' => '24',
       'Type' => 'Struct'
     },
-    '66760' => {
-      'BaseType' => '105082',
+    '66769' => {
+      'BaseType' => '105101',
       'Header' => 'stl_vector.h',
       'Line' => '96',
       'Name' => 'std::_Vector_base<pldm::fw_update::DownstreamDeviceIDRecord, std::allocator<pldm::fw_update::DownstreamDeviceIDRecord> >::pointer',
@@ -2948,12 +2948,12 @@ $VAR1 = {
       'Size' => '8',
       'Type' => 'Typedef'
     },
-    '66772' => {
+    '66781' => {
       'Base' => {
-        '65977' => {
+        '65986' => {
           'pos' => '0'
         },
-        '66586' => {
+        '66595' => {
           'pos' => '1'
         }
       },
@@ -2965,9 +2965,9 @@ $VAR1 = {
       'Size' => '24',
       'Type' => 'Struct'
     },
-    '67573' => {
+    '67582' => {
       'Base' => {
-        '66573' => {
+        '66582' => {
           'access' => 'protected',
           'pos' => '0'
         }
@@ -2981,30 +2981,30 @@ $VAR1 = {
       'TParam' => {
         '0' => {
           'key' => '_Tp',
-          'type' => '118300'
+          'type' => '118319'
         }
       },
       'Type' => 'Class'
     },
-    '70897' => {
-      'BaseType' => '67573',
+    '70906' => {
+      'BaseType' => '67582',
       'Name' => 'std::vector<pldm::fw_update::DownstreamDeviceIDRecord>const',
       'Size' => '24',
       'Type' => 'Const'
     },
-    '70934' => {
+    '70943' => {
       'Header' => 'optional',
-      'Line' => '131',
+      'Line' => '133',
       'Memb' => {
         '0' => {
           'name' => '_M_payload',
           'offset' => '0',
-          'type' => '70956'
+          'type' => '70965'
         },
         '1' => {
           'name' => '_M_engaged',
           'offset' => '4',
-          'type' => '98675'
+          'type' => '98694'
         }
       },
       'Name' => 'struct std::_Optional_payload_base<int>',
@@ -3014,33 +3014,33 @@ $VAR1 = {
       'TParam' => {
         '0' => {
           'key' => '_Tp',
-          'type' => '98697'
+          'type' => '98716'
         }
       },
       'Type' => 'Struct'
     },
-    '70947' => {
+    '70956' => {
       'Header' => 'optional',
-      'Line' => '219',
+      'Line' => '221',
       'Name' => 'struct std::_Optional_payload_base<int>::_Empty_byte',
       'NameSpace' => 'std::_Optional_payload_base<int>',
       'PrivateABI' => 1,
       'Size' => '1',
       'Type' => 'Struct'
     },
-    '70956' => {
+    '70965' => {
       'Header' => 'optional',
-      'Line' => '222',
+      'Line' => '224',
       'Memb' => {
         '0' => {
           'name' => '_M_empty',
           'offset' => '0',
-          'type' => '70947'
+          'type' => '70956'
         },
         '1' => {
           'name' => '_M_value',
           'offset' => '0',
-          'type' => '98697'
+          'type' => '98716'
         }
       },
       'Name' => 'union std::_Optional_payload_base<int>::_Storage<int>',
@@ -3050,19 +3050,19 @@ $VAR1 = {
       'TParam' => {
         '0' => {
           'key' => '_Up',
-          'type' => '98697'
+          'type' => '98716'
         }
       },
       'Type' => 'Union'
     },
-    '71774' => {
+    '71784' => {
       'Base' => {
-        '70934' => {
+        '70943' => {
           'pos' => '0'
         }
       },
       'Header' => 'optional',
-      'Line' => '374',
+      'Line' => '381',
       'Name' => 'struct std::_Optional_payload<int>',
       'NameSpace' => 'std',
       'PrivateABI' => 1,
@@ -3070,19 +3070,19 @@ $VAR1 = {
       'TParam' => {
         '0' => {
           'key' => '_Tp',
-          'type' => '98697'
+          'type' => '98716'
         }
       },
       'Type' => 'Struct'
     },
-    '71879' => {
+    '71889' => {
       'Header' => 'optional',
-      'Line' => '501',
+      'Line' => '508',
       'Memb' => {
         '0' => {
           'name' => '_M_payload',
           'offset' => '0',
-          'type' => '71774'
+          'type' => '71784'
         }
       },
       'Name' => 'struct std::_Optional_base<int>',
@@ -3092,12 +3092,12 @@ $VAR1 = {
       'TParam' => {
         '0' => {
           'key' => '_Tp',
-          'type' => '98697'
+          'type' => '98716'
         }
       },
       'Type' => 'Struct'
     },
-    '72351' => {
+    '72361' => {
       'Header' => 'enable_special_members.h',
       'Line' => '89',
       'Name' => 'struct std::_Enable_copy_move<true, true, true, true, std::optional<int> >',
@@ -3107,42 +3107,42 @@ $VAR1 = {
       'TParam' => {
         '0' => {
           'key' => '_Copy',
-          'type' => '98675',
+          'type' => '98694',
           'val' => '1'
         },
         '1' => {
           'key' => '_CopyAssignment',
-          'type' => '98675',
+          'type' => '98694',
           'val' => '1'
         },
         '2' => {
           'key' => '_Move',
-          'type' => '98675',
+          'type' => '98694',
           'val' => '1'
         },
         '3' => {
           'key' => '_MoveAssignment',
-          'type' => '98675',
+          'type' => '98694',
           'val' => '1'
         },
         '4' => {
           'key' => '_Tag',
-          'type' => '72414'
+          'type' => '72424'
         }
       },
       'Type' => 'Struct'
     },
-    '72414' => {
+    '72424' => {
       'Base' => {
-        '71879' => {
+        '71889' => {
           'pos' => '0'
         },
-        '72351' => {
+        '72361' => {
           'pos' => '1'
         }
       },
       'Header' => 'optional',
-      'Line' => '805',
+      'Line' => '812',
       'Name' => 'std::optional<int>',
       'NameSpace' => 'std',
       'PrivateABI' => 1,
@@ -3150,12 +3150,12 @@ $VAR1 = {
       'TParam' => {
         '0' => {
           'key' => '_Tp',
-          'type' => '98697'
+          'type' => '98716'
         }
       },
       'Type' => 'Class'
     },
-    '73157' => {
+    '73167' => {
       'Header' => 'expected',
       'Line' => '370',
       'Memb' => {
@@ -3163,13 +3163,13 @@ $VAR1 = {
           'access' => 'private',
           'name' => 'unnamed0',
           'offset' => '0',
-          'type' => '73171'
+          'type' => '73181'
         },
         '1' => {
           'access' => 'private',
           'name' => '_M_has_value',
           'offset' => '64',
-          'type' => '98675'
+          'type' => '98694'
         }
       },
       'Name' => 'std::expected<std::unique_ptr<pldm::fw_update::Package, std::default_delete<pldm::fw_update::Package> >, pldm::fw_update::PackageParserError>',
@@ -3179,28 +3179,28 @@ $VAR1 = {
       'TParam' => {
         '0' => {
           'key' => '_Tp',
-          'type' => '88043'
+          'type' => '88054'
         },
         '1' => {
           'key' => '_Er',
-          'type' => '119031'
+          'type' => '119050'
         }
       },
       'Type' => 'Class'
     },
-    '73171' => {
+    '73181' => {
       'Header' => 'expected',
       'Line' => '1353',
       'Memb' => {
         '0' => {
           'name' => '_M_val',
           'offset' => '0',
-          'type' => '83713'
+          'type' => '83724'
         },
         '1' => {
           'name' => '_M_unex',
           'offset' => '0',
-          'type' => '119031'
+          'type' => '119050'
         }
       },
       'Name' => 'std::expected<std::unique_ptr<pldm::fw_update::Package, std::default_delete<pldm::fw_update::Package> >, pldm::fw_update::PackageParserError>::anon-union-expected-1353',
@@ -3210,7 +3210,7 @@ $VAR1 = {
       'Size' => '40',
       'Type' => 'Union'
     },
-    '80331' => {
+    '80342' => {
       'Header' => 'unique_ptr.h',
       'Line' => '68',
       'Name' => 'struct std::default_delete<pldm::fw_update::DescriptorData>',
@@ -3220,12 +3220,12 @@ $VAR1 = {
       'TParam' => {
         '0' => {
           'key' => '_Tp',
-          'type' => '117284'
+          'type' => '117303'
         }
       },
       'Type' => 'Struct'
     },
-    '80416' => {
+    '80427' => {
       'Header' => 'unique_ptr.h',
       'Line' => '141',
       'Memb' => {
@@ -3233,7 +3233,7 @@ $VAR1 = {
           'access' => 'private',
           'name' => '_M_t',
           'offset' => '0',
-          'type' => '82125'
+          'type' => '82136'
         }
       },
       'Name' => 'std::__uniq_ptr_impl<pldm::fw_update::DescriptorData, std::default_delete<pldm::fw_update::DescriptorData> >',
@@ -3243,23 +3243,23 @@ $VAR1 = {
       'TParam' => {
         '0' => {
           'key' => '_Tp',
-          'type' => '117284'
+          'type' => '117303'
         },
         '1' => {
           'key' => '_Dp',
-          'type' => '80331'
+          'type' => '80342'
         }
       },
       'Type' => 'Class'
     },
-    '80869' => {
+    '80880' => {
       'Header' => 'tuple',
       'Line' => '91',
       'Memb' => {
         '0' => {
           'name' => '_M_head_impl',
           'offset' => '0',
-          'type' => '80331'
+          'type' => '80342'
         }
       },
       'Name' => 'struct std::_Head_base<1ul, std::default_delete<pldm::fw_update::DescriptorData> >',
@@ -3269,19 +3269,19 @@ $VAR1 = {
       'TParam' => {
         '0' => {
           'key' => '_Idx',
-          'type' => '98710',
+          'type' => '98729',
           'val' => '1'
         },
         '1' => {
           'key' => '_Head',
-          'type' => '80331'
+          'type' => '80342'
         }
       },
       'Type' => 'Struct'
     },
-    '81127' => {
+    '81138' => {
       'Base' => {
-        '80869' => {
+        '80880' => {
           'access' => 'private',
           'pos' => '0'
         }
@@ -3295,24 +3295,24 @@ $VAR1 = {
       'TParam' => {
         '0' => {
           'key' => '_Idx',
-          'type' => '98710',
+          'type' => '98729',
           'val' => '1'
         },
         '1' => {
           'key' => undef,
-          'type' => '80331'
+          'type' => '80342'
         }
       },
       'Type' => 'Struct'
     },
-    '81453' => {
+    '81464' => {
       'Header' => 'tuple',
       'Line' => '200',
       'Memb' => {
         '0' => {
           'name' => '_M_head_impl',
           'offset' => '0',
-          'type' => '119864'
+          'type' => '119883'
         }
       },
       'Name' => 'struct std::_Head_base<0ul, pldm::fw_update::DescriptorData*>',
@@ -3322,22 +3322,22 @@ $VAR1 = {
       'TParam' => {
         '0' => {
           'key' => '_Idx',
-          'type' => '98710',
+          'type' => '98729',
           'val' => '0'
         },
         '1' => {
           'key' => '_Head',
-          'type' => '119864'
+          'type' => '119883'
         }
       },
       'Type' => 'Struct'
     },
-    '81711' => {
+    '81722' => {
       'Base' => {
-        '81127' => {
+        '81138' => {
           'pos' => '0'
         },
-        '81453' => {
+        '81464' => {
           'access' => 'private',
           'pos' => '1'
         }
@@ -3351,19 +3351,19 @@ $VAR1 = {
       'TParam' => {
         '0' => {
           'key' => '_Idx',
-          'type' => '98710',
+          'type' => '98729',
           'val' => '0'
         },
         '1' => {
           'key' => undef,
-          'type' => '119864'
+          'type' => '119883'
         }
       },
       'Type' => 'Struct'
     },
-    '82125' => {
+    '82136' => {
       'Base' => {
-        '81711' => {
+        '81722' => {
           'pos' => '0'
         }
       },
@@ -3378,14 +3378,14 @@ $VAR1 = {
           'name' => 'pldm::fw_update::DescriptorData*'
         },
         '1' => {
-          'type' => '80331'
+          'type' => '80342'
         }
       },
       'Type' => 'Class'
     },
-    '82495' => {
+    '82506' => {
       'Base' => {
-        '80416' => {
+        '80427' => {
           'pos' => '0'
         }
       },
@@ -3398,26 +3398,26 @@ $VAR1 = {
       'TParam' => {
         '0' => {
           'key' => '_Tp',
-          'type' => '117284'
+          'type' => '117303'
         },
         '1' => {
           'key' => '_Dp',
-          'type' => '80331'
+          'type' => '80342'
         }
       },
       'Type' => 'Struct'
     },
-    '83713' => {
-      'BaseType' => '20267',
+    '83724' => {
+      'BaseType' => '20276',
       'Header' => 'type_traits',
-      'Line' => '1839',
+      'Line' => '1843',
       'Name' => 'std::remove_cv_t',
       'NameSpace' => 'std',
       'PrivateABI' => 1,
       'Size' => '32',
       'Type' => 'Typedef'
     },
-    '88043' => {
+    '88054' => {
       'Header' => 'unique_ptr.h',
       'Line' => '270',
       'Memb' => {
@@ -3425,7 +3425,7 @@ $VAR1 = {
           'access' => 'private',
           'name' => '_M_t',
           'offset' => '0',
-          'type' => '90824'
+          'type' => '90835'
         }
       },
       'Name' => 'std::unique_ptr<pldm::fw_update::Package, std::default_delete<pldm::fw_update::Package> >',
@@ -3435,16 +3435,16 @@ $VAR1 = {
       'TParam' => {
         '0' => {
           'key' => '_Tp',
-          'type' => '118803'
+          'type' => '118822'
         },
         '1' => {
           'key' => '_Dp',
-          'type' => '88660'
+          'type' => '88671'
         }
       },
       'Type' => 'Class'
     },
-    '88660' => {
+    '88671' => {
       'Header' => 'unique_ptr.h',
       'Line' => '68',
       'Name' => 'struct std::default_delete<pldm::fw_update::Package>',
@@ -3454,12 +3454,12 @@ $VAR1 = {
       'TParam' => {
         '0' => {
           'key' => '_Tp',
-          'type' => '118803'
+          'type' => '118822'
         }
       },
       'Type' => 'Struct'
     },
-    '88745' => {
+    '88756' => {
       'Header' => 'unique_ptr.h',
       'Line' => '141',
       'Memb' => {
@@ -3467,7 +3467,7 @@ $VAR1 = {
           'access' => 'private',
           'name' => '_M_t',
           'offset' => '0',
-          'type' => '90454'
+          'type' => '90465'
         }
       },
       'Name' => 'std::__uniq_ptr_impl<pldm::fw_update::Package, std::default_delete<pldm::fw_update::Package> >',
@@ -3477,23 +3477,23 @@ $VAR1 = {
       'TParam' => {
         '0' => {
           'key' => '_Tp',
-          'type' => '118803'
+          'type' => '118822'
         },
         '1' => {
           'key' => '_Dp',
-          'type' => '88660'
+          'type' => '88671'
         }
       },
       'Type' => 'Class'
     },
-    '89198' => {
+    '89209' => {
       'Header' => 'tuple',
       'Line' => '91',
       'Memb' => {
         '0' => {
           'name' => '_M_head_impl',
           'offset' => '0',
-          'type' => '88660'
+          'type' => '88671'
         }
       },
       'Name' => 'struct std::_Head_base<1ul, std::default_delete<pldm::fw_update::Package> >',
@@ -3503,19 +3503,19 @@ $VAR1 = {
       'TParam' => {
         '0' => {
           'key' => '_Idx',
-          'type' => '98710',
+          'type' => '98729',
           'val' => '1'
         },
         '1' => {
           'key' => '_Head',
-          'type' => '88660'
+          'type' => '88671'
         }
       },
       'Type' => 'Struct'
     },
-    '89456' => {
+    '89467' => {
       'Base' => {
-        '89198' => {
+        '89209' => {
           'access' => 'private',
           'pos' => '0'
         }
@@ -3529,24 +3529,24 @@ $VAR1 = {
       'TParam' => {
         '0' => {
           'key' => '_Idx',
-          'type' => '98710',
+          'type' => '98729',
           'val' => '1'
         },
         '1' => {
           'key' => undef,
-          'type' => '88660'
+          'type' => '88671'
         }
       },
       'Type' => 'Struct'
     },
-    '89782' => {
+    '89793' => {
       'Header' => 'tuple',
       'Line' => '200',
       'Memb' => {
         '0' => {
           'name' => '_M_head_impl',
           'offset' => '0',
-          'type' => '121950'
+          'type' => '121969'
         }
       },
       'Name' => 'struct std::_Head_base<0ul, pldm::fw_update::Package*>',
@@ -3556,22 +3556,22 @@ $VAR1 = {
       'TParam' => {
         '0' => {
           'key' => '_Idx',
-          'type' => '98710',
+          'type' => '98729',
           'val' => '0'
         },
         '1' => {
           'key' => '_Head',
-          'type' => '121950'
+          'type' => '121969'
         }
       },
       'Type' => 'Struct'
     },
-    '90040' => {
+    '90051' => {
       'Base' => {
-        '89456' => {
+        '89467' => {
           'pos' => '0'
         },
-        '89782' => {
+        '89793' => {
           'access' => 'private',
           'pos' => '1'
         }
@@ -3585,19 +3585,19 @@ $VAR1 = {
       'TParam' => {
         '0' => {
           'key' => '_Idx',
-          'type' => '98710',
+          'type' => '98729',
           'val' => '0'
         },
         '1' => {
           'key' => undef,
-          'type' => '121950'
+          'type' => '121969'
         }
       },
       'Type' => 'Struct'
     },
-    '90454' => {
+    '90465' => {
       'Base' => {
-        '90040' => {
+        '90051' => {
           'pos' => '0'
         }
       },
@@ -3612,14 +3612,14 @@ $VAR1 = {
           'name' => 'pldm::fw_update::Package*'
         },
         '1' => {
-          'type' => '88660'
+          'type' => '88671'
         }
       },
       'Type' => 'Class'
     },
-    '90824' => {
+    '90835' => {
       'Base' => {
-        '88745' => {
+        '88756' => {
           'pos' => '0'
         }
       },
@@ -3632,19 +3632,19 @@ $VAR1 = {
       'TParam' => {
         '0' => {
           'key' => '_Tp',
-          'type' => '118803'
+          'type' => '118822'
         },
         '1' => {
           'key' => '_Dp',
-          'type' => '88660'
+          'type' => '88671'
         }
       },
       'Type' => 'Struct'
     },
-    '91430' => {
+    '91443' => {
       'Copied' => 1,
       'Header' => 'stl_pair.h',
-      'Line' => '278',
+      'Line' => '281',
       'Name' => 'std::__pair_base<unsigned short const, std::unique_ptr<pldm::fw_update::DescriptorData, std::default_delete<pldm::fw_update::DescriptorData> > >',
       'NameSpace' => 'std',
       'PrivateABI' => 1,
@@ -3652,16 +3652,16 @@ $VAR1 = {
       'TParam' => {
         '0' => {
           'key' => '_U1',
-          'type' => '98741'
+          'type' => '98760'
         },
         '1' => {
           'key' => '_U2',
-          'type' => '45697'
+          'type' => '45704'
         }
       },
       'Type' => 'Class'
     },
-    '92280' => {
+    '92299' => {
       'Header' => 'stl_function.h',
       'Line' => '120',
       'Name' => 'struct std::unary_function<std::pair<unsigned short const, std::unique_ptr<pldm::fw_update::DescriptorData, std::default_delete<pldm::fw_update::DescriptorData> > >, unsigned short const>',
@@ -3671,18 +3671,18 @@ $VAR1 = {
       'TParam' => {
         '0' => {
           'key' => '_Arg',
-          'type' => '37661'
+          'type' => '37668'
         },
         '1' => {
           'key' => '_Result',
-          'type' => '98741'
+          'type' => '98760'
         }
       },
       'Type' => 'Struct'
     },
-    '92312' => {
+    '92331' => {
       'Base' => {
-        '92280' => {
+        '92299' => {
           'pos' => '0'
         }
       },
@@ -3696,56 +3696,56 @@ $VAR1 = {
       'TParam' => {
         '0' => {
           'key' => '_Pair',
-          'type' => '37661'
+          'type' => '37668'
         }
       },
       'Type' => 'Struct'
     },
-    '98675' => {
+    '98694' => {
       'Name' => 'bool',
       'Size' => '1',
       'Type' => 'Intrinsic'
     },
-    '98697' => {
+    '98716' => {
       'Name' => 'int',
       'Size' => '4',
       'Type' => 'Intrinsic'
     },
-    '98710' => {
+    '98729' => {
       'Name' => 'unsigned long',
       'Size' => '8',
       'Type' => 'Intrinsic'
     },
-    '98722' => {
+    '98741' => {
       'Name' => 'unsigned char',
       'Size' => '1',
       'Type' => 'Intrinsic'
     },
-    '98729' => {
-      'BaseType' => '98722',
+    '98748' => {
+      'BaseType' => '98741',
       'Name' => 'unsigned char const',
       'Size' => '1',
       'Type' => 'Const'
     },
-    '98734' => {
+    '98753' => {
       'Name' => 'unsigned short',
       'Size' => '2',
       'Type' => 'Intrinsic'
     },
-    '98741' => {
-      'BaseType' => '98734',
+    '98760' => {
+      'BaseType' => '98753',
       'Name' => 'unsigned short const',
       'Size' => '2',
       'Type' => 'Const'
     },
-    '98746' => {
+    '98765' => {
       'Name' => 'unsigned int',
       'Size' => '4',
       'Type' => 'Intrinsic'
     },
-    '98968' => {
+    '98987' => {
       'Base' => {
-        '8090' => {
+        '8097' => {
           'pos' => '0'
         }
       },
@@ -3759,13 +3759,13 @@ $VAR1 = {
       'TParam' => {
         '0' => {
           'key' => '_Alloc',
-          'type' => '4567'
+          'type' => '4574'
         }
       },
       'Type' => 'Struct'
     },
-    '99169' => {
-      'BaseType' => '8104',
+    '99188' => {
+      'BaseType' => '8111',
       'Header' => 'alloc_traits.h',
       'Line' => '56',
       'Name' => '__gnu_cxx::__alloc_traits<std::allocator<char> >::pointer',
@@ -3774,8 +3774,8 @@ $VAR1 = {
       'Size' => '8',
       'Type' => 'Typedef'
     },
-    '99193' => {
-      'BaseType' => '8167',
+    '99212' => {
+      'BaseType' => '8174',
       'Header' => 'alloc_traits.h',
       'Line' => '58',
       'Name' => '__gnu_cxx::__alloc_traits<std::allocator<char> >::size_type',
@@ -3784,9 +3784,9 @@ $VAR1 = {
       'Size' => '8',
       'Type' => 'Typedef'
     },
-    '99876' => {
+    '99895' => {
       'Base' => {
-        '21551' => {
+        '21560' => {
           'pos' => '0'
         }
       },
@@ -3800,13 +3800,13 @@ $VAR1 = {
       'TParam' => {
         '0' => {
           'key' => '_Alloc',
-          'type' => '21295'
+          'type' => '21304'
         }
       },
       'Type' => 'Struct'
     },
-    '100077' => {
-      'BaseType' => '21565',
+    '100096' => {
+      'BaseType' => '21574',
       'Header' => 'alloc_traits.h',
       'Line' => '56',
       'Name' => '__gnu_cxx::__alloc_traits<std::allocator<unsigned char> >::pointer',
@@ -3815,9 +3815,9 @@ $VAR1 = {
       'Size' => '8',
       'Type' => 'Typedef'
     },
-    '100168' => {
+    '100187' => {
       'Base' => {
-        '32721' => {
+        '32728' => {
           'pos' => '0'
         }
       },
@@ -3831,13 +3831,13 @@ $VAR1 = {
       'TParam' => {
         '0' => {
           'key' => '_Alloc',
-          'type' => '32465'
+          'type' => '32472'
         }
       },
       'Type' => 'Struct'
     },
-    '100369' => {
-      'BaseType' => '32735',
+    '100388' => {
+      'BaseType' => '32742',
       'Header' => 'alloc_traits.h',
       'Line' => '56',
       'Name' => '__gnu_cxx::__alloc_traits<std::allocator<unsigned long> >::pointer',
@@ -3846,9 +3846,9 @@ $VAR1 = {
       'Size' => '8',
       'Type' => 'Typedef'
     },
-    '102029' => {
+    '102048' => {
       'Base' => {
-        '55831' => {
+        '55840' => {
           'pos' => '0'
         }
       },
@@ -3862,13 +3862,13 @@ $VAR1 = {
       'TParam' => {
         '0' => {
           'key' => '_Alloc',
-          'type' => '55575'
+          'type' => '55584'
         }
       },
       'Type' => 'Struct'
     },
-    '102230' => {
-      'BaseType' => '55845',
+    '102249' => {
+      'BaseType' => '55854',
       'Header' => 'alloc_traits.h',
       'Line' => '56',
       'Name' => '__gnu_cxx::__alloc_traits<std::allocator<pldm::fw_update::FirmwareDeviceIDRecord> >::pointer',
@@ -3877,9 +3877,9 @@ $VAR1 = {
       'Size' => '8',
       'Type' => 'Typedef'
     },
-    '103455' => {
+    '103474' => {
       'Base' => {
-        '61032' => {
+        '61041' => {
           'pos' => '0'
         }
       },
@@ -3893,13 +3893,13 @@ $VAR1 = {
       'TParam' => {
         '0' => {
           'key' => '_Alloc',
-          'type' => '60776'
+          'type' => '60785'
         }
       },
       'Type' => 'Struct'
     },
-    '103656' => {
-      'BaseType' => '61046',
+    '103675' => {
+      'BaseType' => '61055',
       'Header' => 'alloc_traits.h',
       'Line' => '56',
       'Name' => '__gnu_cxx::__alloc_traits<std::allocator<pldm::fw_update::ComponentImageInfo> >::pointer',
@@ -3908,9 +3908,9 @@ $VAR1 = {
       'Size' => '8',
       'Type' => 'Typedef'
     },
-    '104881' => {
+    '104900' => {
       'Base' => {
-        '66233' => {
+        '66242' => {
           'pos' => '0'
         }
       },
@@ -3924,13 +3924,13 @@ $VAR1 = {
       'TParam' => {
         '0' => {
           'key' => '_Alloc',
-          'type' => '65977'
+          'type' => '65986'
         }
       },
       'Type' => 'Struct'
     },
-    '105082' => {
-      'BaseType' => '66247',
+    '105101' => {
+      'BaseType' => '66256',
       'Header' => 'alloc_traits.h',
       'Line' => '56',
       'Name' => '__gnu_cxx::__alloc_traits<std::allocator<pldm::fw_update::DownstreamDeviceIDRecord> >::pointer',
@@ -3939,14 +3939,14 @@ $VAR1 = {
       'Size' => '8',
       'Type' => 'Typedef'
     },
-    '106879' => {
+    '106898' => {
       'Header' => 'aligned_buffer.h',
       'Line' => '49',
       'Memb' => {
         '0' => {
           'name' => '_M_storage',
           'offset' => '0',
-          'type' => '123023'
+          'type' => '123042'
         }
       },
       'Name' => 'struct __gnu_cxx::__aligned_membuf<std::pair<unsigned short const, std::unique_ptr<pldm::fw_update::DescriptorData, std::default_delete<pldm::fw_update::DescriptorData> > > >',
@@ -3956,13 +3956,13 @@ $VAR1 = {
       'TParam' => {
         '0' => {
           'key' => '_Tp',
-          'type' => '37661'
+          'type' => '37668'
         }
       },
       'Type' => 'Struct'
     },
-    '107941' => {
-      'BaseType' => '98710',
+    '107960' => {
+      'BaseType' => '98729',
       'Header' => 'stddef.h',
       'Line' => '229',
       'Name' => 'size_t',
@@ -3970,19 +3970,19 @@ $VAR1 = {
       'Size' => '8',
       'Type' => 'Typedef'
     },
-    '107953' => {
-      'BaseType' => '107941',
+    '107972' => {
+      'BaseType' => '107960',
       'Name' => 'size_t const',
       'Size' => '8',
       'Type' => 'Const'
     },
-    '108140' => {
+    '108159' => {
       'Name' => 'char',
       'Size' => '1',
       'Type' => 'Intrinsic'
     },
-    '108164' => {
-      'BaseType' => '98722',
+    '108183' => {
+      'BaseType' => '98741',
       'Header' => 'types.h',
       'Line' => '38',
       'Name' => '__uint8_t',
@@ -3990,8 +3990,8 @@ $VAR1 = {
       'Size' => '1',
       'Type' => 'Typedef'
     },
-    '108188' => {
-      'BaseType' => '98734',
+    '108207' => {
+      'BaseType' => '98753',
       'Header' => 'types.h',
       'Line' => '40',
       'Name' => '__uint16_t',
@@ -3999,8 +3999,8 @@ $VAR1 = {
       'Size' => '2',
       'Type' => 'Typedef'
     },
-    '108217' => {
-      'BaseType' => '98746',
+    '108236' => {
+      'BaseType' => '98765',
       'Header' => 'types.h',
       'Line' => '42',
       'Name' => '__uint32_t',
@@ -4008,8 +4008,8 @@ $VAR1 = {
       'Size' => '4',
       'Type' => 'Typedef'
     },
-    '108241' => {
-      'BaseType' => '98710',
+    '108260' => {
+      'BaseType' => '98729',
       'Header' => 'types.h',
       'Line' => '45',
       'Name' => '__uint64_t',
@@ -4017,20 +4017,20 @@ $VAR1 = {
       'Size' => '8',
       'Type' => 'Typedef'
     },
-    '108400' => {
-      'BaseType' => '108140',
+    '108419' => {
+      'BaseType' => '108159',
       'Name' => 'char*',
       'Size' => '8',
       'Type' => 'Pointer'
     },
-    '113648' => {
-      'BaseType' => '108140',
+    '113667' => {
+      'BaseType' => '108159',
       'Name' => 'char[16]',
       'Size' => '16',
       'Type' => 'Array'
     },
-    '113784' => {
-      'BaseType' => '108164',
+    '113803' => {
+      'BaseType' => '108183',
       'Header' => 'stdint-uintn.h',
       'Line' => '24',
       'Name' => 'uint8_t',
@@ -4038,14 +4038,14 @@ $VAR1 = {
       'Size' => '1',
       'Type' => 'Typedef'
     },
-    '113796' => {
-      'BaseType' => '113784',
+    '113815' => {
+      'BaseType' => '113803',
       'Name' => 'uint8_t const',
       'Size' => '1',
       'Type' => 'Const'
     },
-    '113801' => {
-      'BaseType' => '108188',
+    '113820' => {
+      'BaseType' => '108207',
       'Header' => 'stdint-uintn.h',
       'Line' => '25',
       'Name' => 'uint16_t',
@@ -4053,14 +4053,14 @@ $VAR1 = {
       'Size' => '2',
       'Type' => 'Typedef'
     },
-    '113813' => {
-      'BaseType' => '113801',
+    '113832' => {
+      'BaseType' => '113820',
       'Name' => 'uint16_t const',
       'Size' => '2',
       'Type' => 'Const'
     },
-    '113818' => {
-      'BaseType' => '108217',
+    '113837' => {
+      'BaseType' => '108236',
       'Header' => 'stdint-uintn.h',
       'Line' => '26',
       'Name' => 'uint32_t',
@@ -4068,14 +4068,14 @@ $VAR1 = {
       'Size' => '4',
       'Type' => 'Typedef'
     },
-    '113830' => {
-      'BaseType' => '113818',
+    '113849' => {
+      'BaseType' => '113837',
       'Name' => 'uint32_t const',
       'Size' => '4',
       'Type' => 'Const'
     },
-    '113835' => {
-      'BaseType' => '108241',
+    '113854' => {
+      'BaseType' => '108260',
       'Header' => 'stdint-uintn.h',
       'Line' => '27',
       'Name' => 'uint64_t',
@@ -4083,19 +4083,19 @@ $VAR1 = {
       'Size' => '8',
       'Type' => 'Typedef'
     },
-    '114778' => {
+    '114797' => {
       'Header' => 'pldm_types.h',
       'Line' => '177',
       'Memb' => {
         '0' => {
           'name' => 'ptr',
           'offset' => '0',
-          'type' => '114824'
+          'type' => '114843'
         },
         '1' => {
           'name' => 'length',
           'offset' => '8',
-          'type' => '107941'
+          'type' => '107960'
         }
       },
       'Name' => 'struct variable_field',
@@ -4103,31 +4103,31 @@ $VAR1 = {
       'Size' => '16',
       'Type' => 'Struct'
     },
-    '114819' => {
-      'BaseType' => '114778',
+    '114838' => {
+      'BaseType' => '114797',
       'Name' => 'struct variable_field const',
       'Size' => '16',
       'Type' => 'Const'
     },
-    '114824' => {
-      'BaseType' => '113796',
+    '114843' => {
+      'BaseType' => '113815',
       'Name' => 'uint8_t const*',
       'Size' => '8',
       'Type' => 'Pointer'
     },
-    '116154' => {
-      'BaseType' => '17923',
+    '116173' => {
+      'BaseType' => '17931',
       'Name' => 'struct std::_Rb_tree_node_base*',
       'Size' => '8',
       'Type' => 'Pointer'
     },
-    '116348' => {
-      'BaseType' => '98710',
+    '116367' => {
+      'BaseType' => '98729',
       'Name' => 'unsigned long*',
       'Size' => '8',
       'Type' => 'Pointer'
     },
-    '116371' => {
+    '116390' => {
       'Header' => 'types.hpp',
       'Line' => '19',
       'Name' => 'struct libpldm::NonCopyableNonMoveable',
@@ -4135,7 +4135,7 @@ $VAR1 = {
       'Size' => '1',
       'Type' => 'Struct'
     },
-    '116573' => {
+    '116592' => {
       'Header' => 'types.hpp',
       'Line' => '34',
       'Memb' => {
@@ -4143,13 +4143,13 @@ $VAR1 = {
           'access' => 'protected',
           'name' => 'struct_size',
           'offset' => '0',
-          'type' => '107953'
+          'type' => '107972'
         },
         '1' => {
           'access' => 'protected',
           'name' => 'reserved_1',
           'offset' => '8',
-          'type' => '113835'
+          'type' => '113854'
         }
       },
       'Name' => 'struct libpldm::GrowableStruct<pldm::fw_update::DescriptorData>',
@@ -4158,18 +4158,18 @@ $VAR1 = {
       'TParam' => {
         '0' => {
           'key' => 'Derived',
-          'type' => '117284'
+          'type' => '117303'
         }
       },
       'Type' => 'Struct'
     },
-    '116653' => {
-      'BaseType' => '116573',
+    '116672' => {
+      'BaseType' => '116592',
       'Name' => 'struct libpldm::GrowableStruct<pldm::fw_update::DescriptorData>const',
       'Size' => '16',
       'Type' => 'Const'
     },
-    '116658' => {
+    '116677' => {
       'Header' => 'types.hpp',
       'Line' => '34',
       'Memb' => {
@@ -4177,13 +4177,13 @@ $VAR1 = {
           'access' => 'protected',
           'name' => 'struct_size',
           'offset' => '0',
-          'type' => '107953'
+          'type' => '107972'
         },
         '1' => {
           'access' => 'protected',
           'name' => 'reserved_1',
           'offset' => '8',
-          'type' => '113835'
+          'type' => '113854'
         }
       },
       'Name' => 'struct libpldm::GrowableStruct<pldm::fw_update::ReferenceManifestData>',
@@ -4192,12 +4192,12 @@ $VAR1 = {
       'TParam' => {
         '0' => {
           'key' => 'Derived',
-          'type' => '117526'
+          'type' => '117545'
         }
       },
       'Type' => 'Struct'
     },
-    '116743' => {
+    '116762' => {
       'Header' => 'types.hpp',
       'Line' => '34',
       'Memb' => {
@@ -4205,13 +4205,13 @@ $VAR1 = {
           'access' => 'protected',
           'name' => 'struct_size',
           'offset' => '0',
-          'type' => '107953'
+          'type' => '107972'
         },
         '1' => {
           'access' => 'protected',
           'name' => 'reserved_1',
           'offset' => '8',
-          'type' => '113835'
+          'type' => '113854'
         }
       },
       'Name' => 'struct libpldm::GrowableStruct<pldm::fw_update::ComponentImageInfo>',
@@ -4220,18 +4220,18 @@ $VAR1 = {
       'TParam' => {
         '0' => {
           'key' => 'Derived',
-          'type' => '117726'
+          'type' => '117745'
         }
       },
       'Type' => 'Struct'
     },
-    '116823' => {
-      'BaseType' => '116743',
+    '116842' => {
+      'BaseType' => '116762',
       'Name' => 'struct libpldm::GrowableStruct<pldm::fw_update::ComponentImageInfo>const',
       'Size' => '16',
       'Type' => 'Const'
     },
-    '116828' => {
+    '116847' => {
       'Header' => 'types.hpp',
       'Line' => '34',
       'Memb' => {
@@ -4239,13 +4239,13 @@ $VAR1 = {
           'access' => 'protected',
           'name' => 'struct_size',
           'offset' => '0',
-          'type' => '107953'
+          'type' => '107972'
         },
         '1' => {
           'access' => 'protected',
           'name' => 'reserved_1',
           'offset' => '8',
-          'type' => '113835'
+          'type' => '113854'
         }
       },
       'Name' => 'struct libpldm::GrowableStruct<pldm::fw_update::FirmwareDeviceIDRecord>',
@@ -4254,18 +4254,18 @@ $VAR1 = {
       'TParam' => {
         '0' => {
           'key' => 'Derived',
-          'type' => '118016'
+          'type' => '118035'
         }
       },
       'Type' => 'Struct'
     },
-    '116908' => {
-      'BaseType' => '116828',
+    '116927' => {
+      'BaseType' => '116847',
       'Name' => 'struct libpldm::GrowableStruct<pldm::fw_update::FirmwareDeviceIDRecord>const',
       'Size' => '16',
       'Type' => 'Const'
     },
-    '116913' => {
+    '116932' => {
       'Header' => 'types.hpp',
       'Line' => '34',
       'Memb' => {
@@ -4273,13 +4273,13 @@ $VAR1 = {
           'access' => 'protected',
           'name' => 'struct_size',
           'offset' => '0',
-          'type' => '107953'
+          'type' => '107972'
         },
         '1' => {
           'access' => 'protected',
           'name' => 'reserved_1',
           'offset' => '8',
-          'type' => '113835'
+          'type' => '113854'
         }
       },
       'Name' => 'struct libpldm::GrowableStruct<pldm::fw_update::DownstreamDeviceIDRecord>',
@@ -4288,18 +4288,18 @@ $VAR1 = {
       'TParam' => {
         '0' => {
           'key' => 'Derived',
-          'type' => '118300'
+          'type' => '118319'
         }
       },
       'Type' => 'Struct'
     },
-    '116993' => {
-      'BaseType' => '116913',
+    '117012' => {
+      'BaseType' => '116932',
       'Name' => 'struct libpldm::GrowableStruct<pldm::fw_update::DownstreamDeviceIDRecord>const',
       'Size' => '16',
       'Type' => 'Const'
     },
-    '116998' => {
+    '117017' => {
       'Header' => 'types.hpp',
       'Line' => '34',
       'Memb' => {
@@ -4307,13 +4307,13 @@ $VAR1 = {
           'access' => 'protected',
           'name' => 'struct_size',
           'offset' => '0',
-          'type' => '107953'
+          'type' => '107972'
         },
         '1' => {
           'access' => 'protected',
           'name' => 'reserved_1',
           'offset' => '8',
-          'type' => '113835'
+          'type' => '113854'
         }
       },
       'Name' => 'struct libpldm::GrowableStruct<pldm::fw_update::PackageHeaderInformation>',
@@ -4322,18 +4322,18 @@ $VAR1 = {
       'TParam' => {
         '0' => {
           'key' => 'Derived',
-          'type' => '118575'
+          'type' => '118594'
         }
       },
       'Type' => 'Struct'
     },
-    '117078' => {
-      'BaseType' => '116998',
+    '117097' => {
+      'BaseType' => '117017',
       'Name' => 'struct libpldm::GrowableStruct<pldm::fw_update::PackageHeaderInformation>const',
       'Size' => '16',
       'Type' => 'Const'
     },
-    '117083' => {
+    '117102' => {
       'Header' => 'types.hpp',
       'Line' => '34',
       'Memb' => {
@@ -4341,13 +4341,13 @@ $VAR1 = {
           'access' => 'protected',
           'name' => 'struct_size',
           'offset' => '0',
-          'type' => '107953'
+          'type' => '107972'
         },
         '1' => {
           'access' => 'protected',
           'name' => 'reserved_1',
           'offset' => '8',
-          'type' => '113835'
+          'type' => '113854'
         }
       },
       'Name' => 'struct libpldm::GrowableStruct<pldm::fw_update::Package>',
@@ -4356,18 +4356,18 @@ $VAR1 = {
       'TParam' => {
         '0' => {
           'key' => 'Derived',
-          'type' => '118803'
+          'type' => '118822'
         }
       },
       'Type' => 'Struct'
     },
-    '117163' => {
-      'BaseType' => '117083',
+    '117182' => {
+      'BaseType' => '117102',
       'Name' => 'struct libpldm::GrowableStruct<pldm::fw_update::Package>const',
       'Size' => '16',
       'Type' => 'Const'
     },
-    '117235' => {
+    '117254' => {
       'Header' => 'firmware_update.hpp',
       'Line' => '28',
       'Memb' => {
@@ -4393,19 +4393,19 @@ $VAR1 = {
       'Size' => '4',
       'Type' => 'Enum'
     },
-    '117279' => {
-      'BaseType' => '117235',
+    '117298' => {
+      'BaseType' => '117254',
       'Name' => 'enum pldm::fw_update::PackagePin const',
       'Size' => '4',
       'Type' => 'Const'
     },
-    '117284' => {
+    '117303' => {
       'Base' => {
-        '116371' => {
+        '116390' => {
           'access' => 'private',
           'pos' => '1'
         },
-        '116573' => {
+        '116592' => {
           'pos' => '0'
         }
       },
@@ -4415,12 +4415,12 @@ $VAR1 = {
         '0' => {
           'name' => 'vendorDefinedDescriptorTitle',
           'offset' => '22',
-          'type' => '21046'
+          'type' => '21055'
         },
         '1' => {
           'name' => 'data',
           'offset' => '86',
-          'type' => '25970'
+          'type' => '25979'
         }
       },
       'Name' => 'struct pldm::fw_update::DescriptorData',
@@ -4428,13 +4428,13 @@ $VAR1 = {
       'Size' => '80',
       'Type' => 'Struct'
     },
-    '117526' => {
+    '117545' => {
       'Base' => {
-        '116371' => {
+        '116390' => {
           'access' => 'private',
           'pos' => '1'
         },
-        '116658' => {
+        '116677' => {
           'pos' => '0'
         }
       },
@@ -4444,17 +4444,17 @@ $VAR1 = {
         '0' => {
           'name' => 'SVHID',
           'offset' => '22',
-          'type' => '113796'
+          'type' => '113815'
         },
         '1' => {
           'name' => 'vendorID',
           'offset' => '36',
-          'type' => '25970'
+          'type' => '25979'
         },
         '2' => {
           'name' => 'data',
           'offset' => '72',
-          'type' => '25970'
+          'type' => '25979'
         }
       },
       'Name' => 'struct pldm::fw_update::ReferenceManifestData',
@@ -4462,13 +4462,13 @@ $VAR1 = {
       'Size' => '72',
       'Type' => 'Struct'
     },
-    '117726' => {
+    '117745' => {
       'Base' => {
-        '116371' => {
+        '116390' => {
           'access' => 'private',
           'pos' => '1'
         },
-        '116743' => {
+        '116762' => {
           'pos' => '0'
         }
       },
@@ -4478,42 +4478,42 @@ $VAR1 = {
         '0' => {
           'name' => 'componentClassification',
           'offset' => '22',
-          'type' => '113813'
+          'type' => '113832'
         },
         '1' => {
           'name' => 'componentIdentifier',
           'offset' => '24',
-          'type' => '113813'
+          'type' => '113832'
         },
         '2' => {
           'name' => 'compComparisonStamp',
           'offset' => '32',
-          'type' => '113830'
+          'type' => '113849'
         },
         '3' => {
           'name' => 'componentOptions',
           'offset' => '36',
-          'type' => '30850'
+          'type' => '30857'
         },
         '4' => {
           'name' => 'requestedComponentActivationMethod',
           'offset' => '50',
-          'type' => '30850'
+          'type' => '30857'
         },
         '5' => {
           'name' => 'componentLocation',
           'offset' => '64',
-          'type' => '114819'
+          'type' => '114838'
         },
         '6' => {
           'name' => 'componentVersion',
           'offset' => '86',
-          'type' => '18248'
+          'type' => '18256'
         },
         '7' => {
           'name' => 'componentOpaqueData',
           'offset' => '136',
-          'type' => '25970'
+          'type' => '25979'
         }
       },
       'Name' => 'struct pldm::fw_update::ComponentImageInfo',
@@ -4521,13 +4521,13 @@ $VAR1 = {
       'Size' => '112',
       'Type' => 'Struct'
     },
-    '118016' => {
+    '118035' => {
       'Base' => {
-        '116371' => {
+        '116390' => {
           'access' => 'private',
           'pos' => '1'
         },
-        '116828' => {
+        '116847' => {
           'pos' => '0'
         }
       },
@@ -4537,32 +4537,32 @@ $VAR1 = {
         '0' => {
           'name' => 'deviceUpdateOptionFlags',
           'offset' => '22',
-          'type' => '32216'
+          'type' => '32223'
         },
         '1' => {
           'name' => 'applicableComponents',
           'offset' => '36',
-          'type' => '37385'
+          'type' => '37392'
         },
         '2' => {
           'name' => 'componentImageSetVersionString',
           'offset' => '72',
-          'type' => '18248'
+          'type' => '18256'
         },
         '3' => {
           'name' => 'recordDescriptors',
           'offset' => '128',
-          'type' => '28488'
+          'type' => '28497'
         },
         '4' => {
           'name' => 'firmwareDevicePackageData',
           'offset' => '296',
-          'type' => '25970'
+          'type' => '25979'
         },
         '5' => {
           'name' => 'referenceManifestData',
           'offset' => '338',
-          'type' => '49140'
+          'type' => '49148'
         }
       },
       'Name' => 'struct pldm::fw_update::FirmwareDeviceIDRecord',
@@ -4570,13 +4570,13 @@ $VAR1 = {
       'Size' => '232',
       'Type' => 'Struct'
     },
-    '118300' => {
+    '118319' => {
       'Base' => {
-        '116371' => {
+        '116390' => {
           'access' => 'private',
           'pos' => '1'
         },
-        '116913' => {
+        '116932' => {
           'pos' => '0'
         }
       },
@@ -4586,37 +4586,37 @@ $VAR1 = {
         '0' => {
           'name' => 'downstreamDeviceUpdateOptionFlags',
           'offset' => '22',
-          'type' => '32216'
+          'type' => '32223'
         },
         '1' => {
           'name' => 'downstreamDeviceApplicableComponents',
           'offset' => '36',
-          'type' => '37385'
+          'type' => '37392'
         },
         '2' => {
           'name' => 'downstreamDeviceSelfContainedActivationMinVersionString',
           'offset' => '72',
-          'type' => '21046'
+          'type' => '21055'
         },
         '3' => {
           'name' => 'downstreamDeviceSelfContainedActivationMinVersionComparisonStamp',
           'offset' => '136',
-          'type' => '51373'
+          'type' => '51382'
         },
         '4' => {
           'name' => 'downstreamDeviceRecordDescriptors',
           'offset' => '150',
-          'type' => '28488'
+          'type' => '28497'
         },
         '5' => {
           'name' => 'downstreamDevicePackageData',
           'offset' => '324',
-          'type' => '25970'
+          'type' => '25979'
         },
         '6' => {
           'name' => 'downstreamDeviceReferenceManifestData',
           'offset' => '360',
-          'type' => '49140'
+          'type' => '49148'
         }
       },
       'Name' => 'struct pldm::fw_update::DownstreamDeviceIDRecord',
@@ -4624,13 +4624,13 @@ $VAR1 = {
       'Size' => '248',
       'Type' => 'Struct'
     },
-    '118575' => {
+    '118594' => {
       'Base' => {
-        '116371' => {
+        '116390' => {
           'access' => 'private',
           'pos' => '1'
         },
-        '116998' => {
+        '117017' => {
           'pos' => '0'
         }
       },
@@ -4640,22 +4640,22 @@ $VAR1 = {
         '0' => {
           'name' => 'packageHeaderIdentifier',
           'offset' => '22',
-          'type' => '117279'
+          'type' => '117298'
         },
         '1' => {
           'name' => 'packageHeaderFormatRevision',
           'offset' => '32',
-          'type' => '113796'
+          'type' => '113815'
         },
         '2' => {
           'name' => 'packageReleaseDateTime',
           'offset' => '33',
-          'type' => '52421'
+          'type' => '52430'
         },
         '3' => {
           'name' => 'packageVersionString',
           'offset' => '64',
-          'type' => '18248'
+          'type' => '18256'
         }
       },
       'Name' => 'struct pldm::fw_update::PackageHeaderInformation',
@@ -4663,13 +4663,13 @@ $VAR1 = {
       'Size' => '72',
       'Type' => 'Struct'
     },
-    '118803' => {
+    '118822' => {
       'Base' => {
-        '116371' => {
+        '116390' => {
           'access' => 'private',
           'pos' => '1'
         },
-        '117083' => {
+        '117102' => {
           'pos' => '0'
         }
       },
@@ -4679,22 +4679,22 @@ $VAR1 = {
         '0' => {
           'name' => 'packageHeaderInformation',
           'offset' => '22',
-          'type' => '55326'
+          'type' => '55335'
         },
         '1' => {
           'name' => 'firmwareDeviceIdRecords',
           'offset' => '36',
-          'type' => '60495'
+          'type' => '60504'
         },
         '2' => {
           'name' => 'componentImageInformation',
           'offset' => '72',
-          'type' => '65696'
+          'type' => '65705'
         },
         '3' => {
           'name' => 'downstreamDeviceIdRecords',
           'offset' => '114',
-          'type' => '70897'
+          'type' => '70906'
         }
       },
       'Name' => 'struct pldm::fw_update::Package',
@@ -4702,25 +4702,25 @@ $VAR1 = {
       'Size' => '96',
       'Type' => 'Struct'
     },
-    '119026' => {
-      'BaseType' => '118803',
+    '119045' => {
+      'BaseType' => '118822',
       'Name' => 'struct pldm::fw_update::Package const',
       'Size' => '96',
       'Type' => 'Const'
     },
-    '119031' => {
+    '119050' => {
       'Header' => 'firmware_update.hpp',
       'Line' => '335',
       'Memb' => {
         '0' => {
           'name' => 'msg',
           'offset' => '0',
-          'type' => '18236'
+          'type' => '18244'
         },
         '1' => {
           'name' => 'rc',
           'offset' => '50',
-          'type' => '72414'
+          'type' => '72424'
         }
       },
       'Name' => 'pldm::fw_update::PackageParserError',
@@ -4728,15 +4728,15 @@ $VAR1 = {
       'Size' => '40',
       'Type' => 'Class'
     },
-    '119220' => {
-      'BaseType' => '119031',
+    '119239' => {
+      'BaseType' => '119050',
       'Name' => 'pldm::fw_update::PackageParserError const',
       'Size' => '40',
       'Type' => 'Const'
     },
-    '119225' => {
+    '119244' => {
       'Base' => {
-        '116371' => {
+        '116390' => {
           'pos' => '0'
         }
       },
@@ -4747,278 +4747,278 @@ $VAR1 = {
       'Size' => '1',
       'Type' => 'Class'
     },
-    '119464' => {
-      'BaseType' => '116653',
+    '119483' => {
+      'BaseType' => '116672',
       'Name' => 'struct libpldm::GrowableStruct<pldm::fw_update::DescriptorData>const*',
       'Size' => '8',
       'Type' => 'Pointer'
     },
-    '119654' => {
-      'BaseType' => '98722',
+    '119673' => {
+      'BaseType' => '98741',
       'Name' => 'unsigned char*',
       'Size' => '8',
       'Type' => 'Pointer'
     },
-    '119699' => {
-      'BaseType' => '98729',
+    '119718' => {
+      'BaseType' => '98748',
       'Name' => 'unsigned char const*',
       'Size' => '8',
       'Type' => 'Pointer'
     },
-    '119864' => {
-      'BaseType' => '117284',
+    '119883' => {
+      'BaseType' => '117303',
       'Name' => 'struct pldm::fw_update::DescriptorData*',
       'Size' => '8',
       'Type' => 'Pointer'
     },
-    '119904' => {
-      'BaseType' => '29484',
+    '119923' => {
+      'BaseType' => '29491',
       'Name' => 'std::span<unsigned char const, 18446744073709551615ul>const&',
       'Size' => '8',
       'Type' => 'Ref'
     },
-    '119919' => {
-      'BaseType' => '116823',
+    '119938' => {
+      'BaseType' => '116842',
       'Name' => 'struct libpldm::GrowableStruct<pldm::fw_update::ComponentImageInfo>const*',
       'Size' => '8',
       'Type' => 'Pointer'
     },
-    '119949' => {
-      'BaseType' => '117726',
+    '119968' => {
+      'BaseType' => '117745',
       'Name' => 'struct pldm::fw_update::ComponentImageInfo*',
       'Size' => '8',
       'Type' => 'Pointer'
     },
-    '119979' => {
-      'BaseType' => '116908',
+    '119998' => {
+      'BaseType' => '116927',
       'Name' => 'struct libpldm::GrowableStruct<pldm::fw_update::FirmwareDeviceIDRecord>const*',
       'Size' => '8',
       'Type' => 'Pointer'
     },
-    '120764' => {
-      'BaseType' => '118016',
+    '120783' => {
+      'BaseType' => '118035',
       'Name' => 'struct pldm::fw_update::FirmwareDeviceIDRecord*',
       'Size' => '8',
       'Type' => 'Pointer'
     },
-    '120794' => {
-      'BaseType' => '116993',
+    '120813' => {
+      'BaseType' => '117012',
       'Name' => 'struct libpldm::GrowableStruct<pldm::fw_update::DownstreamDeviceIDRecord>const*',
       'Size' => '8',
       'Type' => 'Pointer'
     },
-    '120944' => {
-      'BaseType' => '118300',
+    '120963' => {
+      'BaseType' => '118319',
       'Name' => 'struct pldm::fw_update::DownstreamDeviceIDRecord*',
       'Size' => '8',
       'Type' => 'Pointer'
     },
-    '120979' => {
-      'BaseType' => '117078',
+    '120998' => {
+      'BaseType' => '117097',
       'Name' => 'struct libpldm::GrowableStruct<pldm::fw_update::PackageHeaderInformation>const*',
       'Size' => '8',
       'Type' => 'Pointer'
     },
-    '120984' => {
-      'BaseType' => '98722',
+    '121003' => {
+      'BaseType' => '98741',
       'Name' => 'unsigned char[13]',
       'Size' => '13',
       'Type' => 'Array'
     },
-    '121040' => {
-      'BaseType' => '118575',
+    '121059' => {
+      'BaseType' => '118594',
       'Name' => 'struct pldm::fw_update::PackageHeaderInformation*',
       'Size' => '8',
       'Type' => 'Pointer'
     },
-    '121065' => {
-      'BaseType' => '117163',
+    '121084' => {
+      'BaseType' => '117182',
       'Name' => 'struct libpldm::GrowableStruct<pldm::fw_update::Package>const*',
       'Size' => '8',
       'Type' => 'Pointer'
     },
-    '121950' => {
-      'BaseType' => '118803',
+    '121969' => {
+      'BaseType' => '118822',
       'Name' => 'struct pldm::fw_update::Package*',
       'Size' => '8',
       'Type' => 'Pointer'
     },
-    '121955' => {
-      'BaseType' => '121950',
+    '121974' => {
+      'BaseType' => '121969',
       'Name' => 'struct pldm::fw_update::Package*const',
       'Size' => '8',
       'Type' => 'Const'
     },
-    '121965' => {
-      'BaseType' => '119026',
+    '121984' => {
+      'BaseType' => '119045',
       'Name' => 'struct pldm::fw_update::Package const*',
       'Size' => '8',
       'Type' => 'Pointer'
     },
-    '122110' => {
-      'BaseType' => '119031',
+    '122129' => {
+      'BaseType' => '119050',
       'Name' => 'pldm::fw_update::PackageParserError*',
       'Size' => '8',
       'Type' => 'Pointer'
     },
-    '122115' => {
-      'BaseType' => '122110',
+    '122134' => {
+      'BaseType' => '122129',
       'Name' => 'pldm::fw_update::PackageParserError*const',
       'Size' => '8',
       'Type' => 'Const'
     },
-    '122120' => {
-      'BaseType' => '119225',
+    '122139' => {
+      'BaseType' => '119244',
       'Name' => 'pldm::fw_update::PackageParser*',
       'Size' => '8',
       'Type' => 'Pointer'
     },
-    '122125' => {
-      'BaseType' => '122120',
+    '122144' => {
+      'BaseType' => '122139',
       'Name' => 'pldm::fw_update::PackageParser*const',
       'Size' => '8',
       'Type' => 'Const'
     },
-    '122908' => {
-      'BaseType' => '119220',
+    '122927' => {
+      'BaseType' => '119239',
       'Name' => 'pldm::fw_update::PackageParserError const&',
       'Size' => '8',
       'Type' => 'Ref'
     },
-    '122923' => {
-      'BaseType' => '119031',
+    '122942' => {
+      'BaseType' => '119050',
       'Name' => 'pldm::fw_update::PackageParserError&&',
       'Size' => '8',
       'Type' => 'RvalueRef'
     },
-    '123023' => {
-      'BaseType' => '98722',
+    '123042' => {
+      'BaseType' => '98741',
       'Name' => 'unsigned char[16]',
       'Size' => '16',
       'Type' => 'Array'
     },
-    '396017' => {
-      'BaseType' => '119464',
+    '396030' => {
+      'BaseType' => '119483',
       'Name' => 'struct libpldm::GrowableStruct<pldm::fw_update::DescriptorData>const*const',
       'Size' => '8',
       'Type' => 'Const'
     },
-    '396502' => {
-      'BaseType' => '119919',
+    '396515' => {
+      'BaseType' => '119938',
       'Name' => 'struct libpldm::GrowableStruct<pldm::fw_update::ComponentImageInfo>const*const',
       'Size' => '8',
       'Type' => 'Const'
     },
-    '396567' => {
-      'BaseType' => '119979',
+    '396580' => {
+      'BaseType' => '119998',
       'Name' => 'struct libpldm::GrowableStruct<pldm::fw_update::FirmwareDeviceIDRecord>const*const',
       'Size' => '8',
       'Type' => 'Const'
     },
-    '397407' => {
-      'BaseType' => '120794',
+    '397420' => {
+      'BaseType' => '120813',
       'Name' => 'struct libpldm::GrowableStruct<pldm::fw_update::DownstreamDeviceIDRecord>const*const',
       'Size' => '8',
       'Type' => 'Const'
     },
-    '397587' => {
-      'BaseType' => '120979',
+    '397600' => {
+      'BaseType' => '120998',
       'Name' => 'struct libpldm::GrowableStruct<pldm::fw_update::PackageHeaderInformation>const*const',
       'Size' => '8',
       'Type' => 'Const'
     },
-    '397678' => {
-      'BaseType' => '121065',
+    '397691' => {
+      'BaseType' => '121084',
       'Name' => 'struct libpldm::GrowableStruct<pldm::fw_update::Package>const*const',
       'Size' => '8',
       'Type' => 'Const'
     },
-    '398653' => {
-      'BaseType' => '121965',
+    '398666' => {
+      'BaseType' => '121984',
       'Name' => 'struct pldm::fw_update::Package const*const',
       'Size' => '8',
       'Type' => 'Const'
     },
-    '489051' => {
-      'BaseType' => '117083',
+    '489075' => {
+      'BaseType' => '117102',
       'Name' => 'struct libpldm::GrowableStruct<pldm::fw_update::Package>*',
       'Size' => '8',
       'Type' => 'Pointer'
     },
-    '489056' => {
-      'BaseType' => '489051',
+    '489080' => {
+      'BaseType' => '489075',
       'Name' => 'struct libpldm::GrowableStruct<pldm::fw_update::Package>*const',
       'Size' => '8',
       'Type' => 'Const'
     },
-    '491694' => {
-      'BaseType' => '116998',
+    '491718' => {
+      'BaseType' => '117017',
       'Name' => 'struct libpldm::GrowableStruct<pldm::fw_update::PackageHeaderInformation>*',
       'Size' => '8',
       'Type' => 'Pointer'
     },
-    '491699' => {
-      'BaseType' => '491694',
+    '491723' => {
+      'BaseType' => '491718',
       'Name' => 'struct libpldm::GrowableStruct<pldm::fw_update::PackageHeaderInformation>*const',
       'Size' => '8',
       'Type' => 'Const'
     },
-    '493965' => {
-      'BaseType' => '116658',
+    '493987' => {
+      'BaseType' => '116677',
       'Name' => 'struct libpldm::GrowableStruct<pldm::fw_update::ReferenceManifestData>*',
       'Size' => '8',
       'Type' => 'Pointer'
     },
-    '493970' => {
-      'BaseType' => '493965',
+    '493992' => {
+      'BaseType' => '493987',
       'Name' => 'struct libpldm::GrowableStruct<pldm::fw_update::ReferenceManifestData>*const',
       'Size' => '8',
       'Type' => 'Const'
     },
-    '499576' => {
-      'BaseType' => '116913',
+    '499598' => {
+      'BaseType' => '116932',
       'Name' => 'struct libpldm::GrowableStruct<pldm::fw_update::DownstreamDeviceIDRecord>*',
       'Size' => '8',
       'Type' => 'Pointer'
     },
-    '499581' => {
-      'BaseType' => '499576',
+    '499603' => {
+      'BaseType' => '499598',
       'Name' => 'struct libpldm::GrowableStruct<pldm::fw_update::DownstreamDeviceIDRecord>*const',
       'Size' => '8',
       'Type' => 'Const'
     },
-    '506910' => {
-      'BaseType' => '116828',
+    '506931' => {
+      'BaseType' => '116847',
       'Name' => 'struct libpldm::GrowableStruct<pldm::fw_update::FirmwareDeviceIDRecord>*',
       'Size' => '8',
       'Type' => 'Pointer'
     },
-    '506915' => {
-      'BaseType' => '506910',
+    '506936' => {
+      'BaseType' => '506931',
       'Name' => 'struct libpldm::GrowableStruct<pldm::fw_update::FirmwareDeviceIDRecord>*const',
       'Size' => '8',
       'Type' => 'Const'
     },
-    '510827' => {
-      'BaseType' => '116743',
+    '510848' => {
+      'BaseType' => '116762',
       'Name' => 'struct libpldm::GrowableStruct<pldm::fw_update::ComponentImageInfo>*',
       'Size' => '8',
       'Type' => 'Pointer'
     },
-    '510832' => {
-      'BaseType' => '510827',
+    '510853' => {
+      'BaseType' => '510848',
       'Name' => 'struct libpldm::GrowableStruct<pldm::fw_update::ComponentImageInfo>*const',
       'Size' => '8',
       'Type' => 'Const'
     },
-    '518442' => {
-      'BaseType' => '116573',
+    '518463' => {
+      'BaseType' => '116592',
       'Name' => 'struct libpldm::GrowableStruct<pldm::fw_update::DescriptorData>*',
       'Size' => '8',
       'Type' => 'Pointer'
     },
-    '518447' => {
-      'BaseType' => '518442',
+    '518468' => {
+      'BaseType' => '518463',
       'Name' => 'struct libpldm::GrowableStruct<pldm::fw_update::DescriptorData>*const',
       'Size' => '8',
       'Type' => 'Const'
