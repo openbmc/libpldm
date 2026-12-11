@@ -35,6 +35,7 @@ compiler_args = [
     '-Wsizeof-pointer-memaccess',
     '-Wstrict-overflow=2',
     '-Wstringop-overflow=4',
+    '-Wundef',
     '-Wuninitialized',
     '-Wvla',
     '-Wzero-length-bounds',

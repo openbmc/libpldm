@@ -1,6 +1,8 @@
 /* SPDX-License-Identifier: Apache-2.0 OR GPL-2.0-or-later */
 #pragma once
 
+#include "transport.h"
+
 #include <libpldm/base.h>
 
 #include <stddef.h>
@@ -47,11 +49,9 @@ void pldm_transport_test_destroy(struct pldm_transport_test *ctx);
 struct pldm_transport *
 pldm_transport_test_core(struct pldm_transport_test *ctx);
 
-#if HAVE_POLL_H
 struct pollfd;
 int pldm_transport_test_init_pollfd(struct pldm_transport *ctx,
 				    struct pollfd *pollfd);
-#endif
 
 #ifdef __cplusplus
 }

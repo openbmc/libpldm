@@ -3,7 +3,6 @@
 #include "array.h"
 #include "container-of.h"
 #include "environ/errno.h"
-#include "transport.h"
 #include "test.h"
 
 #include <libpldm/api.h>
