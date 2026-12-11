@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a83a810b_e05d8135",
+        "filename": "meson.build",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1001712
+      },
+      "writtenOn": "2026-12-11T13:29:14Z",
+      "side": 1,
+      "message": "nit: should we keep the `-Wstrict-overflow` option here?\n\nCurrent documentation suggests it is a no-op.\n\n\u003e  -Wstrict-overflow\u003d2 Does nothing.  Preserved for backward compatibility.\n\nhttps://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html\n\ni will mark this as resolved since it could still be useful for older GCC versions.",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 2
+      },
+      "revId": "229ec7961891e5f1bcbbc5ad841c9995e57aa574",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0715825_742367f6",
+        "filename": "meson.build",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1001712
+      },
+      "writtenOn": "2026-12-11T13:29:14Z",
+      "side": 1,
+      "message": "-ftree-vrp value range propagation looks like an optimization pass rather than a warning.\n\nAssuming we are enabling this so other warning flags do not trigger false positives.",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 2
+      },
+      "revId": "229ec7961891e5f1bcbbc5ad841c9995e57aa574",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    }
+  ]
+}
