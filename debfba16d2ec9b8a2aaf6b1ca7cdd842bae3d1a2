@@ -1,0 +1,130 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f776b5a1_6baaacab",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 16
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1003057
+      },
+      "writtenOn": "2026-12-14T10:07:23Z",
+      "side": 1,
+      "message": "Correction: dropping the version was wrong. CONTRIBUTING requires the DSP number and title, the earliest relevant version and the section. The message now cites DMTF DSP0248 v1.0.0, section 22.4, with the full title (checked against the v1.0.0 spec text; the command is in section 22.4 there too). The version in the header comment is also v1.0.0 now.",
+      "parentUuid": "4cf39378_796594aa",
+      "revId": "debfba16d2ec9b8a2aaf6b1ca7cdd842bae3d1a2",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a582b54f_123ff5f2",
+        "filename": "src/dsp/platform.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1003057
+      },
+      "writtenOn": "2026-12-14T10:07:23Z",
+      "side": 1,
+      "message": "Correction: my earlier change was still a runtime expression. pldm_msgbuf_init_errno() now takes PLDM_PLATFORM_SET_STATE_EFFECTER_ENABLES_REQ_MIN_BYTES directly. The per-field inserts enforce the rest of the length (-EOVERFLOW), and the op_field encode helper now returns the insert errors. On such an error the caller calls pldm_msgbuf_discard(), as the cleanup hook asserts otherwise. Covered by testBadEncodeRequestPayloadTooShort.",
+      "parentUuid": "a5bed823_e51f4ab7",
+      "revId": "debfba16d2ec9b8a2aaf6b1ca7cdd842bae3d1a2",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5185f67_e1fa6378",
+        "filename": "tests/fuzz/fuzz.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1003057
+      },
+      "writtenOn": "2026-12-14T10:07:23Z",
+      "side": 1,
+      "message": "Correction: after rebasing, decode_pldm_msg_tests is sorted alphabetically throughout (checked mechanically), not just in req/resp order for my two entries.",
+      "parentUuid": "b4b835d1_85da2756",
+      "revId": "debfba16d2ec9b8a2aaf6b1ca7cdd842bae3d1a2",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e92cd626_69564196",
+        "filename": "tests/fuzz/fuzz.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 558,
+      "author": {
+        "id": 1003057
+      },
+      "writtenOn": "2026-12-14T10:07:23Z",
+      "side": 1,
+      "message": "Correction: encode_pldm_msg_tests is also sorted alphabetically throughout now (checked mechanically).",
+      "parentUuid": "67b65292_15a6994d",
+      "revId": "debfba16d2ec9b8a2aaf6b1ca7cdd842bae3d1a2",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75510d4d_24772fca",
+        "filename": "tests/unit/dsp/platform.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1003057
+      },
+      "writtenOn": "2026-12-14T10:07:23Z",
+      "side": 1,
+      "message": "Correction: the test names changed in PS16. They are now testGoodEncodeRequest and testGoodDecodeRequest, in the same style as the neighbouring SetNumericEffecterEnable tests.",
+      "parentUuid": "a938c305_dce9f89c",
+      "revId": "debfba16d2ec9b8a2aaf6b1ca7cdd842bae3d1a2",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f39085f7_bd62c67b",
+        "filename": "tests/unit/dsp/platform.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1003057
+      },
+      "writtenOn": "2026-12-14T10:07:23Z",
+      "side": 1,
+      "message": "Correction: the PS12-era names I listed no longer exist. PS16 has 34 SetStateEffecterEnables tests, each testing one behaviour, valid and invalid cases in separate tests, and each in its own #if HAVE_LIBPLDM_API_TESTING (verified: none shares a guard). Earlier, three tests still shared one guard, which contradicted my reply.",
+      "parentUuid": "a37d4b64_ca42b5c2",
+      "revId": "debfba16d2ec9b8a2aaf6b1ca7cdd842bae3d1a2",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f3b8457_0ad28eb8",
+        "filename": "tests/unit/dsp/platform.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1003057
+      },
+      "writtenOn": "2026-12-14T10:07:23Z",
+      "side": 1,
+      "message": "Correction: I said each test kept one flat loop, which was not enough given your comment on line 233. PS16 has no loops in these tests at all: small static helpers are called once per case, with named constants instead of literals.",
+      "parentUuid": "519f66b0_dc4ff1cb",
+      "revId": "debfba16d2ec9b8a2aaf6b1ca7cdd842bae3d1a2",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    }
+  ]
+}
