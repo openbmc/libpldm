@@ -1,0 +1,5 @@
+id: pldm_entity_fibrechanel
+language: c
+rule:
+    pattern: PLDM_ENTITY_FIBRECHANEL
+fix: PLDM_ENTITY_FIBRECHANNEL
