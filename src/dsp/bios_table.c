@@ -1,5 +1,6 @@
 /* SPDX-License-Identifier: Apache-2.0 OR GPL-2.0-or-later */
 #include "array.h"
+#include "edac.h"
 
 #include <libpldm/base.h>
 #include <libpldm/bios.h>
@@ -1257,8 +1258,7 @@ bool pldm_bios_table_checksum(const uint8_t *table, size_t size)
 	uint32_t val;
 	memcpy(&val, table + (size - sizeof(val)), sizeof(val));
 	uint32_t src_crc = le32toh(val);
-	uint32_t dst_crc = pldm_edac_crc32(table, size - 4);
 
-	return src_crc == dst_crc;
+	return pldm_edac_crc32_validate(src_crc, table, size - 4) == 0;
 #undef PLDM_BIOS_TABLE_BYTES_MIN
 }

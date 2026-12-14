@@ -1,4 +1,6 @@
 /* SPDX-License-Identifier: Apache-2.0 OR GPL-2.0-or-later */
+#include "edac.h"
+
 #include <libpldm/edac.h>
 
 #include <compiler.h>
@@ -101,13 +103,6 @@ uint32_t pldm_edac_crc32_extend(const void *data, size_t size, uint32_t crc)
 	}
 	return crc ^ ~0U;
 }
-
-/*
- * We specify a weak symbol for testing purposes so ensure
- * pldm_edac_crc32_validate() is declared to satisfy -Wmissing-declarations,
- * just -don't make that declaration too visible.
- */
-int pldm_edac_crc32_validate(uint32_t expected, const void *data, size_t size);
 
 LIBPLDM_ABI_TESTING LIBPLDM_CC_WEAK int
 pldm_edac_crc32_validate(uint32_t expected, const void *data, size_t size)
