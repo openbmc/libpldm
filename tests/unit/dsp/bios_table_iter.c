@@ -22,6 +22,13 @@ uint32_t pldm_edac_crc32(const void* data LIBPLDM_CC_UNUSED,
     return 0;
 }
 
+int pldm_edac_crc32_validate(uint32_t expected LIBPLDM_CC_UNUSED,
+                             const void* data LIBPLDM_CC_UNUSED,
+                             size_t size LIBPLDM_CC_UNUSED)
+{
+    return 0;
+}
+
 /* This is the non-death version of TEST(Iterator, DeathTest) */
 int main(void)
 {
