@@ -1230,20 +1230,35 @@ out:
 LIBPLDM_ABI_STABLE
 bool pldm_bios_table_checksum(const uint8_t *table, size_t size)
 {
+	/*
+	 * Minimum table size across string, attribute, attribute value, attribute
+	 * pending value tables
+	 */
+#define PLDM_BIOS_TABLE_BYTES_MIN 8
+
 	if (table == NULL) {
 		return false;
 	}
 
-	// 12: BIOSStringHandle(uint16) + BIOSStringLength(uint16) +
-	//     Variable(4) + checksum(uint32)
-	if (size < 12) {
+	/* Padding to align to 4-byte boundary, followed by checksum */
+	if (size % 4) {
+		return false;
+	}
+
+	if (size < PLDM_BIOS_TABLE_BYTES_MIN) {
+		return false;
+	}
+
+	static_assert(UINTPTR_MAX >= SIZE_MAX, "invalid condition expression");
+	if (UINTPTR_MAX - (uintptr_t)table < (uintptr_t)size) {
 		return false;
 	}
 
 	uint32_t val;
-	memcpy(&val, table + size - 4, sizeof(val));
+	memcpy(&val, table + (size - sizeof(val)), sizeof(val));
 	uint32_t src_crc = le32toh(val);
 	uint32_t dst_crc = pldm_edac_crc32(table, size - 4);
 
 	return src_crc == dst_crc;
+#undef PLDM_BIOS_TABLE_BYTES_MIN
 }
