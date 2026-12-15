@@ -90,6 +90,11 @@ Change categories:
 
 ### Removed
 
+- Misspelled enum members:
+
+  - `PLDM_ENTITY_ASSOCIAION_PHYSICAL`
+  - `PLDM_ENTITY_ASSOCIAION_LOGICAL`
+
 ### Fixed
 
 - dsp: firmware_update: Reject reserved downstream package-data flags

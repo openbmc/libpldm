@@ -332,9 +332,7 @@ typedef struct pldm_entity {
 } __attribute__((packed)) pldm_entity;
 
 enum entity_association_containment_type {
-	PLDM_ENTITY_ASSOCIAION_PHYSICAL LIBPLDM_API_DEPRECATED = 0x0,
 	PLDM_ENTITY_ASSOCIATION_PHYSICAL = 0x0,
-	PLDM_ENTITY_ASSOCIAION_LOGICAL LIBPLDM_API_DEPRECATED = 0x1,
 	PLDM_ENTITY_ASSOCIATION_LOGICAL = 0x1,
 };
 
