@@ -16,6 +16,24 @@
       "message": "Can you please also push the patch removing the misspelled members, along with changes to switch all other users in the ecosystem over to the correct names (pldmd? phosphor-bmc-code-mgmt?).\n\nhttps://github.com/openbmc/libpldm/blob/0582d98b3ce3763a3063ad58c415f66bf9ec3a39/CONTRIBUTING.md#L390-L407",
       "revId": "e9dfcb3fd13f27e8c900a14b7690993db898272e",
       "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3132b744_7fc82c61",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002838
+      },
+      "writtenOn": "2026-12-15T03:42:05Z",
+      "side": 1,
+      "message": "I\u0027ve pushed the removal on top of this change.\n\nand pldm https://gerrit.openbmc.org/c/openbmc/pldm/+/98453\n\nThanks",
+      "parentUuid": "659b13a1_a4436259",
+      "revId": "e9dfcb3fd13f27e8c900a14b7690993db898272e",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
     }
   ]
 }
