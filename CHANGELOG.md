@@ -57,6 +57,11 @@ Change categories:
 
 ### Removed
 
+- pdr: Misspelled PLDM_ENTITY_ASSOCIAION_PHYSICAL and
+  PLDM_ENTITY_ASSOCIAION_LOGICAL members of the
+  entity_association_containment_type enum. Users must switch to
+  PLDM_ENTITY_ASSOCIATION_PHYSICAL and PLDM_ENTITY_ASSOCIATION_LOGICAL
+
 ### Fixed
 
 - dsp: firmware_update: Reject downstream devices without descriptors
