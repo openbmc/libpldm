@@ -29,6 +29,17 @@ Change categories:
 
 ### Changed
 
+- dsp: Harden various APIs against unexpected payload lengths
+
+  `abi-compliance-checker` asserts that as a consequence, there are changes to
+  the argument register selections for the following functions:
+
+  - `decode_get_pdr_repository_info_resp()`
+  - `decode_query_device_identifiers_resp()`
+  - `encode_get_numeric_effecter_value_resp()`
+
+  Capture the changes.
+
 - meson: Ratchet up the warnings for C and C++
 
   `abi-compliance-checker` asserts that as a consequence, there are changes to

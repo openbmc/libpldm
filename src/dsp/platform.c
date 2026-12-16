@@ -245,6 +245,10 @@ int decode_set_state_effecter_states_resp(const struct pldm_msg *msg,
 		return PLDM_ERROR_INVALID_DATA;
 	}
 
+	if (payload_length < 1) {
+		return PLDM_ERROR_INVALID_LENGTH;
+	}
+
 	*completion_code = msg->payload[0];
 	if (PLDM_SUCCESS != *completion_code) {
 		return PLDM_SUCCESS;
@@ -477,9 +481,7 @@ int decode_get_pdr_repository_info_resp(
 		return PLDM_ERROR_INVALID_DATA;
 	}
 
-	rc = pldm_msgbuf_init_errno(buf,
-				    PLDM_GET_PDR_REPOSITORY_INFO_RESP_BYTES,
-				    msg->payload, payload_length);
+	rc = pldm_msgbuf_init_errno(buf, 0, msg->payload, payload_length);
 	if (rc) {
 		return pldm_xlate_errno(rc);
 	}
@@ -489,7 +491,7 @@ int decode_get_pdr_repository_info_resp(
 		return pldm_xlate_errno(pldm_msgbuf_discard(buf, rc));
 	}
 	if (PLDM_SUCCESS != *completion_code) {
-		return PLDM_SUCCESS;
+		return pldm_msgbuf_discard(buf, PLDM_SUCCESS);
 	}
 
 	rc = pldm_msgbuf_extract_p(buf, repository_state);
@@ -1950,6 +1952,8 @@ int encode_get_numeric_effecter_value_resp(
 	const uint8_t *pending_value, const uint8_t *present_value,
 	struct pldm_msg *msg, size_t payload_length)
 {
+	struct pldm_get_numeric_effecter_value_resp *response;
+
 	if (msg == NULL || pending_value == NULL || present_value == NULL) {
 		return PLDM_ERROR_INVALID_DATA;
 	}
@@ -1973,10 +1977,18 @@ int encode_get_numeric_effecter_value_resp(
 		return rc;
 	}
 
-	struct pldm_get_numeric_effecter_value_resp *response =
-		(struct pldm_get_numeric_effecter_value_resp *)msg->payload;
+	if (payload_length < 1) {
+		return PLDM_ERROR_INVALID_LENGTH;
+	}
+	msg->payload[0] = completion_code;
+	if (completion_code != PLDM_SUCCESS) {
+		return PLDM_SUCCESS;
+	}
 
-	response->completion_code = completion_code;
+	if (payload_length < sizeof(*response)) {
+		return -PLDM_ERROR_INVALID_LENGTH;
+	}
+	response = (struct pldm_get_numeric_effecter_value_resp *)msg->payload;
 	response->effecter_data_size = effecter_data_size;
 	response->effecter_oper_state = effecter_oper_state;
 
@@ -2487,8 +2499,14 @@ int encode_get_sensor_reading_resp(uint8_t instance_id, uint8_t completion_code,
 				   const uint8_t *present_reading,
 				   struct pldm_msg *msg, size_t payload_length)
 {
+	struct pldm_get_sensor_reading_resp *response;
+
 	if (msg == NULL || present_reading == NULL) {
 		return PLDM_ERROR_INVALID_DATA;
+	}
+
+	if (payload_length < sizeof(*response)) {
+		return -EOVERFLOW;
 	}
 
 	if (sensor_data_size > PLDM_EFFECTER_DATA_SIZE_SINT32) {
@@ -2506,9 +2524,7 @@ int encode_get_sensor_reading_resp(uint8_t instance_id, uint8_t completion_code,
 		return rc;
 	}
 
-	struct pldm_get_sensor_reading_resp *response =
-		(struct pldm_get_sensor_reading_resp *)msg->payload;
-
+	response = (struct pldm_get_sensor_reading_resp *)msg->payload;
 	response->completion_code = completion_code;
 	response->sensor_data_size = sensor_data_size;
 	response->sensor_operational_state = sensor_operational_state;

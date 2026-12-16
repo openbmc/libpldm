@@ -284,6 +284,10 @@ int decode_get_commands_resp(const struct pldm_msg *msg, size_t payload_length,
 		return PLDM_ERROR_INVALID_DATA;
 	}
 
+	if (payload_length < 1) {
+		return -EOVERFLOW;
+	}
+
 	*completion_code = msg->payload[0];
 	if (PLDM_SUCCESS != *completion_code) {
 		return PLDM_SUCCESS;
@@ -390,6 +394,10 @@ int decode_get_version_resp(const struct pldm_msg *msg, size_t payload_length,
 	if (msg == NULL || next_transfer_handle == NULL ||
 	    transfer_flag == NULL || completion_code == NULL) {
 		return PLDM_ERROR_INVALID_DATA;
+	}
+
+	if (payload_length < 1) {
+		return -EOVERFLOW;
 	}
 
 	*completion_code = msg->payload[0];
@@ -722,14 +730,24 @@ int encode_pldm_base_multipart_send_resp(
 		return -EINVAL;
 	}
 
+	if (*payload_length < 1) {
+		return -EOVERFLOW;
+	}
+
 	header.msg_type = PLDM_RESPONSE;
 	header.instance = instance_id;
 	header.pldm_type = PLDM_BASE;
 	header.command = PLDM_MULTIPART_SEND;
 
 	rc = pack_pldm_header_errno(&header, &msg->hdr);
-	if (rc != PLDM_SUCCESS) {
+	if (rc) {
 		return rc;
+	}
+
+	if (resp->completion_code != PLDM_SUCCESS) {
+		msg->payload[0] = resp->completion_code;
+		*payload_length = 1;
+		return 0;
 	}
 
 	rc = pldm_msgbuf_init_errno(buf, PLDM_BASE_MULTIPART_SEND_RESP_BYTES,
@@ -980,8 +998,12 @@ int encode_pldm_base_negotiate_transfer_params_resp(
 	PLDM_MSGBUF_RW_DEFINE_P(buf);
 	int rc;
 
-	if (resp == NULL || msg == NULL) {
+	if (resp == NULL || msg == NULL || payload_length == NULL) {
 		return -EINVAL;
+	}
+
+	if (*payload_length < 1) {
+		return -EOVERFLOW;
 	}
 
 	if (resp->responder_part_size < PLDM_BASE_MIN_PART_SIZE) {
@@ -997,6 +1019,12 @@ int encode_pldm_base_negotiate_transfer_params_resp(
 	rc = pack_pldm_header_errno(&header, &msg->hdr);
 	if (rc) {
 		return rc;
+	}
+
+	if (resp->completion_code != PLDM_SUCCESS) {
+		msg->payload[0] = resp->completion_code;
+		*payload_length = 1;
+		return 0;
 	}
 
 	rc = pldm_msgbuf_init_errno(
@@ -1064,7 +1092,6 @@ int decode_pldm_base_negotiate_transfer_params_resp(
 	}
 
 	rc = pldm_msg_has_error(msg, payload_length);
-
 	if (rc) {
 		resp->completion_code = rc;
 		return 0;

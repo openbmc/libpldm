@@ -6,6 +6,7 @@
 #include <libpldm/bios.h>
 
 #include <endian.h>
+#include <errno.h>
 #include <string.h>
 
 LIBPLDM_ABI_STABLE
@@ -69,6 +70,10 @@ int decode_get_date_time_resp(const struct pldm_msg *msg, size_t payload_length,
 	    hours == NULL || day == NULL || month == NULL || year == NULL ||
 	    completion_code == NULL) {
 		return PLDM_ERROR_INVALID_DATA;
+	}
+
+	if (payload_length < 1) {
+		return PLDM_ERROR_INVALID_LENGTH;
 	}
 
 	*completion_code = msg->payload[0];
@@ -198,6 +203,10 @@ int decode_set_date_time_resp(const struct pldm_msg *msg, size_t payload_length,
 {
 	if (msg == NULL || completion_code == NULL) {
 		return PLDM_ERROR_INVALID_DATA;
+	}
+
+	if (payload_length < 1) {
+		return PLDM_ERROR_INVALID_LENGTH;
 	}
 
 	*completion_code = msg->payload[0];
@@ -374,25 +383,29 @@ int decode_get_bios_attribute_current_value_by_handle_resp(
 	uint8_t *completion_code, uint32_t *next_transfer_handle,
 	uint8_t *transfer_flag, struct variable_field *attribute_data)
 {
+	struct pldm_get_bios_attribute_current_value_by_handle_resp *response;
+
 	if (msg == NULL || transfer_flag == NULL ||
 	    next_transfer_handle == NULL || completion_code == NULL) {
 		return PLDM_ERROR_INVALID_DATA;
 	}
 
-	struct pldm_get_bios_attribute_current_value_by_handle_resp *response =
-		(struct pldm_get_bios_attribute_current_value_by_handle_resp *)
-			msg->payload;
+	if (payload_length < 1) {
+		return PLDM_ERROR_INVALID_LENGTH;
+	}
 
-	*completion_code = response->completion_code;
-
-	if (PLDM_SUCCESS != *completion_code) {
+	*completion_code = msg->payload[0];
+	if (*completion_code != PLDM_SUCCESS) {
 		return PLDM_SUCCESS;
 	}
 
-	if (payload_length <=
-	    PLDM_GET_BIOS_ATTR_CURR_VAL_BY_HANDLE_MIN_RESP_BYTES) {
+	if (payload_length < sizeof(*response)) {
 		return PLDM_ERROR_INVALID_LENGTH;
 	}
+
+	response =
+		(struct pldm_get_bios_attribute_current_value_by_handle_resp *)
+			msg->payload;
 
 	*next_transfer_handle = le32toh(response->next_transfer_handle);
 	*transfer_flag = response->transfer_flag;
@@ -517,6 +530,10 @@ int decode_set_bios_attribute_current_value_resp(const struct pldm_msg *msg,
 		return PLDM_ERROR_INVALID_DATA;
 	}
 
+	if (payload_length < 1) {
+		return -EOVERFLOW;
+	}
+
 	*completion_code = msg->payload[0];
 	if (PLDM_SUCCESS != *completion_code) {
 		return PLDM_SUCCESS;
@@ -639,6 +656,10 @@ int decode_set_bios_table_resp(const struct pldm_msg *msg,
 	if (msg == NULL || completion_code == NULL ||
 	    next_transfer_handle == NULL) {
 		return PLDM_ERROR_INVALID_DATA;
+	}
+
+	if (payload_length < 1) {
+		return -EOVERFLOW;
 	}
 
 	*completion_code = msg->payload[0];
