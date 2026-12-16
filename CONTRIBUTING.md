@@ -305,6 +305,19 @@ Maintainers may rebase your patches themselves if necessary.
 [hisham-make-pyramids]:
   https://web.archive.org/web/20220404224603/https://hisham.hm/2018/06/16/when-listing-repeated-things-make-pyramids/
 
+- [ ] Message response encoders and decoders accept messages that are (solely) a
+      PLDM error response
+
+  - [ ] The provided buffer is not required to be sized for a successful
+        response message.
+
+- [ ] Message response encoders and decoders respect the provided payload length
+      and do not rely on message struct flexible array members being sized in
+      their type
+
+- [ ] All casts over byte buffers are preceded by a size test, and an error is
+      returned if the buffer size is invalid for the type.
+
 ### Testing
 
 - [ ] Unit tests are provided with reasonable branch coverage of each new

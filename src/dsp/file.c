@@ -245,6 +245,10 @@ int decode_pldm_file_df_close_resp(const struct pldm_msg *msg,
 		return -EINVAL;
 	}
 
+	if (payload_length < 1) {
+		return -EOVERFLOW;
+	}
+
 	resp->completion_code = pldm_msg_has_error(msg, payload_length);
 
 	return 0;
@@ -351,6 +355,10 @@ int encode_pldm_file_df_heartbeat_resp(
 		return -EINVAL;
 	}
 
+	if (*payload_length < 1) {
+		return -EOVERFLOW;
+	}
+
 	struct pldm_header_info header = { 0 };
 	header.instance = instance_id;
 	header.msg_type = PLDM_RESPONSE;
@@ -362,6 +370,12 @@ int encode_pldm_file_df_heartbeat_resp(
 		return rc;
 	}
 
+	if (resp->completion_code != PLDM_SUCCESS) {
+		msg->payload[0] = resp->completion_code;
+		*payload_length = 1;
+		return 0;
+	}
+
 	rc = pldm_msgbuf_init_errno(buf, PLDM_DF_HEARTBEAT_RESP_BYTES,
 				    msg->payload, *payload_length);
 	if (rc) {
@@ -369,9 +383,7 @@ int encode_pldm_file_df_heartbeat_resp(
 	}
 
 	pldm_msgbuf_insert(buf, resp->completion_code);
-	if (resp->completion_code == PLDM_SUCCESS) {
-		pldm_msgbuf_insert(buf, resp->responder_max_interval);
-	}
+	pldm_msgbuf_insert(buf, resp->responder_max_interval);
 
 	return pldm_msgbuf_complete_used(buf, *payload_length, payload_length);
 }

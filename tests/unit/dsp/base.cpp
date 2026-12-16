@@ -2644,9 +2644,8 @@ TEST(EncodeMultipartSendResponse, GoodTestCompletionCode)
                                                    response, &payload_length);
 
     ASSERT_EQ(rc, 0);
-    EXPECT_EQ(payload_length, responseMsgLength);
+    EXPECT_EQ(payload_length, 1);
     EXPECT_EQ(response->payload[0], PLDM_ERROR);
-    EXPECT_EQ(response->payload[1], PLDM_XFER_ABORT);
 }
 #endif
 
