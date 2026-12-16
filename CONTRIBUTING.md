@@ -393,10 +393,10 @@ actions:
 - [ ] The old function name has been aliased to the new function name via the
       `libpldm_deprecated_aliases` list in `meson.build`
 
-- [ ] A [semantic patch][coccinelle] has been added to migrate users from the
-      old name to the new name
+- [ ] A [semantic patch][ast-grep] has been added to migrate users from the old
+      name to the new name
 
-[coccinelle]: https://coccinelle.gitlabpages.inria.fr/website/
+[ast-grep]: https://ast-grep.github.io/
 
 - [ ] The ABI dump has been updated accordingly.
 
