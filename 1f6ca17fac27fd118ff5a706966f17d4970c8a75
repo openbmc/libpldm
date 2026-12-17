@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4af537cd_c791e149",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 49
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2026-12-17T01:11:29Z",
+      "side": 1,
+      "message": "Can we split this so we have two patches, one adding the decoder, the other reworking `pldm_pdr_delete_by_sensor_id()`? Then squash the decoder implementation into the patch with the encoder implementation.\n\nWe could also consider moving the `pldm_pdr_delete_by_sensor_id()` rework patch beyond the iterator patch, and then the encoder, decoder, and iterator implementations can all go together in the one patch. That makes the patch quite large, but it\u0027s then at least the coherent set of pieces all in one place for review.",
+      "range": {
+        "startLine": 11,
+        "startChar": 32,
+        "endLine": 13,
+        "endChar": 10
+      },
+      "revId": "1f6ca17fac27fd118ff5a706966f17d4970c8a75",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    }
+  ]
+}
