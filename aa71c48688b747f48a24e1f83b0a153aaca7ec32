@@ -16,6 +16,24 @@
       "message": "Can you please arrange your changes so that they have a message-focus rather than an API-focus? Right now I prefer the four `SetStateSensorEnables` changes be squashed together.",
       "revId": "aa71c48688b747f48a24e1f83b0a153aaca7ec32",
       "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd91fa10_0546a57b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 23
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002885
+      },
+      "writtenOn": "2026-12-17T07:28:01Z",
+      "side": 1,
+      "message": "Sure, I have merged all the 4 patches into 1 and abandoned the rest.",
+      "parentUuid": "a83244c7_071d3f49",
+      "revId": "aa71c48688b747f48a24e1f83b0a153aaca7ec32",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
     }
   ]
 }
