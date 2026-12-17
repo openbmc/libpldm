@@ -19,6 +19,24 @@
       "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "92f7f150_e77835d1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 16
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1003057
+      },
+      "writtenOn": "2026-12-17T06:23:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f776b5a1_6baaacab",
+      "revId": "debfba16d2ec9b8a2aaf6b1ca7cdd842bae3d1a2",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a582b54f_123ff5f2",
@@ -33,6 +51,24 @@
       "side": 1,
       "message": "Correction: my earlier change was still a runtime expression. pldm_msgbuf_init_errno() now takes PLDM_PLATFORM_SET_STATE_EFFECTER_ENABLES_REQ_MIN_BYTES directly. The per-field inserts enforce the rest of the length (-EOVERFLOW), and the op_field encode helper now returns the insert errors. On such an error the caller calls pldm_msgbuf_discard(), as the cleanup hook asserts otherwise. Covered by testBadEncodeRequestPayloadTooShort.",
       "parentUuid": "a5bed823_e51f4ab7",
+      "revId": "debfba16d2ec9b8a2aaf6b1ca7cdd842bae3d1a2",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7b36f37_1d6ae55e",
+        "filename": "src/dsp/platform.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1003057
+      },
+      "writtenOn": "2026-12-17T06:23:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a582b54f_123ff5f2",
       "revId": "debfba16d2ec9b8a2aaf6b1ca7cdd842bae3d1a2",
       "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
     },
@@ -55,6 +91,24 @@
       "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ee647d9_c65c7a1b",
+        "filename": "tests/fuzz/fuzz.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1003057
+      },
+      "writtenOn": "2026-12-17T06:23:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d5185f67_e1fa6378",
+      "revId": "debfba16d2ec9b8a2aaf6b1ca7cdd842bae3d1a2",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e92cd626_69564196",
@@ -69,6 +123,24 @@
       "side": 1,
       "message": "Correction: encode_pldm_msg_tests is also sorted alphabetically throughout now (checked mechanically).",
       "parentUuid": "67b65292_15a6994d",
+      "revId": "debfba16d2ec9b8a2aaf6b1ca7cdd842bae3d1a2",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31e399f0_becc5c0d",
+        "filename": "tests/fuzz/fuzz.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 558,
+      "author": {
+        "id": 1003057
+      },
+      "writtenOn": "2026-12-17T06:23:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e92cd626_69564196",
       "revId": "debfba16d2ec9b8a2aaf6b1ca7cdd842bae3d1a2",
       "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
     },
@@ -91,6 +163,24 @@
       "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee8bcb41_f3939c48",
+        "filename": "tests/unit/dsp/platform.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1003057
+      },
+      "writtenOn": "2026-12-17T06:23:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "75510d4d_24772fca",
+      "revId": "debfba16d2ec9b8a2aaf6b1ca7cdd842bae3d1a2",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f39085f7_bd62c67b",
@@ -109,6 +199,24 @@
       "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc4d89da_4b997dfd",
+        "filename": "tests/unit/dsp/platform.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1003057
+      },
+      "writtenOn": "2026-12-17T06:23:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f39085f7_bd62c67b",
+      "revId": "debfba16d2ec9b8a2aaf6b1ca7cdd842bae3d1a2",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9f3b8457_0ad28eb8",
@@ -123,6 +231,24 @@
       "side": 1,
       "message": "Correction: I said each test kept one flat loop, which was not enough given your comment on line 233. PS16 has no loops in these tests at all: small static helpers are called once per case, with named constants instead of literals.",
       "parentUuid": "519f66b0_dc4ff1cb",
+      "revId": "debfba16d2ec9b8a2aaf6b1ca7cdd842bae3d1a2",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c75c6c74_816f233a",
+        "filename": "tests/unit/dsp/platform.cpp",
+        "patchSetId": 16
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1003057
+      },
+      "writtenOn": "2026-12-17T06:23:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f3b8457_0ad28eb8",
       "revId": "debfba16d2ec9b8a2aaf6b1ca7cdd842bae3d1a2",
       "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
     }
