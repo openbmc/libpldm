@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "1fae4790_a3935b33",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002348
+      },
+      "writtenOn": "2026-12-17T09:10:42Z",
+      "side": 1,
+      "message": "Done. Added dsp: prefix to commit title.",
+      "parentUuid": "f5c882eb_bc0641c3",
+      "revId": "0f7fe3ea94871234242fee9664950e95d48e41c4",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "03e75623_dcf2418a",
         "filename": "/COMMIT_MSG",
         "patchSetId": 10
@@ -52,6 +70,24 @@
       "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "654c5912_f6de2022",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002348
+      },
+      "writtenOn": "2026-12-17T09:10:42Z",
+      "side": 1,
+      "message": "I tried to rebase my changes on top of the above mentioned change, but it seems like a stack of commits on an older libpldm commit and hence was running into CI issues. \nThis commit is directly on top of latest commit on main branch and it\u0027s just a single commit, so I believe it would be easier for them to rebase those commits on top of this one.",
+      "parentUuid": "e919c1cd_2aceab82",
+      "revId": "0f7fe3ea94871234242fee9664950e95d48e41c4",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dcf3bb03_9b3aaca6",
@@ -65,6 +101,24 @@
       "writtenOn": "2026-12-17T01:45:31Z",
       "side": 1,
       "message": "These shouldn\u0027t be separate bullet points, but a nested list.\n\nAlso, they should be at the top of the category:\n\nhttps://github.com/openbmc/libpldm/blob/d5fa224956b57c4995b347b805bd6fed8ec8b330/CONTRIBUTING.md#L77",
+      "revId": "0f7fe3ea94871234242fee9664950e95d48e41c4",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e32fcc6_7fb7dcfe",
+        "filename": "CHANGELOG.md",
+        "patchSetId": 10
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1002348
+      },
+      "writtenOn": "2026-12-17T09:10:42Z",
+      "side": 1,
+      "message": "Done. They\u0027re nested in Changed section and also at the top.",
+      "parentUuid": "dcf3bb03_9b3aaca6",
       "revId": "0f7fe3ea94871234242fee9664950e95d48e41c4",
       "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
     }
