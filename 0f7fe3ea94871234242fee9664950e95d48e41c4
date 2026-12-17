@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5c882eb_bc0641c3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2026-12-17T01:45:31Z",
+      "side": 1,
+      "message": "Needs `dsp:` prefix",
+      "revId": "0f7fe3ea94871234242fee9664950e95d48e41c4",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03e75623_dcf2418a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2026-12-17T01:45:31Z",
+      "side": 1,
+      "message": "Thanks, this is actually somewhat informative.",
+      "revId": "0f7fe3ea94871234242fee9664950e95d48e41c4",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e919c1cd_2aceab82",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2026-12-17T01:45:31Z",
+      "side": 1,
+      "message": "Can you please resolve the conflict with https://gerrit.openbmc.org/c/openbmc/libpldm/+/96990",
+      "revId": "0f7fe3ea94871234242fee9664950e95d48e41c4",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dcf3bb03_9b3aaca6",
+        "filename": "CHANGELOG.md",
+        "patchSetId": 10
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2026-12-17T01:45:31Z",
+      "side": 1,
+      "message": "These shouldn\u0027t be separate bullet points, but a nested list.\n\nAlso, they should be at the top of the category:\n\nhttps://github.com/openbmc/libpldm/blob/d5fa224956b57c4995b347b805bd6fed8ec8b330/CONTRIBUTING.md#L77",
+      "revId": "0f7fe3ea94871234242fee9664950e95d48e41c4",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    }
+  ]
+}
