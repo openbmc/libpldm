@@ -22,6 +22,30 @@
       },
       "revId": "1f6ca17fac27fd118ff5a706966f17d4970c8a75",
       "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "034cedb3_03b4f72f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 49
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1002885
+      },
+      "writtenOn": "2026-12-17T05:53:17Z",
+      "side": 1,
+      "message": "Understood, I have merged the implementation of encoder, decoder, and iterator to the parent patch, and this patch was left only with the reworking of `pldm_pdr_delete_by_sensor_id()`.",
+      "parentUuid": "4af537cd_c791e149",
+      "range": {
+        "startLine": 11,
+        "startChar": 32,
+        "endLine": 13,
+        "endChar": 10
+      },
+      "revId": "1f6ca17fac27fd118ff5a706966f17d4970c8a75",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
     }
   ]
 }
