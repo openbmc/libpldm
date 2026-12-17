@@ -53,10 +53,12 @@ extern "C" {
 #if defined(__GNUC__)
 #pragma GCC diagnostic push
 #pragma GCC diagnostic error "-Wconversion"
+#pragma GCC diagnostic error "-Wcast-qual"
 #endif
 #if defined(__clang__)
 #pragma clang diagnostic push
 #pragma clang diagnostic error "-Wconversion"
+#pragma clang diagnostic error "-Wcast-qual"
 #endif
 
 /*
@@ -179,11 +181,20 @@ LIBPLDM_CC_ALWAYS_INLINE
 LIBPLDM_CC_WARN_UNUSED_RESULT
 int
 // NOLINTNEXTLINE(bugprone-reserved-identifier,cert-dcl37-c,cert-dcl51-cpp)
-pldm_msgbuf_rw_init_errno(struct pldm_msgbuf_rw *ctx, size_t minsize,
-			  const void *buf, size_t len)
+pldm_msgbuf_rw_init_errno(struct pldm_msgbuf_rw *ctx, size_t minsize, void *buf,
+			  size_t len)
 {
-	return pldm__msgbuf_init_errno((const uint8_t **)&ctx->cursor,
-				       &ctx->remaining, minsize, buf, len);
+	const uint8_t *lcc;
+	int rc;
+
+	rc = pldm__msgbuf_init_errno(&lcc, &ctx->remaining, minsize, buf, len);
+	if (rc) {
+		ctx->cursor = NULL;
+		return rc;
+	}
+	// NOLINTNEXTLINE(performance-no-int-to-ptr)
+	ctx->cursor = (uint8_t *)(uintptr_t)lcc;
+	return 0;
 }
 
 /**
@@ -290,38 +301,14 @@ int pldm_msgbuf_rw_consumed(struct pldm_msgbuf_rw *ctx)
 	return pldm__msgbuf_consumed(ctx->remaining);
 }
 
-/**
- * @brief End use of a msgbuf under error conditions
- *
- * @param[in,out] cursor - A pointer to the tracked cursor value
- * @param[in,out] remaining - A pointer to the tracked remaining value
- * @param[in] error - The error value to propagate
- *
- * Under normal conditions use of a msgbuf instance must be ended using
- * pldm_msgbuf_complete() or one of its related APIs. Under error conditions,
- * pldm_msgbuf_discard() should be used instead, as it makes it straight-forward
- * to finalise the msgbuf while propagating the existing error code.
- *
- * @return The value provided in @p error
- */
-LIBPLDM_CC_NONNULL
-LIBPLDM_CC_ALWAYS_INLINE
-LIBPLDM_CC_WARN_UNUSED_RESULT
-// NOLINTNEXTLINE(bugprone-reserved-identifier,cert-dcl37-c,cert-dcl51-cpp)
-int pldm__msgbuf_discard(const uint8_t **cursor, intmax_t *remaining, int error)
-{
-	*cursor = NULL;
-	pldm__msgbuf_set_invalid(remaining);
-	return error;
-}
-
 LIBPLDM_CC_NONNULL
 LIBPLDM_CC_ALWAYS_INLINE
 LIBPLDM_CC_WARN_UNUSED_RESULT
 int pldm_msgbuf_rw_discard(struct pldm_msgbuf_rw *ctx, int error)
 {
-	return pldm__msgbuf_discard((const uint8_t **)&ctx->cursor,
-				    &ctx->remaining, error);
+	ctx->cursor = NULL;
+	pldm__msgbuf_set_invalid(&ctx->remaining);
+	return error;
 }
 
 LIBPLDM_CC_NONNULL
@@ -329,7 +316,9 @@ LIBPLDM_CC_ALWAYS_INLINE
 LIBPLDM_CC_WARN_UNUSED_RESULT
 int pldm_msgbuf_ro_discard(struct pldm_msgbuf_ro *ctx, int error)
 {
-	return pldm__msgbuf_discard(&ctx->cursor, &ctx->remaining, error);
+	ctx->cursor = NULL;
+	pldm__msgbuf_set_invalid(&ctx->remaining);
+	return error;
 }
 
 /**
@@ -495,12 +484,15 @@ LIBPLDM_CC_ALWAYS_INLINE int
 // NOLINTNEXTLINE(bugprone-reserved-identifier,cert-dcl37-c,cert-dcl51-cpp)
 pldm__msgbuf_extract_uint8(struct pldm_msgbuf_ro *ctx, void *dst)
 {
+	if (!ctx->cursor) {
+		return pldm__msgbuf_ro_invalidate(ctx);
+	}
+
 	static_assert(
 		// NOLINTNEXTLINE(bugprone-sizeof-expression)
 		sizeof(uint8_t) < INTMAX_MAX,
 		"The following addition may not uphold the runtime assertion");
 	if (ctx->remaining >= (intmax_t)sizeof(uint8_t)) {
-		assert(ctx->cursor);
 		memcpy(dst, ctx->cursor, sizeof(uint8_t));
 		ctx->cursor++;
 		ctx->remaining -= (intmax_t)sizeof(uint8_t);
@@ -520,12 +512,15 @@ LIBPLDM_CC_ALWAYS_INLINE int
 // NOLINTNEXTLINE(bugprone-reserved-identifier,cert-dcl37-c,cert-dcl51-cpp)
 pldm__msgbuf_extract_int8(struct pldm_msgbuf_ro *ctx, void *dst)
 {
+	if (!ctx->cursor) {
+		return pldm__msgbuf_ro_invalidate(ctx);
+	}
+
 	static_assert(
 		// NOLINTNEXTLINE(bugprone-sizeof-expression)
 		sizeof(int8_t) < INTMAX_MAX,
 		"The following addition may not uphold the runtime assertion");
 	if (ctx->remaining >= (intmax_t)sizeof(int8_t)) {
-		assert(ctx->cursor);
 		memcpy(dst, ctx->cursor, sizeof(int8_t));
 		ctx->cursor++;
 		ctx->remaining -= (intmax_t)sizeof(int8_t);
@@ -547,6 +542,10 @@ pldm__msgbuf_extract_uint16(struct pldm_msgbuf_ro *ctx, void *dst)
 {
 	uint16_t ldst;
 
+	if (!ctx->cursor) {
+		return pldm__msgbuf_ro_invalidate(ctx);
+	}
+
 	// Check for underflow while tracking the magnitude of the buffer overflow
 	static_assert(
 		// NOLINTNEXTLINE(bugprone-sizeof-expression)
@@ -554,8 +553,6 @@ pldm__msgbuf_extract_uint16(struct pldm_msgbuf_ro *ctx, void *dst)
 		"The following addition may not uphold the runtime assertion");
 
 	if (ctx->remaining >= (intmax_t)sizeof(ldst)) {
-		assert(ctx->cursor);
-
 		// Use memcpy() to have the compiler deal with any alignment
 		// issues on the target architecture
 		memcpy(&ldst, ctx->cursor, sizeof(ldst));
@@ -594,13 +591,16 @@ pldm__msgbuf_extract_uint32(struct pldm_msgbuf_ro *ctx, void *dst)
 {
 	uint32_t ldst;
 
+	if (!ctx->cursor) {
+		return pldm__msgbuf_ro_invalidate(ctx);
+	}
+
 	static_assert(
 		// NOLINTNEXTLINE(bugprone-sizeof-expression)
 		sizeof(ldst) < INTMAX_MAX,
 		"The following addition may not uphold the runtime assertion");
 
 	if (ctx->remaining >= (intmax_t)sizeof(ldst)) {
-		assert(ctx->cursor);
 		memcpy(&ldst, ctx->cursor, sizeof(ldst));
 		ldst = le32toh(ldst);
 		memcpy(dst, &ldst, sizeof(ldst));
@@ -657,8 +657,11 @@ pldm__msgbuf_extract_array_void(struct pldm_msgbuf_ro *ctx, size_t count,
 	}
 #endif
 
+	if (!ctx->cursor) {
+		return pldm__msgbuf_ro_invalidate(ctx);
+	}
+
 	if (ctx->remaining >= (intmax_t)count) {
-		assert(ctx->cursor);
 		memcpy(dst, ctx->cursor, count);
 		ctx->cursor += count;
 		ctx->remaining -= (intmax_t)count;
@@ -727,8 +730,11 @@ pldm_msgbuf_insert_uint64(struct pldm_msgbuf_rw *ctx, const uint64_t src)
 		sizeof(src) < INTMAX_MAX,
 		"The following addition may not uphold the runtime assertion");
 
+	if (!ctx->cursor) {
+		return pldm__msgbuf_rw_invalidate(ctx);
+	}
+
 	if (ctx->remaining >= (intmax_t)sizeof(src)) {
-		assert(ctx->cursor);
 		memcpy(ctx->cursor, &val, sizeof(val));
 		ctx->cursor += sizeof(src);
 		ctx->remaining -= (intmax_t)sizeof(src);
@@ -749,13 +755,16 @@ pldm_msgbuf_insert_uint32(struct pldm_msgbuf_rw *ctx, const uint32_t src)
 {
 	uint32_t val = htole32(src);
 
+	if (!ctx->cursor) {
+		return pldm__msgbuf_rw_invalidate(ctx);
+	}
+
 	static_assert(
 		// NOLINTNEXTLINE(bugprone-sizeof-expression)
 		sizeof(src) < INTMAX_MAX,
 		"The following addition may not uphold the runtime assertion");
 
 	if (ctx->remaining >= (intmax_t)sizeof(src)) {
-		assert(ctx->cursor);
 		memcpy(ctx->cursor, &val, sizeof(val));
 		ctx->cursor += sizeof(src);
 		ctx->remaining -= (intmax_t)sizeof(src);
@@ -787,13 +796,16 @@ pldm_msgbuf_insert_uint16(struct pldm_msgbuf_rw *ctx, const uint16_t src)
 {
 	uint16_t val = htole16(src);
 
+	if (!ctx->cursor) {
+		return pldm__msgbuf_rw_invalidate(ctx);
+	}
+
 	static_assert(
 		// NOLINTNEXTLINE(bugprone-sizeof-expression)
 		sizeof(src) < INTMAX_MAX,
 		"The following addition may not uphold the runtime assertion");
 
 	if (ctx->remaining >= (intmax_t)sizeof(src)) {
-		assert(ctx->cursor);
 		memcpy(ctx->cursor, &val, sizeof(val));
 		ctx->cursor += sizeof(src);
 		ctx->remaining -= (intmax_t)sizeof(src);
@@ -812,13 +824,16 @@ LIBPLDM_CC_NONNULL
 LIBPLDM_CC_ALWAYS_INLINE int
 pldm_msgbuf_insert_uint8(struct pldm_msgbuf_rw *ctx, const uint8_t src)
 {
+	if (!ctx->cursor) {
+		return pldm__msgbuf_rw_invalidate(ctx);
+	}
+
 	static_assert(
 		// NOLINTNEXTLINE(bugprone-sizeof-expression)
 		sizeof(src) < INTMAX_MAX,
 		"The following addition may not uphold the runtime assertion");
 
 	if (ctx->remaining >= (intmax_t)sizeof(src)) {
-		assert(ctx->cursor);
 		memcpy(ctx->cursor, &src, sizeof(src));
 		ctx->cursor += sizeof(src);
 		ctx->remaining -= (intmax_t)sizeof(src);
@@ -877,10 +892,13 @@ pldm__msgbuf_insert_array_void(struct pldm_msgbuf_rw *ctx, size_t count,
 	}
 #endif
 
+	if (!ctx->cursor) {
+		return pldm__msgbuf_rw_invalidate(ctx);
+	}
+
 	icount = (intmax_t)count;
 
 	if (ctx->remaining >= icount) {
-		assert(ctx->cursor);
 		memcpy(ctx->cursor, src, count);
 		ctx->cursor += count;
 		ctx->remaining -= icount;
@@ -969,9 +987,21 @@ LIBPLDM_CC_ALWAYS_INLINE int
 pldm_msgbuf_rw_span_required(struct pldm_msgbuf_rw *ctx, size_t required,
 			     void **cursor)
 {
-	return pldm__msgbuf_span_required((const uint8_t **)&ctx->cursor,
-					  &ctx->remaining, required,
-					  (const void **)cursor);
+	const uint8_t *lcc = ctx->cursor;
+	const void *lc = cursor ? *cursor : NULL;
+	int rc;
+
+	rc = pldm__msgbuf_span_required(&lcc, &ctx->remaining, required, &lc);
+	if (rc) {
+		return rc;
+	}
+	// NOLINTBEGIN(performance-no-int-to-ptr)
+	ctx->cursor = (uint8_t *)(uintptr_t)lcc;
+	if (cursor) {
+		*cursor = (void *)(uintptr_t)lc;
+	}
+	// NOLINTEND(performance-no-int-to-ptr)
+	return 0;
 }
 
 LIBPLDM_CC_NONNULL_ARGS(1)
@@ -1037,9 +1067,21 @@ LIBPLDM_CC_ALWAYS_INLINE int
 pldm_msgbuf_rw_span_string_ascii(struct pldm_msgbuf_rw *ctx, void **cursor,
 				 size_t *length)
 {
-	return pldm__msgbuf_span_string_ascii((const uint8_t **)&ctx->cursor,
-					      &ctx->remaining,
-					      (const void **)cursor, length);
+	const uint8_t *lcc = ctx->cursor;
+	const void *lc = cursor ? *cursor : NULL;
+	int rc;
+
+	rc = pldm__msgbuf_span_string_ascii(&lcc, &ctx->remaining, &lc, length);
+	if (rc) {
+		return rc;
+	}
+	// NOLINTBEGIN(performance-no-int-to-ptr)
+	ctx->cursor = (uint8_t *)(uintptr_t)lcc;
+	if (cursor) {
+		*cursor = (void *)(uintptr_t)lc;
+	}
+	// NOLINTEND(performance-no-int-to-ptr)
+	return 0;
 }
 
 LIBPLDM_CC_NONNULL_ARGS(1)
@@ -1085,9 +1127,9 @@ int pldm__msgbuf_span_string_utf16(const uint8_t **buf, intmax_t *remaining,
 			 * If we've looped we've found a relatively-unaligned NUL code-point.
 			 * Scan again from a relatively-aligned start point.
 			 */
-			end = (char *)end + 1;
+			end = (const char *)end + 1;
 		}
-		measured = (char *)end - (char *)*buf;
+		measured = (const char *)end - (const char *)*buf;
 		if (measured < 0 || measured > *remaining) {
 			return pldm__msgbuf_set_invalid(remaining);
 		}
@@ -1104,8 +1146,8 @@ int pldm__msgbuf_span_string_utf16(const uint8_t **buf, intmax_t *remaining,
 		return pldm__msgbuf_set_invalid(remaining);
 	}
 
-	end = (char *)end + sizeof(char16_t);
-	measured = (char *)end - (char *)*buf;
+	end = (const char *)end + sizeof(char16_t);
+	measured = (const char *)end - (const char *)*buf;
 
 #if INTMAX_MAX < PTRDIFF_MAX
 	if (measured >= INTMAX_MAX) {
@@ -1151,9 +1193,21 @@ LIBPLDM_CC_ALWAYS_INLINE int
 pldm_msgbuf_rw_span_string_utf16(struct pldm_msgbuf_rw *ctx, void **cursor,
 				 size_t *length)
 {
-	return pldm__msgbuf_span_string_utf16((const uint8_t **)&ctx->cursor,
-					      &ctx->remaining,
-					      (const void **)cursor, length);
+	const uint8_t *lcc = ctx->cursor;
+	const void *lc = cursor ? *cursor : NULL;
+	int rc;
+
+	rc = pldm__msgbuf_span_string_utf16(&lcc, &ctx->remaining, &lc, length);
+	if (rc) {
+		return rc;
+	}
+	// NOLINTBEGIN(performance-no-int-to-ptr)
+	ctx->cursor = (uint8_t *)(uintptr_t)lcc;
+	if (cursor) {
+		*cursor = (void *)(uintptr_t)lc;
+	}
+	// NOLINTEND(performance-no-int-to-ptr)
+	return 0;
 }
 
 LIBPLDM_CC_NONNULL
@@ -1184,9 +1238,19 @@ LIBPLDM_CC_ALWAYS_INLINE int
 pldm_msgbuf_rw_span_remaining(struct pldm_msgbuf_rw *ctx, void **cursor,
 			      size_t *len)
 {
-	return pldm__msgbuf_span_remaining((const uint8_t **)&ctx->cursor,
-					   &ctx->remaining,
-					   (const void **)cursor, len);
+	const uint8_t *lcc = ctx->cursor;
+	const void *lc = *cursor;
+	int rc;
+
+	rc = pldm__msgbuf_span_remaining(&lcc, &ctx->remaining, &lc, len);
+	if (rc) {
+		return rc;
+	}
+	// NOLINTBEGIN(performance-no-int-to-ptr)
+	ctx->cursor = (uint8_t *)(uintptr_t)lcc;
+	*cursor = (void *)(uintptr_t)lc;
+	// NOLINTEND(performance-no-int-to-ptr)
+	return 0;
 }
 
 LIBPLDM_CC_NONNULL
@@ -1257,9 +1321,21 @@ LIBPLDM_CC_ALWAYS_INLINE
 int pldm_msgbuf_rw_span_until(struct pldm_msgbuf_rw *ctx, size_t trailer,
 			      void **cursor, size_t *length)
 {
-	return pldm__msgbuf_span_until((const uint8_t **)&ctx->cursor,
-				       &ctx->remaining, trailer,
-				       (const void **)cursor, length);
+	const uint8_t *lcc = ctx->cursor;
+	const void *lc = cursor ? *cursor : NULL;
+	int rc;
+	rc = pldm__msgbuf_span_until(&lcc, &ctx->remaining, trailer, &lc,
+				     length);
+	if (rc) {
+		return rc;
+	}
+	// NOLINTBEGIN(performance-no-int-to-ptr)
+	ctx->cursor = (uint8_t *)(uintptr_t)lcc;
+	if (cursor) {
+		*cursor = (void *)(uintptr_t)lc;
+	}
+	// NOLINTEND(performance-no-int-to-ptr)
+	return 0;
 }
 
 LIBPLDM_CC_NONNULL
@@ -1379,9 +1455,16 @@ pldm__msgbuf_copy(struct pldm_msgbuf_rw *dst, struct pldm_msgbuf_ro *src,
 	}
 #endif
 
+	if (!src->cursor) {
+		return pldm__msgbuf_ro_invalidate(src);
+	}
+
+	if (!dst->cursor) {
+		return pldm__msgbuf_rw_invalidate(dst);
+	}
+
 	if (src->remaining >= (intmax_t)size &&
 	    dst->remaining >= (intmax_t)size) {
-		assert(src->cursor && dst->cursor);
 		memcpy(dst->cursor, src->cursor, size);
 		src->cursor += size;
 		src->remaining -= (intmax_t)size;

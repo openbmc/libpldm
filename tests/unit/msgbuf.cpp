@@ -1286,7 +1286,7 @@ TEST(msgbuf, pldm_msgbuf_span_until_0_1_p)
     struct pldm_msgbuf_rw _ctx;
     struct pldm_msgbuf_rw* ctx = &_ctx;
     uint8_t buf[] = {1};
-    void* start;
+    void* start = NULL;
     size_t len;
 
     ASSERT_EQ(pldm_msgbuf_init_errno(ctx, 0, buf, sizeof(buf)), 0);
