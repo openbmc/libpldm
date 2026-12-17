@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80fb2dc5_0a16326b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2026-12-17T01:16:09Z",
+      "side": 1,
+      "message": "I don\u0027t think there\u0027s a reason for this change to be at the top of the relation chain? It can be a patch separate from the series, which will allow it to be merged faster.",
+      "revId": "8447497318654ffb2b19f72e0d49fb46e259f82c",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b165829_de3d2a8e",
+        "filename": "include/libpldm/state_set.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2026-12-17T01:16:09Z",
+      "side": 1,
+      "message": "Can you please switch to macros?\n\nhttps://github.com/openbmc/libpldm/blob/d5fa224956b57c4995b347b805bd6fed8ec8b330/CONTRIBUTING.md#L233-L238\n\nhttps://github.com/openbmc/libpldm/blob/d5fa224956b57c4995b347b805bd6fed8ec8b330/CONTRIBUTING.md#L631-L642",
+      "revId": "8447497318654ffb2b19f72e0d49fb46e259f82c",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    }
+  ]
+}
