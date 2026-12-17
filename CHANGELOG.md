@@ -103,6 +103,7 @@ Change categories:
 
 ### Fixed
 
+- dsp: Use return values consistent for the API
 - dsp: firmware_update: Decode self-contained activation failures in GetStatus
 - dsp: firmware_update: Reject reserved downstream package-data flags
 - dsp: firmware_update: Fix RequestDownstreamDeviceUpdate response lengths

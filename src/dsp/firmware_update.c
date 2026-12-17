@@ -1150,7 +1150,7 @@ int decode_query_device_identifiers_resp(const struct pldm_msg *msg,
 	}
 
 	if (payload_length < 1) {
-		return -EOVERFLOW;
+		return PLDM_ERROR_INVALID_LENGTH;
 	}
 
 	*completion_code = msg->payload[0];

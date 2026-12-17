@@ -285,7 +285,7 @@ int decode_get_commands_resp(const struct pldm_msg *msg, size_t payload_length,
 	}
 
 	if (payload_length < 1) {
-		return -EOVERFLOW;
+		return PLDM_ERROR_INVALID_LENGTH;
 	}
 
 	*completion_code = msg->payload[0];
@@ -397,7 +397,7 @@ int decode_get_version_resp(const struct pldm_msg *msg, size_t payload_length,
 	}
 
 	if (payload_length < 1) {
-		return -EOVERFLOW;
+		return PLDM_ERROR_INVALID_LENGTH;
 	}
 
 	*completion_code = msg->payload[0];
