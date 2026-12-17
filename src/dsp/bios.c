@@ -531,7 +531,7 @@ int decode_set_bios_attribute_current_value_resp(const struct pldm_msg *msg,
 	}
 
 	if (payload_length < 1) {
-		return -EOVERFLOW;
+		return PLDM_ERROR_INVALID_LENGTH;
 	}
 
 	*completion_code = msg->payload[0];
@@ -659,7 +659,7 @@ int decode_set_bios_table_resp(const struct pldm_msg *msg,
 	}
 
 	if (payload_length < 1) {
-		return -EOVERFLOW;
+		return PLDM_ERROR_INVALID_LENGTH;
 	}
 
 	*completion_code = msg->payload[0];

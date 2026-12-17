@@ -2506,7 +2506,7 @@ int encode_get_sensor_reading_resp(uint8_t instance_id, uint8_t completion_code,
 	}
 
 	if (payload_length < sizeof(*response)) {
-		return -EOVERFLOW;
+		return PLDM_ERROR_INVALID_LENGTH;
 	}
 
 	if (sensor_data_size > PLDM_EFFECTER_DATA_SIZE_SINT32) {
