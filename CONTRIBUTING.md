@@ -347,7 +347,13 @@ integration of the OEM extensions.
 
 ## Stabilising an existing API
 
-- [ ] The API of interest is currently marked `LIBPLDM_ABI_TESTING`
+For the APIs of interest:
+
+- [ ] There are no remaining inconsistencies with the concerns in this document
+- [ ] There are no conflicts with other outstanding contributions
+- [ ] They are currently marked `LIBPLDM_ABI_TESTING`
+
+Additionally:
 
 - [ ] The commit message links to a publicly visible patch that makes use of the
       API
