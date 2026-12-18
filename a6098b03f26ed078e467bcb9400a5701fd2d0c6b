@@ -1,0 +1,310 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ead53720_dbf551ea",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1003057
+      },
+      "writtenOn": "2026-12-18T08:04:22Z",
+      "side": 1,
+      "message": "Done. The legacy responder-side codecs are deprecated and replaced by conforming implementations (decode_pldm_fru_set_fru_record_table_req() and encode_pldm_fru_set_fru_record_table_resp()), alongside the requester-side codecs. The subject and commit message now reflect this.",
+      "parentUuid": "38297c1a_eb49e7a1",
+      "revId": "a6098b03f26ed078e467bcb9400a5701fd2d0c6b",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a17f9f9c_f9b24622",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1003057
+      },
+      "writtenOn": "2026-12-18T08:04:22Z",
+      "side": 1,
+      "message": "Done, removed.",
+      "parentUuid": "b654b213_14c325bb",
+      "revId": "a6098b03f26ed078e467bcb9400a5701fd2d0c6b",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c674544_51da9866",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1003057
+      },
+      "writtenOn": "2026-12-18T08:04:22Z",
+      "side": 1,
+      "message": "Done. The message now leads with the motivation (allow tools such as pldmtool to drive the command) and no longer describes the individual functions.",
+      "parentUuid": "ea18bbd4_7ea532e0",
+      "revId": "a6098b03f26ed078e467bcb9400a5701fd2d0c6b",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6822735_5a162dfe",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1003057
+      },
+      "writtenOn": "2026-12-18T08:04:22Z",
+      "side": 1,
+      "message": "Done, removed.",
+      "parentUuid": "76fa12c4_07f6929b",
+      "revId": "a6098b03f26ed078e467bcb9400a5701fd2d0c6b",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95c6afe2_3f055148",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1003057
+      },
+      "writtenOn": "2026-12-18T08:04:22Z",
+      "side": 1,
+      "message": "Done, removed.",
+      "parentUuid": "7442d86e_dc67b690",
+      "revId": "a6098b03f26ed078e467bcb9400a5701fd2d0c6b",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88da0946_77eb2879",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1003057
+      },
+      "writtenOn": "2026-12-18T08:04:22Z",
+      "side": 1,
+      "message": "Done. Removed the Tested paragraph, as there is no substantive testing discussion to record.",
+      "parentUuid": "e2f3b875_4c120e06",
+      "revId": "a6098b03f26ed078e467bcb9400a5701fd2d0c6b",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db4ceb91_013ff455",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1003057
+      },
+      "writtenOn": "2026-12-18T08:04:22Z",
+      "side": 1,
+      "message": "I have added my own Co-developed-by and Signed-off-by. I will check with Abhist how he would like his name written in the sign-off and update it in the next revision.",
+      "parentUuid": "6f8595af_7d616d6f",
+      "revId": "a6098b03f26ed078e467bcb9400a5701fd2d0c6b",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "356b0e6e_f49b249d",
+        "filename": "CHANGELOG.md",
+        "patchSetId": 9
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1003057
+      },
+      "writtenOn": "2026-12-18T08:04:22Z",
+      "side": 1,
+      "message": "Done. There is now a single entry under Added (the four codecs as nested bullets) and a single entry under Deprecated, each at the top of its list.",
+      "parentUuid": "2fc4e0f6_97e4f351",
+      "revId": "a6098b03f26ed078e467bcb9400a5701fd2d0c6b",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cdfe3eaf_44a8a01c",
+        "filename": "include/libpldm/fru.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1003057
+      },
+      "writtenOn": "2026-12-18T08:04:22Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "086e0519_4e31c0b4",
+      "revId": "a6098b03f26ed078e467bcb9400a5701fd2d0c6b",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df1eed80_ecc9705e",
+        "filename": "include/libpldm/fru.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1003057
+      },
+      "writtenOn": "2026-12-18T08:04:22Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "f378c117_b0bdbdb7",
+      "revId": "a6098b03f26ed078e467bcb9400a5701fd2d0c6b",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec74d399_aaa53576",
+        "filename": "include/libpldm/fru.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 531,
+      "author": {
+        "id": 1003057
+      },
+      "writtenOn": "2026-12-18T08:04:22Z",
+      "side": 1,
+      "message": "Done. Added decode_pldm_fru_set_fru_record_table_req() with unit tests and a fuzz harness, and marked decode_set_fru_record_table_req() as deprecated in favour of it.",
+      "parentUuid": "c79937ef_aa9c1c68",
+      "revId": "a6098b03f26ed078e467bcb9400a5701fd2d0c6b",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d20797bb_d55f0c82",
+        "filename": "include/libpldm/fru.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 546,
+      "author": {
+        "id": 1003057
+      },
+      "writtenOn": "2026-12-18T08:04:22Z",
+      "side": 1,
+      "message": "Done. Added encode_pldm_fru_set_fru_record_table_resp() with unit tests and a fuzz harness, and marked encode_set_fru_record_table_resp() as deprecated in favour of it.",
+      "parentUuid": "af06c8ea_82ab74be",
+      "revId": "a6098b03f26ed078e467bcb9400a5701fd2d0c6b",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40996446_3002c3b6",
+        "filename": "src/dsp/fru.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 594,
+      "author": {
+        "id": 1003057
+      },
+      "writtenOn": "2026-12-18T08:04:22Z",
+      "side": 1,
+      "message": "Addressed in PS7, as described above, and unchanged in this revision.",
+      "parentUuid": "c7f0900b_954f11e7",
+      "revId": "a6098b03f26ed078e467bcb9400a5701fd2d0c6b",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1aa33a45_68e97b7a",
+        "filename": "src/dsp/fru.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 601,
+      "author": {
+        "id": 1003057
+      },
+      "writtenOn": "2026-12-18T08:04:22Z",
+      "side": 1,
+      "message": "Addressed in PS7 (an empty portion of the table is rejected with -EINVAL, covered by EmptyFruRecordTableData) and unchanged in this revision.",
+      "parentUuid": "8d95a9a1_1413b8b1",
+      "revId": "a6098b03f26ed078e467bcb9400a5701fd2d0c6b",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03c7878e_09983126",
+        "filename": "src/dsp/fru.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 648,
+      "author": {
+        "id": 1003057
+      },
+      "writtenOn": "2026-12-18T08:04:22Z",
+      "side": 1,
+      "message": "Done. decode_set_fru_record_table_req() is now LIBPLDM_ABI_DEPRECATED, and decode_pldm_fru_set_fru_record_table_req() is the conforming replacement.",
+      "parentUuid": "e0d66f0f_93ed92ba",
+      "revId": "a6098b03f26ed078e467bcb9400a5701fd2d0c6b",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "628e70ba_69cd06ca",
+        "filename": "src/dsp/fru.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 677,
+      "author": {
+        "id": 1003057
+      },
+      "writtenOn": "2026-12-18T08:04:22Z",
+      "side": 1,
+      "message": "Done. encode_set_fru_record_table_resp() is now LIBPLDM_ABI_DEPRECATED, and encode_pldm_fru_set_fru_record_table_resp() is the conforming replacement.",
+      "parentUuid": "d8a4cd7d_9bf359c7",
+      "revId": "a6098b03f26ed078e467bcb9400a5701fd2d0c6b",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04ab5b35_88a844be",
+        "filename": "src/dsp/fru.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 708,
+      "author": {
+        "id": 1003057
+      },
+      "writtenOn": "2026-12-18T08:04:22Z",
+      "side": 1,
+      "message": "Addressed in PS7 (the decoder uses pldm_msg_has_error() and msgbuf, so the completion code is only read when the payload holds it; covered by InvalidLength) and unchanged in this revision.",
+      "parentUuid": "c99d02b9_5bb3aad9",
+      "revId": "a6098b03f26ed078e467bcb9400a5701fd2d0c6b",
+      "serverId": "adbd0a64-1f21-4d83-b585-671fe73cb6e4"
+    }
+  ]
+}
