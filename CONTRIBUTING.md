@@ -373,8 +373,13 @@ Additionally:
 
 - [ ] If the function is marked `LIBPLDM_ABI_STABLE`, then the annotation is
       changed to `LIBPLDM_ABI_DEPRECATED` and left it in-place.
-  - [ ] I have updated the ABI dump, or will mark the change as WIP until it has
-        been.
+
+  - [ ] The API documentation notes the deprecation
+
+  - [ ] The API documentation discusses any alternatives, or notes that there
+        are no available alternatives
+
+  - [ ] The ABI dump has been updated
 
 - [ ] If the function is marked `LIBPLDM_ABI_DEPRECATED`, then has only been
       removed after:
