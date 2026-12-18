@@ -216,7 +216,10 @@ pldm_transport_mctp_demux_send(struct pldm_transport *t, pldm_tid_t tid,
 	struct iovec iov[2];
 	iov[0].iov_base = hdr;
 	iov[0].iov_len = sizeof(hdr);
-	iov[1].iov_base = (uint8_t *)pldm_msg;
+	/* SAFETY: pray sendmsg() doesn't mutate the message buffer */
+	/* NOLINTBEGIN(performance-no-int-to-ptr) */
+	iov[1].iov_base = (uint8_t *)(uintptr_t)pldm_msg;
+	/* NOLINTEND(performance-no-int-to-ptr) */
 	iov[1].iov_len = msg_len;
 
 	struct msghdr msg = { 0 };

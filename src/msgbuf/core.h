@@ -53,12 +53,10 @@ extern "C" {
 #if defined(__GNUC__)
 #pragma GCC diagnostic push
 #pragma GCC diagnostic error "-Wconversion"
-#pragma GCC diagnostic error "-Wcast-qual"
 #endif
 #if defined(__clang__)
 #pragma clang diagnostic push
 #pragma clang diagnostic error "-Wconversion"
-#pragma clang diagnostic error "-Wcast-qual"
 #endif
 
 /*

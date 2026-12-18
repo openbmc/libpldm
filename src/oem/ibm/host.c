@@ -53,8 +53,8 @@ int decode_get_alert_status_resp(const struct pldm_msg *msg,
 		return PLDM_ERROR_INVALID_LENGTH;
 	}
 
-	struct pldm_get_alert_status_resp *response =
-		(struct pldm_get_alert_status_resp *)msg->payload;
+	const struct pldm_get_alert_status_resp *response =
+		(const struct pldm_get_alert_status_resp *)msg->payload;
 
 	*rack_entry = le32toh(response->rack_entry);
 	*pri_cec_node = le32toh(response->pri_cec_node);

@@ -3531,15 +3531,21 @@ int decode_pldm_entity_auxiliary_names_pdr_index(
 	}
 
 	for (i = 0; i < pdr->name_string_count; i++) {
-		void *loc = NULL;
+		const void *loc = NULL;
 		pldm_msgbuf_span_string_utf16(buf, (const void **)&loc, NULL);
-		pdr->names[i].name = loc;
+		/* SAFETY: Source buffer isn't const */
+		/* NOLINTBEGIN(performance-no-int-to-ptr) */
+		pdr->names[i].name = (pldm_utf16be *)(uintptr_t)loc;
+		/* NOLINTEND(performance-no-int-to-ptr) */
 	}
 
 	for (i = 0; i < pdr->name_string_count; i++) {
-		void *loc = NULL;
+		const char *loc = NULL;
 		pldm_msgbuf_span_string_ascii(buf, (const void **)&loc, NULL);
-		pdr->names[i].tag = loc;
+		/* SAFETY: Source buffer isn't const */
+		/* NOLINTBEGIN(performance-no-int-to-ptr) */
+		pdr->names[i].tag = (char *)(uintptr_t)loc;
+		/* NOLINTEND(performance-no-int-to-ptr) */
 	}
 
 	return pldm_msgbuf_complete_consumed(buf);
@@ -3851,7 +3857,7 @@ int encode_pldm_platform_file_descriptor_pdr(
 	pldm_msgbuf_insert(buf, pdr->file_capabilities.value);
 
 	rc = pldm_msgbuf_insert_array(buf, sizeof(pdr->file_version),
-				      (uint8_t *)(&pdr->file_version),
+				      (const uint8_t *)(&pdr->file_version),
 				      sizeof(pdr->file_version));
 	if (rc) {
 		return pldm_msgbuf_discard(buf, rc);

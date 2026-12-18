@@ -126,10 +126,10 @@ cleanup_package:
 static int fuzz_get_fru_record_by_option(const uint8_t* data, size_t size)
 {
     PLDM_MSGBUF_RO_DEFINE_P(buf);
+    const uint8_t* table;
     size_t record_size;
     size_t table_size;
     uint8_t* record;
-    uint8_t* table;
     uint16_t rsi;
     uint8_t rt;
     uint8_t ft;
@@ -202,6 +202,7 @@ static int fuzz_pldm_state_effecter_pdr(const uint8_t* data, size_t size)
      * TODO: clean up the function prototype for
      * decode_pldm_state_effecter_pdr() - make it use sensible types
      */
+    /* NOLINTNEXTLINE(readability-suspicious-call-argument) */
     rc = pldm_msgbuf_init_errno(buf, header_size, data, size);
     if (rc)
     {

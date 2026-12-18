@@ -85,8 +85,8 @@ int decode_get_date_time_resp(const struct pldm_msg *msg, size_t payload_length,
 		return PLDM_ERROR_INVALID_LENGTH;
 	}
 
-	struct pldm_get_date_time_resp *response =
-		(struct pldm_get_date_time_resp *)msg->payload;
+	const struct pldm_get_date_time_resp *response =
+		(const struct pldm_get_date_time_resp *)msg->payload;
 
 	*seconds = response->seconds;
 	*minutes = response->minutes;
@@ -152,7 +152,7 @@ int decode_set_date_time_req(const struct pldm_msg *msg, size_t payload_length,
 	}
 
 	const struct pldm_set_date_time_req *request =
-		(struct pldm_set_date_time_req *)msg->payload;
+		(const struct pldm_set_date_time_req *)msg->payload;
 
 	*seconds = pldm_bcd_bcd2dec8(request->seconds);
 	*minutes = pldm_bcd_bcd2dec8(request->minutes);
@@ -303,8 +303,8 @@ int decode_get_bios_table_req(const struct pldm_msg *msg, size_t payload_length,
 		return PLDM_ERROR_INVALID_LENGTH;
 	}
 
-	struct pldm_get_bios_table_req *request =
-		(struct pldm_get_bios_table_req *)msg->payload;
+	const struct pldm_get_bios_table_req *request =
+		(const struct pldm_get_bios_table_req *)msg->payload;
 	*transfer_handle = le32toh(request->transfer_handle);
 	*transfer_op_flag = request->transfer_op_flag;
 	*table_type = request->table_type;
@@ -328,8 +328,8 @@ int decode_get_bios_table_resp(const struct pldm_msg *msg,
 		return PLDM_ERROR_INVALID_LENGTH;
 	}
 
-	struct pldm_get_bios_table_resp *response =
-		(struct pldm_get_bios_table_resp *)msg->payload;
+	const struct pldm_get_bios_table_resp *response =
+		(const struct pldm_get_bios_table_resp *)msg->payload;
 
 	*completion_code = response->completion_code;
 
@@ -383,7 +383,8 @@ int decode_get_bios_attribute_current_value_by_handle_resp(
 	uint8_t *completion_code, uint32_t *next_transfer_handle,
 	uint8_t *transfer_flag, struct variable_field *attribute_data)
 {
-	struct pldm_get_bios_attribute_current_value_by_handle_resp *response;
+	const struct pldm_get_bios_attribute_current_value_by_handle_resp
+		*response;
 
 	if (msg == NULL || transfer_flag == NULL ||
 	    next_transfer_handle == NULL || completion_code == NULL) {
@@ -404,8 +405,8 @@ int decode_get_bios_attribute_current_value_by_handle_resp(
 	}
 
 	response =
-		(struct pldm_get_bios_attribute_current_value_by_handle_resp *)
-			msg->payload;
+		(const struct pldm_get_bios_attribute_current_value_by_handle_resp
+			 *)msg->payload;
 
 	*next_transfer_handle = le32toh(response->next_transfer_handle);
 	*transfer_flag = response->transfer_flag;
@@ -431,9 +432,9 @@ int decode_get_bios_attribute_current_value_by_handle_req(
 		return PLDM_ERROR_INVALID_LENGTH;
 	}
 
-	struct pldm_get_bios_attribute_current_value_by_handle_req *request =
-		(struct pldm_get_bios_attribute_current_value_by_handle_req *)
-			msg->payload;
+	const struct pldm_get_bios_attribute_current_value_by_handle_req *request =
+		(const struct pldm_get_bios_attribute_current_value_by_handle_req
+			 *)msg->payload;
 	*transfer_handle = le32toh(request->transfer_handle);
 	*transfer_op_flag = request->transfer_op_flag;
 	*attribute_handle = le16toh(request->attribute_handle);
@@ -543,8 +544,8 @@ int decode_set_bios_attribute_current_value_resp(const struct pldm_msg *msg,
 		return PLDM_ERROR_INVALID_LENGTH;
 	}
 
-	struct pldm_set_bios_attribute_current_value_resp *response =
-		(struct pldm_set_bios_attribute_current_value_resp *)
+	const struct pldm_set_bios_attribute_current_value_resp *response =
+		(const struct pldm_set_bios_attribute_current_value_resp *)
 			msg->payload;
 
 	*next_transfer_handle = le32toh(response->next_transfer_handle);
@@ -566,8 +567,9 @@ int decode_set_bios_attribute_current_value_req(
 		return PLDM_ERROR_INVALID_LENGTH;
 	}
 
-	struct pldm_set_bios_attribute_current_value_req *request =
-		(struct pldm_set_bios_attribute_current_value_req *)msg->payload;
+	const struct pldm_set_bios_attribute_current_value_req *request =
+		(const struct pldm_set_bios_attribute_current_value_req *)
+			msg->payload;
 	*transfer_handle = le32toh(request->transfer_handle);
 	*transfer_flag = request->transfer_flag;
 	attribute->length =
@@ -671,8 +673,8 @@ int decode_set_bios_table_resp(const struct pldm_msg *msg,
 		return PLDM_ERROR_INVALID_LENGTH;
 	}
 
-	struct pldm_set_bios_table_resp *response =
-		(struct pldm_set_bios_table_resp *)msg->payload;
+	const struct pldm_set_bios_table_resp *response =
+		(const struct pldm_set_bios_table_resp *)msg->payload;
 
 	*next_transfer_handle = le32toh(response->next_transfer_handle);
 
@@ -721,8 +723,8 @@ int decode_set_bios_table_req(const struct pldm_msg *msg, size_t payload_length,
 		return PLDM_ERROR_INVALID_LENGTH;
 	}
 
-	struct pldm_set_bios_table_req *request =
-		(struct pldm_set_bios_table_req *)msg->payload;
+	const struct pldm_set_bios_table_req *request =
+		(const struct pldm_set_bios_table_req *)msg->payload;
 	*transfer_handle = le32toh(request->transfer_handle);
 	*transfer_flag = request->transfer_flag;
 	*table_type = request->table_type;

@@ -1558,12 +1558,12 @@ void pldm_entity_association_pdr_extract(const uint8_t *pdr, uint16_t pdr_len,
 		return;
 	}
 
-	struct pldm_pdr_hdr *hdr = (struct pldm_pdr_hdr *)pdr;
+	const struct pldm_pdr_hdr *hdr = (const struct pldm_pdr_hdr *)pdr;
 	if (hdr->type != PLDM_PDR_ENTITY_ASSOCIATION) {
 		return;
 	}
 
-	const uint8_t *start = (uint8_t *)pdr;
+	const uint8_t *start = (const uint8_t *)pdr;
 
 	if (UINTPTR_MAX - (uintptr_t)start <
 	    (sizeof(struct pldm_pdr_hdr) + le16toh(hdr->length))) {
@@ -1583,8 +1583,8 @@ void pldm_entity_association_pdr_extract(const uint8_t *pdr, uint16_t pdr_len,
 		return;
 	}
 
-	struct pldm_pdr_entity_association *entity_association_pdr =
-		(struct pldm_pdr_entity_association *)start;
+	const struct pldm_pdr_entity_association *entity_association_pdr =
+		(const struct pldm_pdr_entity_association *)start;
 
 	size_t l_num_entities = entity_association_pdr->num_children;
 
@@ -1623,7 +1623,7 @@ void pldm_entity_association_pdr_extract(const uint8_t *pdr, uint16_t pdr_len,
 		le16toh(entity_association_pdr->container.entity_instance_num);
 	l_entities[0].entity_container_id =
 		le16toh(entity_association_pdr->container.entity_container_id);
-	pldm_entity *curr_entity = entity_association_pdr->children;
+	const pldm_entity *curr_entity = entity_association_pdr->children;
 	for (size_t i = 1; i < l_num_entities; i++, curr_entity++) {
 		l_entities[i].entity_type = le16toh(curr_entity->entity_type);
 		l_entities[i].entity_instance_num =
@@ -2262,7 +2262,7 @@ static int pldm_pdr_record_matches_fru_rsi(const pldm_pdr_record *record,
 					   uint16_t rsi)
 {
 	uint16_t record_fru_rsi = 0;
-	uint8_t *skip_data = NULL;
+	const uint8_t *skip_data = NULL;
 	uint8_t skip_data_size = 0;
 	PLDM_MSGBUF_RO_DEFINE_P(dst);
 	int rc = 0;

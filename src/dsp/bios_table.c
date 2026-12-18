@@ -413,8 +413,8 @@ int pldm_bios_table_attr_entry_string_decode_def_string_length(
 	POINTER_CHECK(entry);
 	POINTER_CHECK(def_string_length);
 	ATTR_TYPE_EXPECT(entry->attr_type, PLDM_BIOS_STRING);
-	struct attr_table_string_entry_fields *fields =
-		(struct attr_table_string_entry_fields *)entry->metadata;
+	const struct attr_table_string_entry_fields *fields =
+		(const struct attr_table_string_entry_fields *)entry->metadata;
 	*def_string_length = le16toh(fields->def_length);
 	return PLDM_SUCCESS;
 }
@@ -423,8 +423,8 @@ LIBPLDM_ABI_STABLE
 uint8_t pldm_bios_table_attr_entry_string_decode_string_type(
 	const struct pldm_bios_attr_table_entry *entry)
 {
-	struct attr_table_string_entry_fields *fields =
-		(struct attr_table_string_entry_fields *)entry->metadata;
+	const struct attr_table_string_entry_fields *fields =
+		(const struct attr_table_string_entry_fields *)entry->metadata;
 	return fields->string_type;
 }
 
@@ -432,8 +432,8 @@ LIBPLDM_ABI_STABLE
 uint16_t pldm_bios_table_attr_entry_string_decode_max_length(
 	const struct pldm_bios_attr_table_entry *entry)
 {
-	struct attr_table_string_entry_fields *fields =
-		(struct attr_table_string_entry_fields *)entry->metadata;
+	const struct attr_table_string_entry_fields *fields =
+		(const struct attr_table_string_entry_fields *)entry->metadata;
 	return le16toh(fields->max_length);
 }
 
@@ -441,8 +441,8 @@ LIBPLDM_ABI_STABLE
 uint16_t pldm_bios_table_attr_entry_string_decode_min_length(
 	const struct pldm_bios_attr_table_entry *entry)
 {
-	struct attr_table_string_entry_fields *fields =
-		(struct attr_table_string_entry_fields *)entry->metadata;
+	const struct attr_table_string_entry_fields *fields =
+		(const struct attr_table_string_entry_fields *)entry->metadata;
 	return le16toh(fields->min_length);
 }
 
@@ -466,8 +466,8 @@ uint16_t pldm_bios_table_attr_entry_string_decode_def_string(
 	}
 
 	length = length < (size - 1) ? length : (size - 1);
-	struct attr_table_string_entry_fields *fields =
-		(struct attr_table_string_entry_fields *)entry->metadata;
+	const struct attr_table_string_entry_fields *fields =
+		(const struct attr_table_string_entry_fields *)entry->metadata;
 	memcpy(buffer, fields->def_string, length);
 	buffer[length] = 0;
 	return length;
@@ -579,8 +579,8 @@ void pldm_bios_table_attr_entry_integer_decode(
 	const struct pldm_bios_attr_table_entry *entry, uint64_t *lower,
 	uint64_t *upper, uint32_t *scalar, uint64_t *def)
 {
-	struct attr_table_integer_entry_fields *fields =
-		(struct attr_table_integer_entry_fields *)entry->metadata;
+	const struct attr_table_integer_entry_fields *fields =
+		(const struct attr_table_integer_entry_fields *)entry->metadata;
 	*lower = le64toh(fields->lower_bound);
 	*upper = le64toh(fields->upper_bound);
 	*scalar = le32toh(fields->scalar_increment);
@@ -1070,7 +1070,7 @@ pldm_bios_table_entry_find_from_table(const void *table, size_t length,
 static bool string_table_handle_equal(const void *entry, const void *key)
 {
 	const struct pldm_bios_string_table_entry *string_entry = entry;
-	uint16_t handle = *(uint16_t *)key;
+	uint16_t handle = *(const uint16_t *)key;
 	if (pldm_bios_table_string_entry_decode_handle(string_entry) ==
 	    handle) {
 		return true;
@@ -1123,7 +1123,7 @@ pldm_bios_table_string_find_by_string(const void *table, size_t length,
 
 static bool attr_table_handle_equal(const void *entry, const void *key)
 {
-	uint16_t handle = *(uint16_t *)key;
+	uint16_t handle = *(const uint16_t *)key;
 	return pldm_bios_table_attr_entry_decode_attribute_handle(entry) ==
 	       handle;
 }
@@ -1141,7 +1141,7 @@ pldm_bios_table_attr_find_by_handle(const void *table, size_t length,
 
 static bool attr_table_string_handle_equal(const void *entry, const void *key)
 {
-	uint16_t handle = *(uint16_t *)key;
+	uint16_t handle = *(const uint16_t *)key;
 	return pldm_bios_table_attr_entry_decode_string_handle(entry) == handle;
 }
 
@@ -1157,7 +1157,7 @@ pldm_bios_table_attr_find_by_string_handle(const void *table, size_t length,
 
 static bool attr_value_table_handle_equal(const void *entry, const void *key)
 {
-	uint16_t handle = *(uint16_t *)key;
+	uint16_t handle = *(const uint16_t *)key;
 	return pldm_bios_table_attr_value_entry_decode_handle(entry) == handle;
 }
 
