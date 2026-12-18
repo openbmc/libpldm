@@ -733,6 +733,8 @@ struct pldm_compact_numeric_sensor_pdr {
 
 /** @brief Encode PLDM state sensor PDR
  *
+ * @deprecated Mutation through const pointer arguments. No replacement.
+ *
  * @param[in,out] sensor                 Structure to encode. All members of
  * sensor, except those mentioned in the @note below, should be initialized by
  * the caller.
@@ -1216,6 +1218,8 @@ struct pldm_platform_file_descriptor_pdr {
 };
 
 /** @brief Encode PLDM state effecter PDR
+ *
+ * @deprecated Mutation through const pointer arguments. No replacement.
  *
  * @param[in,out] effecter               Structure to encode. All members of
  *                                       effecter, except those mentioned in
@@ -2450,6 +2454,9 @@ int encode_poll_for_platform_event_message_req(uint8_t instance_id,
 					       size_t payload_length);
 
 /** @brief Decode PollForPlatformEventMessage response data
+ *
+ *  @deprecated Launding of const through out-parameters.
+ *
  *  @param[in] msg - Request message
  *  @param[in] payload_length - Length of Response message payload
  *  @param[out] completion_code - the completion code

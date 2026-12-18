@@ -85,6 +85,12 @@ Change categories:
 
 ### Deprecated
 
+- APIs that launder `const` or invoke related undefined behaviour:
+
+  - `decode_poll_for_platform_event_message_resp()`
+  - `encode_state_effecter_pdr()`
+  - `encode_state_sensor_pdr()`
+
 - Misspelled enum members:
 
   - `PLDM_ENTITY_ASSOCIAION_PHYSICAL`

@@ -15,7 +15,15 @@
 #include <string.h>
 #include <uchar.h>
 
-LIBPLDM_ABI_STABLE
+#if defined(__GNUC__)
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wcast-qual"
+#endif
+#if defined(__clang__)
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wcast-qual"
+#endif
+LIBPLDM_ABI_DEPRECATED_UNSAFE
 int encode_state_effecter_pdr(
 	struct pldm_state_effecter_pdr *const effecter,
 	const size_t allocation_size,
@@ -95,8 +103,22 @@ int encode_state_effecter_pdr(
 
 	return PLDM_SUCCESS;
 }
+#if defined(__GNUC__)
+#pragma GCC diagnostic pop
+#endif
+#if defined(__clang__)
+#pragma clang diagnostic pop
+#endif
 
-LIBPLDM_ABI_STABLE
+#if defined(__GNUC__)
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wcast-qual"
+#endif
+#if defined(__clang__)
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wcast-qual"
+#endif
+LIBPLDM_ABI_DEPRECATED_UNSAFE
 int encode_state_sensor_pdr(
 	struct pldm_state_sensor_pdr *const sensor,
 	const size_t allocation_size,
@@ -172,6 +194,12 @@ int encode_state_sensor_pdr(
 
 	return PLDM_SUCCESS;
 }
+#if defined(__GNUC__)
+#pragma GCC diagnostic pop
+#endif
+#if defined(__clang__)
+#pragma clang diagnostic pop
+#endif
 
 LIBPLDM_ABI_STABLE
 int encode_set_state_effecter_states_resp(uint8_t instance_id,
@@ -2980,7 +3008,15 @@ int encode_poll_for_platform_event_message_req(uint8_t instance_id,
 	return PLDM_SUCCESS;
 }
 
-LIBPLDM_ABI_STABLE
+#if defined(__GNUC__)
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wcast-qual"
+#endif
+#if defined(__clang__)
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wcast-qual"
+#endif
+LIBPLDM_ABI_DEPRECATED_UNSAFE
 int decode_poll_for_platform_event_message_resp(
 	const struct pldm_msg *msg, size_t payload_length,
 	uint8_t *completion_code, uint8_t *tid, uint16_t *event_id,
@@ -3055,6 +3091,12 @@ int decode_poll_for_platform_event_message_resp(
 
 	return PLDM_SUCCESS;
 }
+#if defined(__GNUC__)
+#pragma GCC diagnostic pop
+#endif
+#if defined(__clang__)
+#pragma clang diagnostic pop
+#endif
 
 LIBPLDM_ABI_TESTING
 int decode_numeric_effecter_pdr_data(
