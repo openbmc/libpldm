@@ -223,7 +223,7 @@ int main(void)
 		printf("\tRequested activation method: %#.4" PRIx16 "\n",
 		       info.requested_component_activation_method.value);
 		printf("\tComponent image: %p (%zu)\n",
-		       (void *)info.component_image.ptr,
+		       (const void *)info.component_image.ptr,
 		       info.component_image.length);
 		pd_print_typed_string("\tComponent version: ",
 				      info.component_version_string_type,

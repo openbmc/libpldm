@@ -59,8 +59,9 @@ int decode_get_fru_record_table_metadata_resp(
 		return PLDM_ERROR_INVALID_LENGTH;
 	}
 
-	struct pldm_get_fru_record_table_metadata_resp *response =
-		(struct pldm_get_fru_record_table_metadata_resp *)msg->payload;
+	const struct pldm_get_fru_record_table_metadata_resp *response =
+		(const struct pldm_get_fru_record_table_metadata_resp *)
+			msg->payload;
 
 	*fru_data_major_version = response->fru_data_major_version;
 	*fru_data_minor_version = response->fru_data_minor_version;
@@ -130,8 +131,8 @@ int decode_get_fru_record_table_req(const struct pldm_msg *msg,
 		return PLDM_ERROR_INVALID_LENGTH;
 	}
 
-	struct pldm_get_fru_record_table_req *req =
-		(struct pldm_get_fru_record_table_req *)msg->payload;
+	const struct pldm_get_fru_record_table_req *req =
+		(const struct pldm_get_fru_record_table_req *)msg->payload;
 
 	*data_transfer_handle = le32toh(req->data_transfer_handle);
 	*transfer_operation_flag = req->transfer_operation_flag;
@@ -223,9 +224,7 @@ int encode_fru_record(uint8_t *fru_table, size_t total_size, size_t *curr_size,
 static bool is_table_end(const struct pldm_fru_record_data_format *p,
 			 const void *table, size_t table_size)
 {
-	return p >=
-	       (const struct pldm_fru_record_data_format *)((uint8_t *)table +
-							    table_size);
+	return (uintptr_t)p >= ((uintptr_t)table + table_size);
 }
 
 LIBPLDM_ABI_STABLE
@@ -415,8 +414,8 @@ int decode_get_fru_record_by_option_req(
 		return PLDM_ERROR_INVALID_LENGTH;
 	}
 
-	struct pldm_get_fru_record_by_option_req *req =
-		(struct pldm_get_fru_record_by_option_req *)msg->payload;
+	const struct pldm_get_fru_record_by_option_req *req =
+		(const struct pldm_get_fru_record_by_option_req *)msg->payload;
 
 	*data_transfer_handle = le32toh(req->data_transfer_handle);
 	*fru_table_handle = le16toh(req->fru_table_handle);
@@ -498,8 +497,8 @@ int decode_get_fru_record_by_option_resp(
 		return PLDM_ERROR_INVALID_LENGTH;
 	}
 
-	struct pldm_get_fru_record_by_option_resp *resp =
-		(struct pldm_get_fru_record_by_option_resp *)msg->payload;
+	const struct pldm_get_fru_record_by_option_resp *resp =
+		(const struct pldm_get_fru_record_by_option_resp *)msg->payload;
 
 	*next_transfer_handle = le32toh(resp->next_data_transfer_handle);
 	*transfer_flag = resp->transfer_flag;
@@ -571,8 +570,8 @@ int decode_get_fru_record_table_resp_safe(
 		return PLDM_ERROR_INVALID_LENGTH;
 	}
 
-	struct pldm_get_fru_record_table_resp *resp =
-		(struct pldm_get_fru_record_table_resp *)msg->payload;
+	const struct pldm_get_fru_record_table_resp *resp =
+		(const struct pldm_get_fru_record_table_resp *)msg->payload;
 
 	*next_data_transfer_handle = le32toh(resp->next_data_transfer_handle);
 	*transfer_flag = resp->transfer_flag;
@@ -622,8 +621,8 @@ int decode_set_fru_record_table_req(const struct pldm_msg *msg,
 		return PLDM_ERROR_INVALID_LENGTH;
 	}
 
-	struct pldm_set_fru_record_table_req *req =
-		(struct pldm_set_fru_record_table_req *)msg->payload;
+	const struct pldm_set_fru_record_table_req *req =
+		(const struct pldm_set_fru_record_table_req *)msg->payload;
 
 	*data_transfer_handle = le32toh(req->data_transfer_handle);
 	*transfer_flag = req->transfer_flag;

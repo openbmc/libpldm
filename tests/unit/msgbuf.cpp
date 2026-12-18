@@ -822,7 +822,7 @@ TEST(msgbuf, pldm_msgbuf_span_required_good)
     const size_t required = 4;
     uint8_t expectData[required] = {0x44, 0x55, 0x66, 0x77};
     uint16_t testVal;
-    uint8_t* retBuff = NULL;
+    const uint8_t* retBuff = NULL;
 
     ASSERT_EQ(pldm_msgbuf_init_errno(ctx, 0, buf, sizeof(buf)), 0);
     EXPECT_EQ(
@@ -890,7 +890,7 @@ TEST(msgbuf, pldm_msgbuf_span_string_ascii_good)
     const char expectData[required] = {0x68, 0x65, 0x6c, 0x6c, 0x6f, 0x00};
     uint16_t testVal;
     uint8_t testVal1;
-    char* retBuff = NULL;
+    const char* retBuff = NULL;
 
     ASSERT_EQ(pldm_msgbuf_init_errno(ctxExtract, 0, src, sizeof(src)), 0);
     EXPECT_EQ(pldm_msgbuf_extract_uint16(ctxExtract, testVal), 0);
@@ -915,7 +915,7 @@ TEST(msgbuf, pldm_msgbuf_span_string_ascii_good_with_length)
     const char expectData[required] = {0x68, 0x65, 0x6c, 0x6c, 0x6f, 0x00};
     uint16_t testVal;
     uint8_t testVal1;
-    char* retBuff = NULL;
+    const char* retBuff = NULL;
     size_t length;
 
     ASSERT_EQ(pldm_msgbuf_init_errno(ctxExtract, 0, src, sizeof(src)), 0);
@@ -954,7 +954,7 @@ TEST(msgbuf, pldm_msgbuf_span_string_ascii_bad_no_terminator)
     struct pldm_msgbuf_ro* ctxExtract = &_ctxExtract;
     uint8_t src[8] = {0x11, 0x22, 0x68, 0x65, 0x6c, 0x6c, 0x6f, 0x77};
     uint16_t testVal;
-    char* retBuff = NULL;
+    const char* retBuff = NULL;
 
     ASSERT_EQ(pldm_msgbuf_init_errno(ctxExtract, 0, src, sizeof(src)), 0);
     EXPECT_EQ(pldm_msgbuf_extract_uint16(ctxExtract, testVal), 0);
@@ -1010,16 +1010,14 @@ TEST(msgbuf, pldm_msgbuf_span_string_utf16_good)
                                0x44, 0x6c, 0x55, 0x6f, 0x00, 0x00};
     uint16_t testVal;
     uint16_t testVal1;
-    void* retBuff = NULL;
+    const void* retBuff = NULL;
     size_t retLen = 0;
 
     ASSERT_EQ(pldm_msgbuf_init_errno(ctxExtract, 0, src, sizeof(src)), 0);
     EXPECT_EQ(pldm_msgbuf_extract_uint16(ctxExtract, testVal), 0);
     EXPECT_EQ(0x2211, testVal);
 
-    ASSERT_EQ(pldm_msgbuf_span_string_utf16(ctxExtract, (const void**)&retBuff,
-                                            &retLen),
-              0);
+    ASSERT_EQ(pldm_msgbuf_span_string_utf16(ctxExtract, &retBuff, &retLen), 0);
     EXPECT_EQ(pldm_msgbuf_extract_uint16(ctxExtract, testVal1), 0);
     EXPECT_EQ(0x1234, testVal1);
 
@@ -1042,8 +1040,8 @@ TEST(msgbuf, pldm_msgbuf_span_string_utf16_good2)
     const char16_t expectData1[3] = {0x6c44, 0x6f55, 0x0000};
     uint16_t testVal;
     uint16_t testVal1;
-    char* retBuff = NULL;
-    char* retBuff1 = NULL;
+    const char* retBuff = NULL;
+    const char* retBuff1 = NULL;
     size_t length = 0;
 
     ASSERT_EQ(pldm_msgbuf_init_errno(ctxExtract, 0, src, sizeof(src)), 0);
@@ -1098,7 +1096,7 @@ TEST(msgbuf, pldm_msgbuf_span_string_utf16_bad_no_terminator)
     uint8_t src[14] = {0x11, 0x22, 0x11, 0x68, 0x22, 0x65, 0x33,
                        0x6c, 0x44, 0x6c, 0x55, 0x6f, 0x66, 0x77};
     uint16_t testVal;
-    char16_t* retBuff = NULL;
+    const char16_t* retBuff = NULL;
 
     ASSERT_EQ(pldm_msgbuf_init_errno(ctxExtract, 0, src, sizeof(src)), 0);
     EXPECT_EQ(pldm_msgbuf_extract_uint16(ctxExtract, testVal), 0);
@@ -1116,7 +1114,7 @@ TEST(msgbuf, pldm_msgbuf_span_string_utf16_bad_odd_size)
     uint8_t src[] = {0x11, 0x22, 0x11, 0x68, 0x22, 0x65, 0x33,
                      0x6c, 0x44, 0x6c, 0x55, 0x00, 0x00};
     uint16_t testVal;
-    char16_t* retBuff = NULL;
+    const char16_t* retBuff = NULL;
 
     ASSERT_EQ(pldm_msgbuf_init_errno(ctxExtract, 0, src, sizeof(src)), 0);
     EXPECT_EQ(pldm_msgbuf_extract_uint16(ctxExtract, testVal), 0);
@@ -1142,12 +1140,12 @@ TEST(msgbuf, pldm_msgbuf_span_string_utf16_mix)
                        0x77, 0x88};
     uint8_t name_count;
     uint16_t test_val;
-    char* tag = NULL;
-    char* name = NULL;
-    char* tag1 = NULL;
-    char* name1 = NULL;
-    char* tag2 = NULL;
-    char* name2 = NULL;
+    const char* tag = NULL;
+    const char* name = NULL;
+    const char* tag1 = NULL;
+    const char* name1 = NULL;
+    const char* tag2 = NULL;
+    const char* name2 = NULL;
     const char expectTag0[3] = {0x65, 0x6e, 0x00};
     const char expectTag1[3] = {0x66, 0x6e, 0x00};
     const char expectTag2[3] = {0x67, 0x6e, 0x00};
@@ -1227,7 +1225,7 @@ TEST(msgbuf, pldm_msgbuf_span_remaining_good)
     uint16_t testVal;
     uint8_t expectData[6] = {0x44, 0x55, 0x66, 0x77, 0x88, 0x99};
     size_t remaining;
-    uint8_t* retBuff = NULL;
+    const uint8_t* retBuff = NULL;
 
     ASSERT_EQ(pldm_msgbuf_init_errno(ctx, 0, buf, sizeof(buf)), 0);
     EXPECT_EQ(

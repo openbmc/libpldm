@@ -678,8 +678,9 @@ int decode_pldm_package_header_info(
 
 /* Currently only used for decode_firmware_device_id_record_errno() */
 static int pldm_msgbuf_init_dynamic_uint16(struct pldm_msgbuf_ro *buf,
-					   size_t req, void *data, size_t len,
-					   void **tail_data, size_t *tail_len)
+					   size_t req, const void *data,
+					   size_t len, const void **tail_data,
+					   size_t *tail_len)
 {
 	const void *dyn_start;
 	size_t dyn_length;
@@ -715,8 +716,7 @@ static int pldm_msgbuf_init_dynamic_uint16(struct pldm_msgbuf_ro *buf,
 		return pldm_msgbuf_discard(buf, rc);
 	}
 
-	rc = pldm_msgbuf_span_remaining(buf, (const void **)tail_data,
-					tail_len);
+	rc = pldm_msgbuf_span_remaining(buf, tail_data, tail_len);
 	if (rc) {
 		return pldm_msgbuf_discard(buf, rc);
 	}
@@ -745,9 +745,8 @@ static int decode_pldm_package_firmware_device_id_record_errno(
 	}
 
 	rc = pldm_msgbuf_init_dynamic_uint16(
-		buf, PLDM_FWUP_FIRMWARE_DEVICE_ID_RECORD_MIN_SIZE,
-		(void *)field->ptr, field->length, (void **)&field->ptr,
-		&field->length);
+		buf, PLDM_FWUP_FIRMWARE_DEVICE_ID_RECORD_MIN_SIZE, field->ptr,
+		field->length, (const void **)&field->ptr, &field->length);
 	if (rc) {
 		return rc;
 	}
@@ -935,8 +934,8 @@ static int decode_descriptor_type_length_value_errno(
 		return -EOVERFLOW;
 	}
 
-	struct pldm_descriptor_tlv *entry =
-		(struct pldm_descriptor_tlv *)(data);
+	const struct pldm_descriptor_tlv *entry =
+		(const struct pldm_descriptor_tlv *)(data);
 
 	*descriptor_type = le16toh(entry->descriptor_type);
 	descriptor_length = le16toh(entry->descriptor_length);
@@ -988,8 +987,8 @@ static int decode_vendor_defined_descriptor_value_errno(
 		return -EOVERFLOW;
 	}
 
-	struct pldm_vendor_defined_descriptor_title_data *entry =
-		(struct pldm_vendor_defined_descriptor_title_data *)(data);
+	const struct pldm_vendor_defined_descriptor_title_data *entry =
+		(const struct pldm_vendor_defined_descriptor_title_data *)(data);
 	if (!is_string_type_valid(
 		    entry->vendor_defined_descriptor_title_str_type) ||
 	    (entry->vendor_defined_descriptor_title_str_len == 0)) {
@@ -1051,8 +1050,8 @@ static int decode_pldm_comp_image_info_errno(
 		return -EOVERFLOW;
 	}
 
-	struct pldm_component_image_information *data_header =
-		(struct pldm_component_image_information *)(data);
+	const struct pldm_component_image_information *data_header =
+		(const struct pldm_component_image_information *)(data);
 
 	if (!is_string_type_valid(data_header->comp_version_string_type) ||
 	    (data_header->comp_version_string_length == 0)) {
@@ -1163,8 +1162,8 @@ int decode_query_device_identifiers_resp(const struct pldm_msg *msg,
 		return PLDM_ERROR_INVALID_LENGTH;
 	}
 
-	struct pldm_query_device_identifiers_resp *response =
-		(struct pldm_query_device_identifiers_resp *)msg->payload;
+	const struct pldm_query_device_identifiers_resp *response =
+		(const struct pldm_query_device_identifiers_resp *)msg->payload;
 	*device_identifiers_len = le32toh(response->device_identifiers_len);
 
 	if (*device_identifiers_len < PLDM_FWUP_DEVICE_DESCRIPTOR_MIN_LEN) {
@@ -1181,9 +1180,12 @@ int decode_query_device_identifiers_resp(const struct pldm_msg *msg,
 	if (*descriptor_count == 0) {
 		return PLDM_ERROR_INVALID_DATA;
 	}
+	/* FIXME: const laundering, requires API break */
+	/* NOLINTBEGIN(performance-no-int-to-ptr) */
 	*descriptor_data =
-		(uint8_t *)(msg->payload +
-			    sizeof(struct pldm_query_device_identifiers_resp));
+		(uint8_t *)(uintptr_t)(msg->payload +
+				       sizeof(struct pldm_query_device_identifiers_resp));
+	/* NOLINTEND(performance-no-int-to-ptr) */
 	return PLDM_SUCCESS;
 }
 
@@ -1287,8 +1289,8 @@ int decode_get_firmware_parameters_resp(
 		return PLDM_ERROR_INVALID_LENGTH;
 	}
 
-	struct pldm_get_firmware_parameters_resp *response =
-		(struct pldm_get_firmware_parameters_resp *)msg->payload;
+	const struct pldm_get_firmware_parameters_resp *response =
+		(const struct pldm_get_firmware_parameters_resp *)msg->payload;
 
 	if (!is_string_type_valid(
 		    response->active_comp_image_set_ver_str_type) ||
@@ -1515,8 +1517,8 @@ int decode_get_firmware_parameters_resp_comp_entry(
 		return PLDM_ERROR_INVALID_LENGTH;
 	}
 
-	struct pldm_component_parameter_entry *entry =
-		(struct pldm_component_parameter_entry *)(data);
+	const struct pldm_component_parameter_entry *entry =
+		(const struct pldm_component_parameter_entry *)(data);
 
 	size_t entry_length = sizeof(struct pldm_component_parameter_entry) +
 			      entry->active_comp_ver_str_len +
@@ -2250,8 +2252,8 @@ int decode_request_update_resp(const struct pldm_msg *msg,
 		return PLDM_ERROR_INVALID_LENGTH;
 	}
 
-	struct pldm_request_update_resp *response =
-		(struct pldm_request_update_resp *)msg->payload;
+	const struct pldm_request_update_resp *response =
+		(const struct pldm_request_update_resp *)msg->payload;
 
 	*fd_meta_data_len = le16toh(response->fd_meta_data_len);
 	*fd_will_send_pkg_data = response->fd_will_send_pkg_data;
@@ -2422,8 +2424,8 @@ int decode_pass_component_table_resp(const struct pldm_msg *msg,
 		return PLDM_ERROR_INVALID_LENGTH;
 	}
 
-	struct pldm_pass_component_table_resp *response =
-		(struct pldm_pass_component_table_resp *)msg->payload;
+	const struct pldm_pass_component_table_resp *response =
+		(const struct pldm_pass_component_table_resp *)msg->payload;
 
 	if (!is_comp_resp_valid(response->comp_resp)) {
 		return PLDM_ERROR_INVALID_DATA;
@@ -2601,8 +2603,8 @@ int decode_update_component_resp(const struct pldm_msg *msg,
 		return PLDM_ERROR_INVALID_LENGTH;
 	}
 
-	struct pldm_update_component_resp *response =
-		(struct pldm_update_component_resp *)msg->payload;
+	const struct pldm_update_component_resp *response =
+		(const struct pldm_update_component_resp *)msg->payload;
 
 	if (!is_comp_compatibility_resp_valid(
 		    response->comp_compatibility_resp)) {
@@ -2666,8 +2668,8 @@ int decode_request_firmware_data_req(const struct pldm_msg *msg,
 	if (payload_length != sizeof(struct pldm_request_firmware_data_req)) {
 		return PLDM_ERROR_INVALID_LENGTH;
 	}
-	struct pldm_request_firmware_data_req *request =
-		(struct pldm_request_firmware_data_req *)msg->payload;
+	const struct pldm_request_firmware_data_req *request =
+		(const struct pldm_request_firmware_data_req *)msg->payload;
 	*offset = le32toh(request->offset);
 	*length = le32toh(request->length);
 
@@ -2888,8 +2890,8 @@ int decode_apply_complete_req(const struct pldm_msg *msg, size_t payload_length,
 		return PLDM_ERROR_INVALID_LENGTH;
 	}
 
-	struct pldm_apply_complete_req *request =
-		(struct pldm_apply_complete_req *)msg->payload;
+	const struct pldm_apply_complete_req *request =
+		(const struct pldm_apply_complete_req *)msg->payload;
 
 	*apply_result = request->apply_result;
 	comp_activation_methods_modification->value =
@@ -3044,8 +3046,8 @@ int decode_activate_firmware_resp(const struct pldm_msg *msg,
 		return PLDM_ERROR_INVALID_LENGTH;
 	}
 
-	struct pldm_activate_firmware_resp *response =
-		(struct pldm_activate_firmware_resp *)msg->payload;
+	const struct pldm_activate_firmware_resp *response =
+		(const struct pldm_activate_firmware_resp *)msg->payload;
 
 	*estimated_time_activation =
 		le16toh(response->estimated_time_activation);
@@ -3132,8 +3134,8 @@ int decode_get_status_resp(const struct pldm_msg *msg, size_t payload_length,
 	if (payload_length != sizeof(struct pldm_get_status_resp)) {
 		return PLDM_ERROR_INVALID_LENGTH;
 	}
-	struct pldm_get_status_resp *response =
-		(struct pldm_get_status_resp *)msg->payload;
+	const struct pldm_get_status_resp *response =
+		(const struct pldm_get_status_resp *)msg->payload;
 
 	if (!is_state_valid(response->current_state)) {
 		return PLDM_ERROR_INVALID_DATA;
@@ -3298,8 +3300,8 @@ int decode_cancel_update_resp(const struct pldm_msg *msg, size_t payload_length,
 	if (payload_length != sizeof(struct pldm_cancel_update_resp)) {
 		return PLDM_ERROR_INVALID_LENGTH;
 	}
-	struct pldm_cancel_update_resp *response =
-		(struct pldm_cancel_update_resp *)msg->payload;
+	const struct pldm_cancel_update_resp *response =
+		(const struct pldm_cancel_update_resp *)msg->payload;
 
 	if (!is_non_functioning_component_indication_valid(
 		    response->non_functioning_component_indication)) {
@@ -3581,8 +3583,8 @@ int decode_pldm_package_downstream_device_id_record_from_iter(
 
 	rc = pldm_msgbuf_init_dynamic_uint16(
 		buf, PLDM_FWUP_DOWNSTREAM_DEVICE_ID_RECORD_MIN_SIZE,
-		(void *)iter->field.ptr, iter->field.length,
-		(void **)&iter->field.ptr, &iter->field.length);
+		(const void *)iter->field.ptr, iter->field.length,
+		(const void **)&iter->field.ptr, &iter->field.length);
 	if (rc) {
 		return pldm_msgbuf_discard(buf, rc);
 	}

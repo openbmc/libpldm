@@ -238,8 +238,8 @@ int decode_get_commands_req(const struct pldm_msg *msg, size_t payload_length,
 		return PLDM_ERROR_INVALID_LENGTH;
 	}
 
-	struct pldm_get_commands_req *request =
-		(struct pldm_get_commands_req *)msg->payload;
+	const struct pldm_get_commands_req *request =
+		(const struct pldm_get_commands_req *)msg->payload;
 	*type = request->type;
 	*version = request->version;
 	return PLDM_SUCCESS;
@@ -297,8 +297,8 @@ int decode_get_commands_resp(const struct pldm_msg *msg, size_t payload_length,
 		return PLDM_ERROR_INVALID_LENGTH;
 	}
 
-	struct pldm_get_commands_resp *response =
-		(struct pldm_get_commands_resp *)msg->payload;
+	const struct pldm_get_commands_resp *response =
+		(const struct pldm_get_commands_resp *)msg->payload;
 
 	memcpy(commands, response->commands, PLDM_MAX_CMDS_PER_TYPE / 8);
 
@@ -362,7 +362,7 @@ int encode_get_version_resp(uint8_t instance_id, uint8_t completion_code,
 	if (response->completion_code == PLDM_SUCCESS) {
 		response->next_transfer_handle = htole32(next_transfer_handle);
 		response->transfer_flag = transfer_flag;
-		memcpy(response->version_data, (uint8_t *)version_data,
+		memcpy(response->version_data, (const uint8_t *)version_data,
 		       version_size);
 	}
 	return PLDM_SUCCESS;
@@ -377,8 +377,8 @@ int decode_get_version_req(const struct pldm_msg *msg, size_t payload_length,
 		return PLDM_ERROR_INVALID_LENGTH;
 	}
 
-	struct pldm_get_version_req *request =
-		(struct pldm_get_version_req *)msg->payload;
+	const struct pldm_get_version_req *request =
+		(const struct pldm_get_version_req *)msg->payload;
 	*transfer_handle = le32toh(request->transfer_handle);
 	*transfer_opflag = request->transfer_opflag;
 	*type = request->type;
@@ -409,12 +409,13 @@ int decode_get_version_resp(const struct pldm_msg *msg, size_t payload_length,
 		return PLDM_ERROR_INVALID_LENGTH;
 	}
 
-	struct pldm_get_version_resp *response =
-		(struct pldm_get_version_resp *)msg->payload;
+	const struct pldm_get_version_resp *response =
+		(const struct pldm_get_version_resp *)msg->payload;
 
 	*next_transfer_handle = le32toh(response->next_transfer_handle);
 	*transfer_flag = response->transfer_flag;
-	memcpy(version, (uint8_t *)response->version_data, sizeof(ver32_t));
+	memcpy(version, (const uint8_t *)response->version_data,
+	       sizeof(ver32_t));
 
 	return PLDM_SUCCESS;
 }
@@ -980,7 +981,7 @@ int encode_pldm_base_negotiate_transfer_params_req(
 	pldm_msgbuf_insert(buf, req->requester_part_size);
 	rc = pldm_msgbuf_insert_array(
 		buf, sizeof(req->requester_protocol_support),
-		(uint8_t *)req->requester_protocol_support,
+		(const uint8_t *)req->requester_protocol_support,
 		sizeof(req->requester_protocol_support));
 	if (rc) {
 		return pldm_msgbuf_discard(buf, rc);
@@ -1038,7 +1039,7 @@ int encode_pldm_base_negotiate_transfer_params_resp(
 	pldm_msgbuf_insert(buf, resp->responder_part_size);
 	rc = pldm_msgbuf_insert_array(
 		buf, sizeof(resp->responder_protocol_support),
-		(uint8_t *)resp->responder_protocol_support,
+		(const uint8_t *)resp->responder_protocol_support,
 		sizeof(resp->responder_protocol_support));
 	if (rc) {
 		return pldm_msgbuf_discard(buf, rc);

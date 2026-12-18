@@ -19,8 +19,8 @@ int decode_rw_file_memory_req(const struct pldm_msg *msg, size_t payload_length,
 		return PLDM_ERROR_INVALID_LENGTH;
 	}
 
-	struct pldm_read_write_file_memory_req *request =
-		(struct pldm_read_write_file_memory_req *)msg->payload;
+	const struct pldm_read_write_file_memory_req *request =
+		(const struct pldm_read_write_file_memory_req *)msg->payload;
 
 	*file_handle = le32toh(request->file_handle);
 	*offset = le32toh(request->offset);
@@ -101,8 +101,8 @@ int decode_rw_file_memory_resp(const struct pldm_msg *msg,
 		return PLDM_ERROR_INVALID_LENGTH;
 	}
 
-	struct pldm_read_write_file_memory_resp *response =
-		(struct pldm_read_write_file_memory_resp *)msg->payload;
+	const struct pldm_read_write_file_memory_resp *response =
+		(const struct pldm_read_write_file_memory_resp *)msg->payload;
 	*completion_code = response->completion_code;
 	if (*completion_code == PLDM_SUCCESS) {
 		*length = le32toh(response->length);
@@ -125,8 +125,8 @@ int decode_get_file_table_req(const struct pldm_msg *msg, size_t payload_length,
 		return PLDM_ERROR_INVALID_LENGTH;
 	}
 
-	struct pldm_get_file_table_req *request =
-		(struct pldm_get_file_table_req *)msg->payload;
+	const struct pldm_get_file_table_req *request =
+		(const struct pldm_get_file_table_req *)msg->payload;
 
 	*transfer_handle = le32toh(request->transfer_handle);
 	*transfer_opflag = request->operation_flag;
@@ -221,8 +221,8 @@ int decode_get_file_table_resp(const struct pldm_msg *msg,
 		return PLDM_SUCCESS;
 	}
 
-	struct pldm_get_file_table_resp *response =
-		(struct pldm_get_file_table_resp *)msg->payload;
+	const struct pldm_get_file_table_resp *response =
+		(const struct pldm_get_file_table_resp *)msg->payload;
 
 	*next_transfer_handle = le32toh(response->next_transfer_handle);
 	*transfer_flag = response->transfer_flag;
@@ -249,8 +249,8 @@ int decode_read_file_req(const struct pldm_msg *msg, size_t payload_length,
 		return PLDM_ERROR_INVALID_LENGTH;
 	}
 
-	struct pldm_read_file_req *request =
-		(struct pldm_read_file_req *)msg->payload;
+	const struct pldm_read_file_req *request =
+		(const struct pldm_read_file_req *)msg->payload;
 
 	*file_handle = le32toh(request->file_handle);
 	*offset = le32toh(request->offset);
@@ -304,8 +304,8 @@ int decode_read_file_resp(const struct pldm_msg *msg, size_t payload_length,
 		return PLDM_ERROR_INVALID_LENGTH;
 	}
 
-	struct pldm_read_file_resp *response =
-		(struct pldm_read_file_resp *)msg->payload;
+	const struct pldm_read_file_resp *response =
+		(const struct pldm_read_file_resp *)msg->payload;
 
 	*completion_code = response->completion_code;
 	if (*completion_code == PLDM_SUCCESS) {
@@ -361,8 +361,8 @@ int decode_write_file_req(const struct pldm_msg *msg, size_t payload_length,
 		return PLDM_ERROR_INVALID_LENGTH;
 	}
 
-	struct pldm_write_file_req *request =
-		(struct pldm_write_file_req *)msg->payload;
+	const struct pldm_write_file_req *request =
+		(const struct pldm_write_file_req *)msg->payload;
 
 	*file_handle = le32toh(request->file_handle);
 	*offset = le32toh(request->offset);
@@ -421,8 +421,8 @@ int decode_write_file_resp(const struct pldm_msg *msg, size_t payload_length,
 		return PLDM_ERROR_INVALID_LENGTH;
 	}
 
-	struct pldm_write_file_resp *response =
-		(struct pldm_write_file_resp *)msg->payload;
+	const struct pldm_write_file_resp *response =
+		(const struct pldm_write_file_resp *)msg->payload;
 
 	*completion_code = le32toh(response->completion_code);
 	if (response->completion_code == PLDM_SUCCESS) {
@@ -477,8 +477,9 @@ int decode_rw_file_by_type_memory_req(const struct pldm_msg *msg,
 		return PLDM_ERROR_INVALID_LENGTH;
 	}
 
-	struct pldm_read_write_file_by_type_memory_req *request =
-		(struct pldm_read_write_file_by_type_memory_req *)msg->payload;
+	const struct pldm_read_write_file_by_type_memory_req *request =
+		(const struct pldm_read_write_file_by_type_memory_req *)
+			msg->payload;
 	*file_type = le16toh(request->file_type);
 	*file_handle = le32toh(request->file_handle);
 	*offset = le32toh(request->offset);
@@ -562,8 +563,9 @@ int decode_rw_file_by_type_memory_resp(const struct pldm_msg *msg,
 		return PLDM_ERROR_INVALID_LENGTH;
 	}
 
-	struct pldm_read_write_file_by_type_memory_resp *response =
-		(struct pldm_read_write_file_by_type_memory_resp *)msg->payload;
+	const struct pldm_read_write_file_by_type_memory_resp *response =
+		(const struct pldm_read_write_file_by_type_memory_resp *)
+			msg->payload;
 	*completion_code = response->completion_code;
 	if (*completion_code == PLDM_SUCCESS) {
 		*length = le32toh(response->length);
@@ -586,8 +588,8 @@ int decode_new_file_req(const struct pldm_msg *msg, size_t payload_length,
 		return PLDM_ERROR_INVALID_LENGTH;
 	}
 
-	struct pldm_new_file_req *request =
-		(struct pldm_new_file_req *)msg->payload;
+	const struct pldm_new_file_req *request =
+		(const struct pldm_new_file_req *)msg->payload;
 	*file_type = le16toh(request->file_type);
 	*file_handle = le32toh(request->file_handle);
 	*length = le64toh(request->length);
@@ -660,8 +662,8 @@ int decode_new_file_resp(const struct pldm_msg *msg, size_t payload_length,
 		return PLDM_ERROR_INVALID_LENGTH;
 	}
 
-	struct pldm_new_file_resp *response =
-		(struct pldm_new_file_resp *)msg->payload;
+	const struct pldm_new_file_resp *response =
+		(const struct pldm_new_file_resp *)msg->payload;
 	*completion_code = response->completion_code;
 
 	return PLDM_SUCCESS;
@@ -682,8 +684,8 @@ int decode_rw_file_by_type_req(const struct pldm_msg *msg,
 		return PLDM_ERROR_INVALID_LENGTH;
 	}
 
-	struct pldm_read_write_file_by_type_req *request =
-		(struct pldm_read_write_file_by_type_req *)msg->payload;
+	const struct pldm_read_write_file_by_type_req *request =
+		(const struct pldm_read_write_file_by_type_req *)msg->payload;
 	*file_type = le16toh(request->file_type);
 	*file_handle = le32toh(request->file_handle);
 	*offset = le32toh(request->offset);
@@ -772,8 +774,8 @@ int decode_rw_file_by_type_resp(const struct pldm_msg *msg,
 		return PLDM_ERROR_INVALID_LENGTH;
 	}
 
-	struct pldm_read_write_file_by_type_resp *response =
-		(struct pldm_read_write_file_by_type_resp *)msg->payload;
+	const struct pldm_read_write_file_by_type_resp *response =
+		(const struct pldm_read_write_file_by_type_resp *)msg->payload;
 	*completion_code = response->completion_code;
 	if (*completion_code == PLDM_SUCCESS) {
 		*length = le32toh(response->length);
@@ -795,8 +797,8 @@ int decode_file_ack_req(const struct pldm_msg *msg, size_t payload_length,
 		return PLDM_ERROR_INVALID_LENGTH;
 	}
 
-	struct pldm_file_ack_req *request =
-		(struct pldm_file_ack_req *)msg->payload;
+	const struct pldm_file_ack_req *request =
+		(const struct pldm_file_ack_req *)msg->payload;
 	*file_type = le16toh(request->file_type);
 	*file_handle = le32toh(request->file_handle);
 	*file_status = request->file_status;
@@ -869,8 +871,8 @@ int decode_file_ack_resp(const struct pldm_msg *msg, size_t payload_length,
 		return PLDM_ERROR_INVALID_LENGTH;
 	}
 
-	struct pldm_file_ack_resp *response =
-		(struct pldm_file_ack_resp *)msg->payload;
+	const struct pldm_file_ack_resp *response =
+		(const struct pldm_file_ack_resp *)msg->payload;
 	*completion_code = response->completion_code;
 
 	return PLDM_SUCCESS;
@@ -923,8 +925,8 @@ int decode_file_ack_with_meta_data_resp(const struct pldm_msg *msg,
 		return PLDM_ERROR_INVALID_LENGTH;
 	}
 
-	struct pldm_file_ack_with_meta_data_resp *response =
-		(struct pldm_file_ack_with_meta_data_resp *)msg->payload;
+	const struct pldm_file_ack_with_meta_data_resp *response =
+		(const struct pldm_file_ack_with_meta_data_resp *)msg->payload;
 	*completion_code = response->completion_code;
 
 	return PLDM_SUCCESS;
@@ -945,8 +947,8 @@ int decode_file_ack_with_meta_data_req(
 		return PLDM_ERROR_INVALID_LENGTH;
 	}
 
-	struct pldm_file_ack_with_meta_data_req *request =
-		(struct pldm_file_ack_with_meta_data_req *)msg->payload;
+	const struct pldm_file_ack_with_meta_data_req *request =
+		(const struct pldm_file_ack_with_meta_data_req *)msg->payload;
 	*file_type = le16toh(request->file_type);
 	*file_handle = le32toh(request->file_handle);
 	*file_status = request->file_status;
@@ -1034,8 +1036,8 @@ int decode_new_file_with_metadata_resp(const struct pldm_msg *msg,
 		return PLDM_ERROR_INVALID_LENGTH;
 	}
 
-	struct pldm_new_file_with_metadata_resp *response =
-		(struct pldm_new_file_with_metadata_resp *)msg->payload;
+	const struct pldm_new_file_with_metadata_resp *response =
+		(const struct pldm_new_file_with_metadata_resp *)msg->payload;
 
 	*completion_code = msg->payload[0];
 	if (*completion_code == PLDM_SUCCESS) {
@@ -1061,8 +1063,8 @@ int decode_new_file_with_metadata_req(
 		return PLDM_ERROR_INVALID_LENGTH;
 	}
 
-	struct pldm_new_file_with_metadata_req *request =
-		(struct pldm_new_file_with_metadata_req *)msg->payload;
+	const struct pldm_new_file_with_metadata_req *request =
+		(const struct pldm_new_file_with_metadata_req *)msg->payload;
 	*file_type = le16toh(request->file_type);
 	*file_handle = le32toh(request->file_handle);
 	*length = le64toh(request->length);

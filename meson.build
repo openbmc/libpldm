@@ -27,6 +27,7 @@ cc = meson.get_compiler('c')
 compiler_args = [
     '-Warray-bounds=2',
     '-Wcast-align',
+    '-Wcast-qual',
     '-Wimplicit-fallthrough=5',
     '-Winit-self',
     '-Wlogical-op',
