@@ -5802,29 +5802,29 @@ $VAR1 = {
       'Return' => '117',
       'ShortName' => 'pldm_pdr_add'
     },
-    '289940' => {
+    '289524' => {
       'Header' => 'platform.h',
-      'Line' => '3602',
+      'Line' => '3577',
       'Param' => {
         '0' => {
           'name' => 'iter',
-          'type' => '291645'
+          'type' => '291228'
         },
         '1' => {
           'name' => 'action',
-          'type' => '291650'
+          'type' => '291233'
         }
       },
       'Return' => '117',
       'ShortName' => 'decode_pldm_platform_redfish_action_pdr_action_from_iter'
     },
-    '291655' => {
+    '291238' => {
       'Header' => 'platform.h',
-      'Line' => '3506',
+      'Line' => '3481',
       'Param' => {
         '0' => {
           'name' => 'iter',
-          'type' => '292770'
+          'type' => '292352'
         },
         '1' => {
           'name' => 'res',
@@ -5834,9 +5834,9 @@ $VAR1 = {
       'Return' => '117',
       'ShortName' => 'decode_pldm_platform_redfish_action_pdr_related_resource_id_from_iter'
     },
-    '292780' => {
+    '292362' => {
       'Header' => 'platform.h',
-      'Line' => '3465',
+      'Line' => '3440',
       'Param' => {
         '0' => {
           'name' => 'data',
@@ -5848,47 +5848,47 @@ $VAR1 = {
         },
         '2' => {
           'name' => 'pdr',
-          'type' => '297712'
+          'type' => '297287'
         }
       },
       'Return' => '117',
       'ShortName' => 'decode_pldm_platform_redfish_action_pdr'
     },
-    '297717' => {
+    '297292' => {
       'Header' => 'platform.h',
-      'Line' => '3355',
+      'Line' => '3330',
       'Param' => {
         '0' => {
           'name' => 'iter',
-          'type' => '298971'
+          'type' => '298545'
         },
         '1' => {
           'name' => 'oem_name',
-          'type' => '298976'
+          'type' => '298550'
         }
       },
       'Return' => '117',
       'ShortName' => 'decode_pldm_platform_redfish_resource_pdr_oem_name_from_iter'
     },
-    '298981' => {
+    '298555' => {
       'Header' => 'platform.h',
-      'Line' => '3257',
+      'Line' => '3232',
       'Param' => {
         '0' => {
           'name' => 'iter',
-          'type' => '300572'
+          'type' => '300145'
         },
         '1' => {
           'name' => 'additional_resource',
-          'type' => '300577'
+          'type' => '300150'
         }
       },
       'Return' => '117',
       'ShortName' => 'decode_pldm_platform_redfish_resource_pdr_additional_resource_from_iter'
     },
-    '300582' => {
+    '300155' => {
       'Header' => 'platform.h',
-      'Line' => '3206',
+      'Line' => '3181',
       'Param' => {
         '0' => {
           'name' => 'data',
@@ -5900,15 +5900,15 @@ $VAR1 = {
         },
         '2' => {
           'name' => 'pdr',
-          'type' => '309890'
+          'type' => '309440'
         }
       },
       'Return' => '117',
       'ShortName' => 'decode_pldm_platform_redfish_resource_pdr'
     },
-    '317612' => {
+    '317127' => {
       'Header' => 'platform.h',
-      'Line' => '3098',
+      'Line' => '3073',
       'Param' => {
         '0' => {
           'name' => 'data',
@@ -5920,19 +5920,19 @@ $VAR1 = {
         },
         '2' => {
           'name' => 'pdr',
-          'type' => '326431'
+          'type' => '325911'
         }
       },
       'Return' => '117',
       'ShortName' => 'decode_pldm_platform_file_descriptor_pdr'
     },
-    '326436' => {
+    '325916' => {
       'Header' => 'platform.h',
-      'Line' => '3064',
+      'Line' => '3039',
       'Param' => {
         '0' => {
           'name' => 'event',
-          'type' => '326485'
+          'type' => '325965'
         }
       },
       'Reg' => {
@@ -5941,9 +5941,9 @@ $VAR1 = {
       'Return' => '2396',
       'ShortName' => 'pldm_platform_cper_event_event_data'
     },
-    '326490' => {
+    '325970' => {
       'Header' => 'platform.h',
-      'Line' => '3053',
+      'Line' => '3028',
       'Param' => {
         '0' => {
           'name' => 'event_data',
@@ -5955,7 +5955,7 @@ $VAR1 = {
         },
         '2' => {
           'name' => 'cper_event',
-          'type' => '326485'
+          'type' => '325965'
         },
         '3' => {
           'name' => 'cper_event_length',
@@ -5965,21 +5965,21 @@ $VAR1 = {
       'Return' => '117',
       'ShortName' => 'decode_pldm_platform_cper_event'
     },
-    '334747' => {
+    '334215' => {
       'Header' => 'platform.h',
-      'Line' => '3042',
+      'Line' => '3017',
       'Param' => {
         '0' => {
           'name' => 'pdr',
-          'type' => '336365'
+          'type' => '335832'
         }
       },
       'Return' => '117',
       'ShortName' => 'decode_pldm_entity_auxiliary_names_pdr_index'
     },
-    '336370' => {
+    '335837' => {
       'Header' => 'platform.h',
-      'Line' => '3021',
+      'Line' => '2996',
       'Param' => {
         '0' => {
           'name' => 'data',
@@ -5991,7 +5991,7 @@ $VAR1 = {
         },
         '2' => {
           'name' => 'pdr',
-          'type' => '336365'
+          'type' => '335832'
         },
         '3' => {
           'name' => 'pdr_length',
@@ -6001,9 +6001,9 @@ $VAR1 = {
       'Return' => '117',
       'ShortName' => 'decode_entity_auxiliary_names_pdr'
     },
-    '345214' => {
+    '344662' => {
       'Header' => 'platform.h',
-      'Line' => '2314',
+      'Line' => '2289',
       'Param' => {
         '0' => {
           'name' => 'instance_id',
@@ -6011,7 +6011,7 @@ $VAR1 = {
         },
         '1' => {
           'name' => 'resp',
-          'type' => '347535'
+          'type' => '346974'
         },
         '2' => {
           'name' => 'msg',
@@ -6025,9 +6025,9 @@ $VAR1 = {
       'Return' => '117',
       'ShortName' => 'encode_get_state_effecter_states_resp'
     },
-    '347545' => {
+    '346984' => {
       'Header' => 'platform.h',
-      'Line' => '2297',
+      'Line' => '2272',
       'Param' => {
         '0' => {
           'name' => 'msg',
@@ -6039,15 +6039,15 @@ $VAR1 = {
         },
         '2' => {
           'name' => 'resp',
-          'type' => '347535'
+          'type' => '346974'
         }
       },
       'Return' => '117',
       'ShortName' => 'decode_get_state_effecter_states_resp'
     },
-    '349842' => {
+    '349274' => {
       'Header' => 'platform.h',
-      'Line' => '2266',
+      'Line' => '2241',
       'Param' => {
         '0' => {
           'name' => 'msg',
@@ -6065,9 +6065,9 @@ $VAR1 = {
       'Return' => '117',
       'ShortName' => 'decode_get_state_effecter_states_req'
     },
-    '350779' => {
+    '350210' => {
       'Header' => 'platform.h',
-      'Line' => '2280',
+      'Line' => '2255',
       'Param' => {
         '0' => {
           'name' => 'instance_id',
@@ -6089,9 +6089,9 @@ $VAR1 = {
       'Return' => '117',
       'ShortName' => 'encode_get_state_effecter_states_req'
     },
-    '383874' => {
+    '383157' => {
       'Header' => 'platform.h',
-      'Line' => '2449',
+      'Line' => '2424',
       'Param' => {
         '0' => {
           'name' => 'msg',
@@ -6146,9 +6146,9 @@ $VAR1 = {
       'Return' => '117',
       'ShortName' => 'decode_poll_for_platform_event_message_resp'
     },
-    '387289' => {
+    '386569' => {
       'Header' => 'platform.h',
-      'Line' => '2420',
+      'Line' => '2395',
       'Param' => {
         '0' => {
           'name' => 'instance_id',
@@ -6183,9 +6183,9 @@ $VAR1 = {
       'Return' => '117',
       'ShortName' => 'encode_poll_for_platform_event_message_req'
     },
-    '389360' => {
+    '388633' => {
       'Header' => 'platform.h',
-      'Line' => '2981',
+      'Line' => '2956',
       'Param' => {
         '0' => {
           'name' => 'instance_id',
@@ -6203,9 +6203,9 @@ $VAR1 = {
       'Return' => '117',
       'ShortName' => 'encode_set_event_receiver_resp'
     },
-    '389533' => {
+    '388806' => {
       'Header' => 'platform.h',
-      'Line' => '2967',
+      'Line' => '2942',
       'Param' => {
         '0' => {
           'name' => 'msg',
@@ -6235,9 +6235,9 @@ $VAR1 = {
       'Return' => '117',
       'ShortName' => 'decode_set_event_receiver_req'
     },
-    '391577' => {
+    '390843' => {
       'Header' => 'platform.h',
-      'Line' => '2945',
+      'Line' => '2920',
       'Param' => {
         '0' => {
           'name' => 'msg',
@@ -6255,9 +6255,9 @@ $VAR1 = {
       'Return' => '117',
       'ShortName' => 'decode_set_event_receiver_resp'
     },
-    '392452' => {
+    '391717' => {
       'Header' => 'platform.h',
-      'Line' => '2931',
+      'Line' => '2906',
       'Param' => {
         '0' => {
           'name' => 'instance_id',
@@ -6290,9 +6290,9 @@ $VAR1 = {
       'Return' => '117',
       'ShortName' => 'encode_set_event_receiver_req'
     },
-    '392710' => {
+    '391975' => {
       'Header' => 'platform.h',
-      'Line' => '2885',
+      'Line' => '2860',
       'Param' => {
         '0' => {
           'name' => 'msg',
@@ -6304,15 +6304,15 @@ $VAR1 = {
         },
         '2' => {
           'name' => 'resp',
-          'type' => '394092'
+          'type' => '393356'
         }
       },
       'Return' => '117',
       'ShortName' => 'decode_get_event_receiver_resp'
     },
-    '399733' => {
+    '398980' => {
       'Header' => 'platform.h',
-      'Line' => '1944',
+      'Line' => '1919',
       'Param' => {
         '0' => {
           'name' => 'msg',
@@ -6334,9 +6334,9 @@ $VAR1 = {
       'Return' => '117',
       'ShortName' => 'decode_get_sensor_reading_req'
     },
-    '401063' => {
+    '400307' => {
       'Header' => 'platform.h',
-      'Line' => '1970',
+      'Line' => '1945',
       'Param' => {
         '0' => {
           'name' => 'instance_id',
@@ -6394,9 +6394,9 @@ $VAR1 = {
       'Return' => '117',
       'ShortName' => 'encode_get_sensor_reading_resp'
     },
-    '401770' => {
+    '401014' => {
       'Header' => 'platform.h',
-      'Line' => '2852',
+      'Line' => '2827',
       'Param' => {
         '0' => {
           'name' => 'msg',
@@ -6446,9 +6446,9 @@ $VAR1 = {
       'Return' => '117',
       'ShortName' => 'decode_get_sensor_reading_resp'
     },
-    '407123' => {
+    '406346' => {
       'Header' => 'platform.h',
-      'Line' => '2827',
+      'Line' => '2802',
       'Param' => {
         '0' => {
           'name' => 'instance_id',
@@ -6470,9 +6470,9 @@ $VAR1 = {
       'Return' => '117',
       'ShortName' => 'encode_get_sensor_reading_req'
     },
-    '407341' => {
+    '406564' => {
       'Header' => 'platform.h',
-      'Line' => '2809',
+      'Line' => '2784',
       'Param' => {
         '0' => {
           'name' => 'msg',
@@ -6490,9 +6490,9 @@ $VAR1 = {
       'Return' => '117',
       'ShortName' => 'decode_pldm_platform_set_numeric_sensor_enable_resp'
     },
-    '408168' => {
+    '407390' => {
       'Header' => 'platform.h',
-      'Line' => '2793',
+      'Line' => '2768',
       'Param' => {
         '0' => {
           'name' => 'instance_id',
@@ -6500,7 +6500,7 @@ $VAR1 = {
         },
         '1' => {
           'name' => 'req',
-          'type' => '409928'
+          'type' => '409143'
         },
         '2' => {
           'name' => 'msg',
@@ -6514,9 +6514,9 @@ $VAR1 = {
       'Return' => '117',
       'ShortName' => 'encode_pldm_platform_set_numeric_sensor_enable_req'
     },
-    '409933' => {
+    '409148' => {
       'Header' => 'platform.h',
-      'Line' => '2774',
+      'Line' => '2749',
       'Param' => {
         '0' => {
           'name' => 'change_record_data',
@@ -6542,9 +6542,9 @@ $VAR1 = {
       'Return' => '117',
       'ShortName' => 'decode_pldm_pdr_repository_change_record_data'
     },
-    '412733' => {
+    '411940' => {
       'Header' => 'platform.h',
-      'Line' => '2680',
+      'Line' => '2655',
       'Param' => {
         '0' => {
           'name' => 'event_data',
@@ -6556,15 +6556,15 @@ $VAR1 = {
         },
         '2' => {
           'name' => 'poll_event',
-          'type' => '414240'
+          'type' => '413446'
         }
       },
       'Return' => '117',
       'ShortName' => 'decode_pldm_message_poll_event_data'
     },
-    '414245' => {
+    '413451' => {
       'Header' => 'platform.h',
-      'Line' => '2666',
+      'Line' => '2641',
       'Param' => {
         '0' => {
           'name' => 'event_data',
@@ -6590,9 +6590,9 @@ $VAR1 = {
       'Return' => '117',
       'ShortName' => 'decode_pldm_pdr_repository_chg_event_data'
     },
-    '415491' => {
+    '414694' => {
       'Header' => 'platform.h',
-      'Line' => '2728',
+      'Line' => '2703',
       'Param' => {
         '0' => {
           'name' => 'event_data_format',
@@ -6612,11 +6612,11 @@ $VAR1 = {
         },
         '4' => {
           'name' => 'change_entries',
-          'type' => '415798'
+          'type' => '415001'
         },
         '5' => {
           'name' => 'event_data',
-          'type' => '415813'
+          'type' => '415016'
         },
         '6' => {
           'name' => 'actual_change_records_size',
@@ -6640,9 +6640,9 @@ $VAR1 = {
       'Return' => '117',
       'ShortName' => 'encode_pldm_pdr_repository_chg_event_data'
     },
-    '415823' => {
+    '415026' => {
       'Header' => 'platform.h',
-      'Line' => '2644',
+      'Line' => '2619',
       'Param' => {
         '0' => {
           'name' => 'msg',
@@ -6677,9 +6677,9 @@ $VAR1 = {
       'Return' => '117',
       'ShortName' => 'decode_get_numeric_effecter_value_resp'
     },
-    '421261' => {
+    '420451' => {
       'Header' => 'platform.h',
-      'Line' => '1901',
+      'Line' => '1876',
       'Param' => {
         '0' => {
           'name' => 'msg',
@@ -6697,9 +6697,9 @@ $VAR1 = {
       'Return' => '117',
       'ShortName' => 'decode_get_numeric_effecter_value_req'
     },
-    '422230' => {
+    '421419' => {
       'Header' => 'platform.h',
-      'Line' => '1925',
+      'Line' => '1900',
       'Param' => {
         '0' => {
           'name' => 'instance_id',
@@ -6743,9 +6743,9 @@ $VAR1 = {
       'Return' => '117',
       'ShortName' => 'encode_get_numeric_effecter_value_resp'
     },
-    '423244' => {
+    '422433' => {
       'Header' => 'platform.h',
-      'Line' => '2623',
+      'Line' => '2598',
       'Param' => {
         '0' => {
           'name' => 'instance_id',
@@ -6763,9 +6763,9 @@ $VAR1 = {
       'Return' => '117',
       'ShortName' => 'encode_get_numeric_effecter_value_req'
     },
-    '423442' => {
+    '422631' => {
       'Header' => 'platform.h',
-      'Line' => '2608',
+      'Line' => '2583',
       'Param' => {
         '0' => {
           'name' => 'pdr_data',
@@ -6777,15 +6777,15 @@ $VAR1 = {
         },
         '2' => {
           'name' => 'pdr_value',
-          'type' => '470497'
+          'type' => '469469'
         }
       },
       'Return' => '117',
       'ShortName' => 'decode_numeric_sensor_pdr_data'
     },
-    '470502' => {
+    '469474' => {
       'Header' => 'platform.h',
-      'Line' => '2596',
+      'Line' => '2571',
       'Param' => {
         '0' => {
           'name' => 'sensor_data',
@@ -6815,9 +6815,9 @@ $VAR1 = {
       'Return' => '117',
       'ShortName' => 'decode_numeric_sensor_data'
     },
-    '473402' => {
+    '472371' => {
       'Header' => 'platform.h',
-      'Line' => '2575',
+      'Line' => '2550',
       'Param' => {
         '0' => {
           'name' => 'sensor_data',
@@ -6843,9 +6843,9 @@ $VAR1 = {
       'Return' => '117',
       'ShortName' => 'decode_state_sensor_data'
     },
-    '474973' => {
+    '473937' => {
       'Header' => 'platform.h',
-      'Line' => '2557',
+      'Line' => '2532',
       'Param' => {
         '0' => {
           'name' => 'sensor_data',
@@ -6867,9 +6867,9 @@ $VAR1 = {
       'Return' => '117',
       'ShortName' => 'decode_sensor_op_data'
     },
-    '476193' => {
+    '475154' => {
       'Header' => 'platform.h',
-      'Line' => '2540',
+      'Line' => '2515',
       'Param' => {
         '0' => {
           'name' => 'event_data',
@@ -6895,9 +6895,9 @@ $VAR1 = {
       'Return' => '117',
       'ShortName' => 'decode_sensor_event_data'
     },
-    '477879' => {
+    '476839' => {
       'Header' => 'platform.h',
-      'Line' => '2519',
+      'Line' => '2494',
       'Param' => {
         '0' => {
           'name' => 'msg',
@@ -6937,9 +6937,9 @@ $VAR1 = {
       'Return' => '117',
       'ShortName' => 'decode_event_message_supported_resp'
     },
-    '480244' => {
+    '479201' => {
       'Header' => 'platform.h',
-      'Line' => '2502',
+      'Line' => '2477',
       'Param' => {
         '0' => {
           'name' => 'instance_id',
@@ -6957,9 +6957,9 @@ $VAR1 = {
       'Return' => '117',
       'ShortName' => 'encode_event_message_supported_req'
     },
-    '480442' => {
+    '479399' => {
       'Header' => 'platform.h',
-      'Line' => '2475',
+      'Line' => '2450',
       'Param' => {
         '0' => {
           'name' => 'msg',
@@ -6981,9 +6981,9 @@ $VAR1 = {
       'Return' => '117',
       'ShortName' => 'decode_event_message_buffer_size_resp'
     },
-    '481687' => {
+    '480643' => {
       'Header' => 'platform.h',
-      'Line' => '2488',
+      'Line' => '2463',
       'Param' => {
         '0' => {
           'name' => 'instance_id',
@@ -7005,9 +7005,9 @@ $VAR1 = {
       'Return' => '117',
       'ShortName' => 'encode_event_message_buffer_size_req'
     },
-    '481885' => {
+    '480841' => {
       'Header' => 'platform.h',
-      'Line' => '2464',
+      'Line' => '2439',
       'Param' => {
         '0' => {
           'name' => 'msg',
@@ -7029,9 +7029,9 @@ $VAR1 = {
       'Return' => '117',
       'ShortName' => 'decode_platform_event_message_resp'
     },
-    '483070' => {
+    '482025' => {
       'Header' => 'platform.h',
-      'Line' => '2404',
+      'Line' => '2379',
       'Param' => {
         '0' => {
           'name' => 'instance_id',
@@ -7074,9 +7074,9 @@ $VAR1 = {
       'Return' => '117',
       'ShortName' => 'encode_platform_event_message_req'
     },
-    '483469' => {
+    '482424' => {
       'Header' => 'platform.h',
-      'Line' => '2384',
+      'Line' => '2359',
       'Param' => {
         '0' => {
           'name' => 'instance_id',
@@ -7136,9 +7136,9 @@ $VAR1 = {
       'Return' => '117',
       'ShortName' => 'encode_poll_for_platform_event_message_resp'
     },
-    '487427' => {
+    '486373' => {
       'Header' => 'platform.h',
-      'Line' => '2362',
+      'Line' => '2337',
       'Param' => {
         '0' => {
           'name' => 'instance_id',
@@ -7160,9 +7160,9 @@ $VAR1 = {
       'Return' => '117',
       'ShortName' => 'encode_platform_event_message_resp'
     },
-    '487645' => {
+    '486591' => {
       'Header' => 'platform.h',
-      'Line' => '2347',
+      'Line' => '2322',
       'Param' => {
         '0' => {
           'name' => 'msg',
@@ -7192,9 +7192,9 @@ $VAR1 = {
       'Return' => '117',
       'ShortName' => 'decode_poll_for_platform_event_message_req'
     },
-    '489662' => {
+    '488607' => {
       'Header' => 'platform.h',
-      'Line' => '2331',
+      'Line' => '2306',
       'Param' => {
         '0' => {
           'name' => 'msg',
@@ -7224,13 +7224,13 @@ $VAR1 = {
       'Return' => '117',
       'ShortName' => 'decode_platform_event_message_req'
     },
-    '491259' => {
+    '490199' => {
       'Header' => 'platform.h',
-      'Line' => '2752',
+      'Line' => '2727',
       'Param' => {
         '0' => {
           'name' => 'event_data',
-          'type' => '491445'
+          'type' => '490385'
         },
         '1' => {
           'name' => 'event_data_size',
@@ -7242,7 +7242,7 @@ $VAR1 = {
         },
         '3' => {
           'name' => 'sensor_event_class',
-          'type' => '277364'
+          'type' => '277175'
         },
         '4' => {
           'name' => 'sensor_offset',
@@ -7260,7 +7260,7 @@ $VAR1 = {
         '7' => {
           'name' => 'actual_event_data_size',
           'offset' => '8',
-          'type' => '284400'
+          'type' => '283994'
         }
       },
       'Reg' => {
@@ -7273,9 +7273,9 @@ $VAR1 = {
       'Return' => '117',
       'ShortName' => 'encode_sensor_event_data'
     },
-    '491460' => {
+    '490400' => {
       'Header' => 'platform.h',
-      'Line' => '1866',
+      'Line' => '1841',
       'Param' => {
         '0' => {
           'name' => 'msg',
@@ -7301,9 +7301,9 @@ $VAR1 = {
       'Return' => '117',
       'ShortName' => 'decode_get_state_sensor_readings_req'
     },
-    '493141' => {
+    '492076' => {
       'Header' => 'platform.h',
-      'Line' => '2251',
+      'Line' => '2226',
       'Param' => {
         '0' => {
           'name' => 'msg',
@@ -7323,15 +7323,15 @@ $VAR1 = {
         },
         '4' => {
           'name' => 'field',
-          'type' => '495763'
+          'type' => '494689'
         }
       },
       'Return' => '117',
       'ShortName' => 'decode_get_state_sensor_readings_resp'
     },
-    '495768' => {
+    '494694' => {
       'Header' => 'platform.h',
-      'Line' => '2231',
+      'Line' => '2206',
       'Param' => {
         '0' => {
           'name' => 'instance_id',
@@ -7360,9 +7360,9 @@ $VAR1 = {
       'Return' => '117',
       'ShortName' => 'encode_get_state_sensor_readings_req'
     },
-    '496006' => {
+    '494932' => {
       'Header' => 'platform.h',
-      'Line' => '1886',
+      'Line' => '1861',
       'Param' => {
         '0' => {
           'name' => 'instance_id',
@@ -7378,7 +7378,7 @@ $VAR1 = {
         },
         '3' => {
           'name' => 'field',
-          'type' => '495763'
+          'type' => '494689'
         },
         '4' => {
           'name' => 'msg',
@@ -7388,9 +7388,9 @@ $VAR1 = {
       'Return' => '117',
       'ShortName' => 'encode_get_state_sensor_readings_resp'
     },
-    '496311' => {
+    '495237' => {
       'Header' => 'platform.h',
-      'Line' => '2212',
+      'Line' => '2187',
       'Param' => {
         '0' => {
           'name' => 'msg',
@@ -7413,9 +7413,9 @@ $VAR1 = {
       'Return' => '117',
       'ShortName' => 'decode_set_numeric_effecter_value_resp'
     },
-    '496388' => {
+    '495314' => {
       'Header' => 'platform.h',
-      'Line' => '2199',
+      'Line' => '2174',
       'Param' => {
         '0' => {
           'name' => 'instance_id',
@@ -7449,9 +7449,9 @@ $VAR1 = {
       'Return' => '117',
       'ShortName' => 'encode_set_numeric_effecter_value_req'
     },
-    '497018' => {
+    '495944' => {
       'Header' => 'platform.h',
-      'Line' => '1757',
+      'Line' => '1732',
       'Param' => {
         '0' => {
           'name' => 'instance_id',
@@ -7473,9 +7473,9 @@ $VAR1 = {
       'Return' => '117',
       'ShortName' => 'encode_set_numeric_effecter_value_resp'
     },
-    '497211' => {
+    '496137' => {
       'Header' => 'platform.h',
-      'Line' => '1741',
+      'Line' => '1716',
       'Param' => {
         '0' => {
           'name' => 'msg',
@@ -7501,9 +7501,9 @@ $VAR1 = {
       'Return' => '117',
       'ShortName' => 'decode_set_numeric_effecter_value_req'
     },
-    '502978' => {
+    '501896' => {
       'Header' => 'platform.h',
-      'Line' => '2110',
+      'Line' => '2085',
       'Param' => {
         '0' => {
           'name' => 'msg',
@@ -7556,9 +7556,9 @@ $VAR1 = {
       'Return' => '117',
       'ShortName' => 'decode_get_pdr_resp'
     },
-    '506348' => {
+    '505259' => {
       'Header' => 'platform.h',
-      'Line' => '2079',
+      'Line' => '2054',
       'Param' => {
         '0' => {
           'name' => 'instance_id',
@@ -7601,9 +7601,9 @@ $VAR1 = {
       'Return' => '117',
       'ShortName' => 'encode_get_pdr_req'
     },
-    '509770' => {
+    '508674' => {
       'Header' => 'platform.h',
-      'Line' => '2041',
+      'Line' => '2016',
       'Param' => {
         '0' => {
           'name' => 'msg',
@@ -7656,9 +7656,9 @@ $VAR1 = {
       'Return' => '117',
       'ShortName' => 'decode_get_pdr_repository_info_resp'
     },
-    '513537' => {
+    '512434' => {
       'Header' => 'platform.h',
-      'Line' => '2017',
+      'Line' => '1992',
       'Param' => {
         '0' => {
           'name' => 'instance_id',
@@ -7711,9 +7711,9 @@ $VAR1 = {
       'Return' => '117',
       'ShortName' => 'encode_get_pdr_repository_info_resp'
     },
-    '514165' => {
+    '513057' => {
       'Header' => 'platform.h',
-      'Line' => '1824',
+      'Line' => '1799',
       'Param' => {
         '0' => {
           'name' => 'instance_id',
@@ -7761,9 +7761,9 @@ $VAR1 = {
       'Return' => '117',
       'ShortName' => 'encode_get_pdr_resp'
     },
-    '514614' => {
+    '513490' => {
       'Header' => 'platform.h',
-      'Line' => '1845',
+      'Line' => '1820',
       'Param' => {
         '0' => {
           'name' => 'msg',
@@ -7798,9 +7798,9 @@ $VAR1 = {
       'Return' => '117',
       'ShortName' => 'decode_get_pdr_req'
     },
-    '517249' => {
+    '516109' => {
       'Header' => 'platform.h',
-      'Line' => '1796',
+      'Line' => '1771',
       'Param' => {
         '0' => {
           'name' => 'msg',
@@ -7820,15 +7820,15 @@ $VAR1 = {
         },
         '4' => {
           'name' => 'field',
-          'type' => '519313'
+          'type' => '518168'
         }
       },
       'Return' => '117',
       'ShortName' => 'decode_set_state_effecter_states_req'
     },
-    '519318' => {
+    '518173' => {
       'Header' => 'platform.h',
-      'Line' => '2178',
+      'Line' => '2153',
       'Param' => {
         '0' => {
           'name' => 'msg',
@@ -7851,9 +7851,9 @@ $VAR1 = {
       'Return' => '117',
       'ShortName' => 'decode_set_state_effecter_states_resp'
     },
-    '519393' => {
+    '518247' => {
       'Header' => 'platform.h',
-      'Line' => '2159',
+      'Line' => '2134',
       'Param' => {
         '0' => {
           'name' => 'instance_id',
@@ -7869,7 +7869,7 @@ $VAR1 = {
         },
         '3' => {
           'name' => 'field',
-          'type' => '519313'
+          'type' => '518168'
         },
         '4' => {
           'name' => 'msg',
@@ -7879,9 +7879,9 @@ $VAR1 = {
       'Return' => '117',
       'ShortName' => 'encode_set_state_effecter_states_req'
     },
-    '519688' => {
+    '518542' => {
       'Header' => 'platform.h',
-      'Line' => '1774',
+      'Line' => '1749',
       'Param' => {
         '0' => {
           'name' => 'instance_id',
@@ -7899,48 +7899,13 @@ $VAR1 = {
       'Return' => '117',
       'ShortName' => 'encode_set_state_effecter_states_resp'
     },
-    '519855' => {
-      'Header' => 'platform.h',
-      'Line' => '754',
-      'Param' => {
-        '0' => {
-          'name' => 'sensor',
-          'type' => '520245'
-        },
-        '1' => {
-          'name' => 'allocation_size',
-          'type' => '90298'
-        },
-        '2' => {
-          'name' => 'possible_states',
-          'type' => '520255'
-        },
-        '3' => {
-          'name' => 'possible_states_size',
-          'type' => '90298'
-        },
-        '4' => {
-          'name' => 'actual_size',
-          'type' => '284400'
-        }
-      },
-      'Reg' => {
-        '0' => 'rdi',
-        '1' => 'rsi',
-        '2' => 'r9',
-        '3' => 'rcx',
-        '4' => 'r8'
-      },
-      'Return' => '117',
-      'ShortName' => 'encode_state_sensor_pdr'
-    },
-    '524936' => {
+    '523380' => {
       'Header' => 'instance-id.h',
       'Line' => '84',
       'Param' => {
         '0' => {
           'name' => 'ctx',
-          'type' => '525116'
+          'type' => '523560'
         },
         '1' => {
           'name' => 'tid',
@@ -7954,13 +7919,13 @@ $VAR1 = {
       'Return' => '117',
       'ShortName' => 'pldm_instance_id_free'
     },
-    '525121' => {
+    '523565' => {
       'Header' => 'instance-id.h',
       'Line' => '67',
       'Param' => {
         '0' => {
           'name' => 'ctx',
-          'type' => '525116'
+          'type' => '523560'
         },
         '1' => {
           'name' => 'tid',
@@ -7968,19 +7933,19 @@ $VAR1 = {
         },
         '2' => {
           'name' => 'iid',
-          'type' => '525505'
+          'type' => '523949'
         }
       },
       'Return' => '117',
       'ShortName' => 'pldm_instance_id_alloc'
     },
-    '525510' => {
+    '523954' => {
       'Header' => 'instance-id.h',
       'Line' => '50',
       'Param' => {
         '0' => {
           'name' => 'ctx',
-          'type' => '525116'
+          'type' => '523560'
         }
       },
       'Reg' => {
@@ -7989,25 +7954,25 @@ $VAR1 = {
       'Return' => '117',
       'ShortName' => 'pldm_instance_db_destroy'
     },
-    '525595' => {
+    '524039' => {
       'Header' => 'instance-id.h',
       'Line' => '40',
       'Param' => {
         '0' => {
           'name' => 'ctx',
-          'type' => '525681'
+          'type' => '524125'
         }
       },
       'Return' => '117',
       'ShortName' => 'pldm_instance_db_init_default'
     },
-    '525686' => {
+    '524130' => {
       'Header' => 'instance-id.h',
       'Line' => '27',
       'Param' => {
         '0' => {
           'name' => 'ctx',
-          'type' => '525681'
+          'type' => '524125'
         },
         '1' => {
           'name' => 'dbpath',
@@ -8017,17 +7982,17 @@ $VAR1 = {
       'Return' => '117',
       'ShortName' => 'pldm_instance_db_init'
     },
-    '530425' => {
+    '528869' => {
       'Header' => 'af-mctp.h',
       'Line' => '60',
       'Param' => {
         '0' => {
           'name' => 'transport',
-          'type' => '530581'
+          'type' => '529025'
         },
         '1' => {
           'name' => 'smctp',
-          'type' => '530586'
+          'type' => '529030'
         },
         '2' => {
           'name' => 'len',
@@ -8040,13 +8005,13 @@ $VAR1 = {
       'Return' => '117',
       'ShortName' => 'pldm_transport_af_mctp_bind'
     },
-    '530591' => {
+    '529035' => {
       'Header' => 'af-mctp.h',
       'Line' => '18',
       'Param' => {
         '0' => {
           'name' => 'ctx',
-          'type' => '530581'
+          'type' => '529025'
         }
       },
       'Reg' => {
@@ -8055,25 +8020,25 @@ $VAR1 = {
       'Return' => '1',
       'ShortName' => 'pldm_transport_af_mctp_destroy'
     },
-    '530675' => {
+    '529119' => {
       'Header' => 'af-mctp.h',
       'Line' => '15',
       'Param' => {
         '0' => {
           'name' => 'ctx',
-          'type' => '530903'
+          'type' => '529347'
         }
       },
       'Return' => '117',
       'ShortName' => 'pldm_transport_af_mctp_init'
     },
-    '532125' => {
+    '530569' => {
       'Header' => 'af-mctp.h',
       'Line' => '43',
       'Param' => {
         '0' => {
           'name' => 'ctx',
-          'type' => '530581'
+          'type' => '529025'
         },
         '1' => {
           'name' => 'tid',
@@ -8086,13 +8051,13 @@ $VAR1 = {
       'Return' => '117',
       'ShortName' => 'pldm_transport_af_mctp_unmap_tid_fqe'
     },
-    '532192' => {
+    '530636' => {
       'Header' => 'af-mctp.h',
       'Line' => '38',
       'Param' => {
         '0' => {
           'name' => 'ctx',
-          'type' => '530581'
+          'type' => '529025'
         },
         '1' => {
           'name' => 'tid',
@@ -8104,7 +8069,7 @@ $VAR1 = {
         },
         '3' => {
           'name' => 'eid',
-          'type' => '528672'
+          'type' => '527116'
         }
       },
       'Reg' => {
@@ -8115,13 +8080,13 @@ $VAR1 = {
       'Return' => '117',
       'ShortName' => 'pldm_transport_af_mctp_map_tid_fqe'
     },
-    '532285' => {
+    '530729' => {
       'Header' => 'af-mctp.h',
       'Line' => '34',
       'Param' => {
         '0' => {
           'name' => 'ctx',
-          'type' => '530581'
+          'type' => '529025'
         },
         '1' => {
           'name' => 'tid',
@@ -8129,7 +8094,7 @@ $VAR1 = {
         },
         '2' => {
           'name' => 'eid',
-          'type' => '528672'
+          'type' => '527116'
         }
       },
       'Reg' => {
@@ -8139,13 +8104,13 @@ $VAR1 = {
       'Return' => '117',
       'ShortName' => 'pldm_transport_af_mctp_unmap_tid'
     },
-    '532365' => {
+    '530809' => {
       'Header' => 'af-mctp.h',
       'Line' => '30',
       'Param' => {
         '0' => {
           'name' => 'ctx',
-          'type' => '530581'
+          'type' => '529025'
         },
         '1' => {
           'name' => 'tid',
@@ -8153,7 +8118,7 @@ $VAR1 = {
         },
         '2' => {
           'name' => 'eid',
-          'type' => '528672'
+          'type' => '527116'
         }
       },
       'Reg' => {
@@ -8163,17 +8128,17 @@ $VAR1 = {
       'Return' => '117',
       'ShortName' => 'pldm_transport_af_mctp_map_tid'
     },
-    '532877' => {
+    '531321' => {
       'Header' => 'af-mctp.h',
       'Line' => '26',
       'Param' => {
         '0' => {
           'name' => 't',
-          'type' => '528912'
+          'type' => '527356'
         },
         '1' => {
           'name' => 'pollfd',
-          'type' => '528998'
+          'type' => '527442'
         }
       },
       'Reg' => {
@@ -8183,28 +8148,28 @@ $VAR1 = {
       'Return' => '117',
       'ShortName' => 'pldm_transport_af_mctp_init_pollfd'
     },
-    '532955' => {
+    '531399' => {
       'Header' => 'af-mctp.h',
       'Line' => '22',
       'Param' => {
         '0' => {
           'name' => 'ctx',
-          'type' => '530581'
+          'type' => '529025'
         }
       },
       'Reg' => {
         '0' => 'rdi'
       },
-      'Return' => '528912',
+      'Return' => '527356',
       'ShortName' => 'pldm_transport_af_mctp_core'
     },
-    '535044' => {
+    '533488' => {
       'Header' => 'mctp-demux.h',
       'Line' => '17',
       'Param' => {
         '0' => {
           'name' => 'ctx',
-          'type' => '535129'
+          'type' => '533573'
         }
       },
       'Reg' => {
@@ -8213,25 +8178,25 @@ $VAR1 = {
       'Return' => '1',
       'ShortName' => 'pldm_transport_mctp_demux_destroy'
     },
-    '535134' => {
+    '533578' => {
       'Header' => 'mctp-demux.h',
       'Line' => '14',
       'Param' => {
         '0' => {
           'name' => 'ctx',
-          'type' => '535337'
+          'type' => '533781'
         }
       },
       'Return' => '117',
       'ShortName' => 'pldm_transport_mctp_demux_init'
     },
-    '536417' => {
+    '534861' => {
       'Header' => 'mctp-demux.h',
       'Line' => '33',
       'Param' => {
         '0' => {
           'name' => 'ctx',
-          'type' => '535129'
+          'type' => '533573'
         },
         '1' => {
           'name' => 'tid',
@@ -8239,7 +8204,7 @@ $VAR1 = {
         },
         '2' => {
           'name' => 'eid',
-          'type' => '528672'
+          'type' => '527116'
         }
       },
       'Reg' => {
@@ -8250,13 +8215,13 @@ $VAR1 = {
       'Return' => '117',
       'ShortName' => 'pldm_transport_mctp_demux_unmap_tid'
     },
-    '536490' => {
+    '534934' => {
       'Header' => 'mctp-demux.h',
       'Line' => '29',
       'Param' => {
         '0' => {
           'name' => 'ctx',
-          'type' => '535129'
+          'type' => '533573'
         },
         '1' => {
           'name' => 'tid',
@@ -8264,7 +8229,7 @@ $VAR1 = {
         },
         '2' => {
           'name' => 'eid',
-          'type' => '528672'
+          'type' => '527116'
         }
       },
       'Reg' => {
@@ -8275,17 +8240,17 @@ $VAR1 = {
       'Return' => '117',
       'ShortName' => 'pldm_transport_mctp_demux_map_tid'
     },
-    '536731' => {
+    '535175' => {
       'Header' => 'mctp-demux.h',
       'Line' => '25',
       'Param' => {
         '0' => {
           'name' => 't',
-          'type' => '528912'
+          'type' => '527356'
         },
         '1' => {
           'name' => 'pollfd',
-          'type' => '528998'
+          'type' => '527442'
         }
       },
       'Reg' => {
@@ -8295,28 +8260,28 @@ $VAR1 = {
       'Return' => '117',
       'ShortName' => 'pldm_transport_mctp_demux_init_pollfd'
     },
-    '537124' => {
+    '535568' => {
       'Header' => 'mctp-demux.h',
       'Line' => '21',
       'Param' => {
         '0' => {
           'name' => 'ctx',
-          'type' => '535129'
+          'type' => '533573'
         }
       },
       'Reg' => {
         '0' => 'rdi'
       },
-      'Return' => '528912',
+      'Return' => '527356',
       'ShortName' => 'pldm_transport_mctp_demux_core'
     },
-    '541279' => {
+    '539723' => {
       'Header' => 'transport.h',
       'Line' => '117',
       'Param' => {
         '0' => {
           'name' => 'transport',
-          'type' => '528912'
+          'type' => '527356'
         },
         '1' => {
           'name' => 'tid',
@@ -8342,20 +8307,20 @@ $VAR1 = {
       'Reg' => {
         '2' => 'r14'
       },
-      'Return' => '528786',
+      'Return' => '527230',
       'ShortName' => 'pldm_transport_send_recv_msg'
     },
-    '542327' => {
+    '540771' => {
       'Header' => 'transport.h',
       'Line' => '80',
       'Param' => {
         '0' => {
           'name' => 'transport',
-          'type' => '528912'
+          'type' => '527356'
         },
         '1' => {
           'name' => 'tid',
-          'type' => '528917'
+          'type' => '527361'
         },
         '2' => {
           'name' => 'pldm_msg',
@@ -8369,16 +8334,16 @@ $VAR1 = {
       'Reg' => {
         '2' => 'r14'
       },
-      'Return' => '528786',
+      'Return' => '527230',
       'ShortName' => 'pldm_transport_recv_msg'
     },
-    '542508' => {
+    '540952' => {
       'Header' => 'transport.h',
       'Line' => '52',
       'Param' => {
         '0' => {
           'name' => 'transport',
-          'type' => '528912'
+          'type' => '527356'
         },
         '1' => {
           'name' => 'tid',
@@ -8399,16 +8364,16 @@ $VAR1 = {
         '2' => 'rdx',
         '3' => 'rcx'
       },
-      'Return' => '528786',
+      'Return' => '527230',
       'ShortName' => 'pldm_transport_send_msg'
     },
-    '542656' => {
+    '541100' => {
       'Header' => 'transport.h',
       'Line' => '30',
       'Param' => {
         '0' => {
           'name' => 'transport',
-          'type' => '528912'
+          'type' => '527356'
         },
         '1' => {
           'name' => 'timeout',
@@ -8418,7 +8383,7 @@ $VAR1 = {
       'Return' => '117',
       'ShortName' => 'pldm_transport_poll'
     },
-    '545129' => {
+    '543573' => {
       'Header' => 'file_io.h',
       'Line' => '912',
       'Param' => {
@@ -8438,7 +8403,7 @@ $VAR1 = {
       'Return' => '117',
       'ShortName' => 'encode_new_file_with_metadata_resp'
     },
-    '545329' => {
+    '543773' => {
       'Header' => 'file_io.h',
       'Line' => '898',
       'Param' => {
@@ -8492,7 +8457,7 @@ $VAR1 = {
       'Return' => '117',
       'ShortName' => 'decode_new_file_with_metadata_req'
     },
-    '545561' => {
+    '544005' => {
       'Header' => 'file_io.h',
       'Line' => '881',
       'Param' => {
@@ -8517,7 +8482,7 @@ $VAR1 = {
       'Return' => '117',
       'ShortName' => 'decode_new_file_with_metadata_resp'
     },
-    '545667' => {
+    '544111' => {
       'Header' => 'file_io.h',
       'Line' => '866',
       'Param' => {
@@ -8567,7 +8532,7 @@ $VAR1 = {
       'Return' => '117',
       'ShortName' => 'encode_new_file_with_metadata_req'
     },
-    '545969' => {
+    '544413' => {
       'Header' => 'file_io.h',
       'Line' => '824',
       'Param' => {
@@ -8587,7 +8552,7 @@ $VAR1 = {
       'Return' => '117',
       'ShortName' => 'encode_file_ack_with_meta_data_resp'
     },
-    '546164' => {
+    '544608' => {
       'Header' => 'file_io.h',
       'Line' => '811',
       'Param' => {
@@ -8641,7 +8606,7 @@ $VAR1 = {
       'Return' => '117',
       'ShortName' => 'decode_file_ack_with_meta_data_req'
     },
-    '546376' => {
+    '544820' => {
       'Header' => 'file_io.h',
       'Line' => '794',
       'Param' => {
@@ -8666,7 +8631,7 @@ $VAR1 = {
       'Return' => '117',
       'ShortName' => 'decode_file_ack_with_meta_data_resp'
     },
-    '546477' => {
+    '544921' => {
       'Header' => 'file_io.h',
       'Line' => '781',
       'Param' => {
@@ -8716,7 +8681,7 @@ $VAR1 = {
       'Return' => '117',
       'ShortName' => 'encode_file_ack_with_meta_data_req'
     },
-    '546779' => {
+    '545223' => {
       'Header' => 'file_io.h',
       'Line' => '741',
       'Param' => {
@@ -8741,7 +8706,7 @@ $VAR1 = {
       'Return' => '117',
       'ShortName' => 'decode_file_ack_resp'
     },
-    '546880' => {
+    '545324' => {
       'Header' => 'file_io.h',
       'Line' => '730',
       'Param' => {
@@ -8769,7 +8734,7 @@ $VAR1 = {
       'Return' => '117',
       'ShortName' => 'encode_file_ack_req'
     },
-    '547115' => {
+    '545559' => {
       'Header' => 'file_io.h',
       'Line' => '718',
       'Param' => {
@@ -8789,7 +8754,7 @@ $VAR1 = {
       'Return' => '117',
       'ShortName' => 'encode_file_ack_resp'
     },
-    '547310' => {
+    '545754' => {
       'Header' => 'file_io.h',
       'Line' => '706',
       'Param' => {
@@ -8823,7 +8788,7 @@ $VAR1 = {
       'Return' => '117',
       'ShortName' => 'decode_file_ack_req'
     },
-    '547457' => {
+    '545901' => {
       'Header' => 'file_io.h',
       'Line' => '675',
       'Param' => {
@@ -8853,7 +8818,7 @@ $VAR1 = {
       'Return' => '117',
       'ShortName' => 'decode_rw_file_by_type_resp'
     },
-    '547572' => {
+    '546016' => {
       'Header' => 'file_io.h',
       'Line' => '661',
       'Param' => {
@@ -8893,7 +8858,7 @@ $VAR1 = {
       'Return' => '117',
       'ShortName' => 'encode_rw_file_by_type_req'
     },
-    '547842' => {
+    '546286' => {
       'Header' => 'file_io.h',
       'Line' => '644',
       'Param' => {
@@ -8921,7 +8886,7 @@ $VAR1 = {
       'Return' => '117',
       'ShortName' => 'encode_rw_file_by_type_resp'
     },
-    '548077' => {
+    '546521' => {
       'Header' => 'file_io.h',
       'Line' => '626',
       'Param' => {
@@ -8960,7 +8925,7 @@ $VAR1 = {
       'Return' => '117',
       'ShortName' => 'decode_rw_file_by_type_req'
     },
-    '548244' => {
+    '546688' => {
       'Header' => 'file_io.h',
       'Line' => '590',
       'Param' => {
@@ -8985,7 +8950,7 @@ $VAR1 = {
       'Return' => '117',
       'ShortName' => 'decode_new_file_resp'
     },
-    '548345' => {
+    '546789' => {
       'Header' => 'file_io.h',
       'Line' => '579',
       'Param' => {
@@ -9013,7 +8978,7 @@ $VAR1 = {
       'Return' => '117',
       'ShortName' => 'encode_new_file_req'
     },
-    '548580' => {
+    '547024' => {
       'Header' => 'file_io.h',
       'Line' => '567',
       'Param' => {
@@ -9033,7 +8998,7 @@ $VAR1 = {
       'Return' => '117',
       'ShortName' => 'encode_new_file_resp'
     },
-    '548775' => {
+    '547219' => {
       'Header' => 'file_io.h',
       'Line' => '555',
       'Param' => {
@@ -9067,7 +9032,7 @@ $VAR1 = {
       'Return' => '117',
       'ShortName' => 'decode_new_file_req'
     },
-    '548922' => {
+    '547366' => {
       'Header' => 'file_io.h',
       'Line' => '523',
       'Param' => {
@@ -9097,7 +9062,7 @@ $VAR1 = {
       'Return' => '117',
       'ShortName' => 'decode_rw_file_by_type_memory_resp'
     },
-    '549037' => {
+    '547481' => {
       'Header' => 'file_io.h',
       'Line' => '509',
       'Param' => {
@@ -9142,7 +9107,7 @@ $VAR1 = {
       'Return' => '117',
       'ShortName' => 'encode_rw_file_by_type_memory_req'
     },
-    '549322' => {
+    '547766' => {
       'Header' => 'file_io.h',
       'Line' => '491',
       'Param' => {
@@ -9170,7 +9135,7 @@ $VAR1 = {
       'Return' => '117',
       'ShortName' => 'encode_rw_file_by_type_memory_resp'
     },
-    '549557' => {
+    '548001' => {
       'Header' => 'file_io.h',
       'Line' => '473',
       'Param' => {
@@ -9214,7 +9179,7 @@ $VAR1 = {
       'Return' => '117',
       'ShortName' => 'decode_rw_file_by_type_memory_req'
     },
-    '549739' => {
+    '548183' => {
       'Header' => 'file_io.h',
       'Line' => '435',
       'Param' => {
@@ -9238,7 +9203,7 @@ $VAR1 = {
       'Return' => '117',
       'ShortName' => 'encode_write_file_resp'
     },
-    '549954' => {
+    '548398' => {
       'Header' => 'file_io.h',
       'Line' => '422',
       'Param' => {
@@ -9268,7 +9233,7 @@ $VAR1 = {
       'Return' => '117',
       'ShortName' => 'decode_write_file_resp'
     },
-    '550069' => {
+    '548513' => {
       'Header' => 'file_io.h',
       'Line' => '410',
       'Param' => {
@@ -9296,7 +9261,7 @@ $VAR1 = {
       'Return' => '117',
       'ShortName' => 'encode_write_file_req'
     },
-    '550304' => {
+    '548748' => {
       'Header' => 'file_io.h',
       'Line' => '391',
       'Param' => {
@@ -9334,7 +9299,7 @@ $VAR1 = {
       'Return' => '117',
       'ShortName' => 'decode_write_file_req'
     },
-    '550464' => {
+    '548908' => {
       'Header' => 'file_io.h',
       'Line' => '377',
       'Param' => {
@@ -9358,7 +9323,7 @@ $VAR1 = {
       'Return' => '117',
       'ShortName' => 'encode_read_file_resp'
     },
-    '550679' => {
+    '549123' => {
       'Header' => 'file_io.h',
       'Line' => '359',
       'Param' => {
@@ -9392,7 +9357,7 @@ $VAR1 = {
       'Return' => '117',
       'ShortName' => 'decode_read_file_resp'
     },
-    '550820' => {
+    '549264' => {
       'Header' => 'file_io.h',
       'Line' => '344',
       'Param' => {
@@ -9420,7 +9385,7 @@ $VAR1 = {
       'Return' => '117',
       'ShortName' => 'encode_read_file_req'
     },
-    '551055' => {
+    '549499' => {
       'Header' => 'file_io.h',
       'Line' => '330',
       'Param' => {
@@ -9454,7 +9419,7 @@ $VAR1 = {
       'Return' => '117',
       'ShortName' => 'decode_read_file_req'
     },
-    '551196' => {
+    '549640' => {
       'Header' => 'file_io.h',
       'Line' => '274',
       'Param' => {
@@ -9498,7 +9463,7 @@ $VAR1 = {
       'Return' => '117',
       'ShortName' => 'decode_get_file_table_resp'
     },
-    '551370' => {
+    '549814' => {
       'Header' => 'file_io.h',
       'Line' => '258',
       'Param' => {
@@ -9526,7 +9491,7 @@ $VAR1 = {
       'Return' => '117',
       'ShortName' => 'encode_get_file_table_req'
     },
-    '551597' => {
+    '550041' => {
       'Header' => 'file_io.h',
       'Line' => '244',
       'Param' => {
@@ -9567,7 +9532,7 @@ $VAR1 = {
       'Return' => '117',
       'ShortName' => 'encode_get_file_table_resp'
     },
-    '551967' => {
+    '550411' => {
       'Header' => 'file_io.h',
       'Line' => '227',
       'Param' => {
@@ -9601,7 +9566,7 @@ $VAR1 = {
       'Return' => '117',
       'ShortName' => 'decode_get_file_table_req'
     },
-    '552107' => {
+    '550551' => {
       'Header' => 'file_io.h',
       'Line' => '183',
       'Param' => {
@@ -9631,7 +9596,7 @@ $VAR1 = {
       'Return' => '117',
       'ShortName' => 'decode_rw_file_memory_resp'
     },
-    '552216' => {
+    '550660' => {
       'Header' => 'file_io.h',
       'Line' => '169',
       'Param' => {
@@ -9671,7 +9636,7 @@ $VAR1 = {
       'Return' => '117',
       'ShortName' => 'encode_rw_file_memory_req'
     },
-    '552475' => {
+    '550919' => {
       'Header' => 'file_io.h',
       'Line' => '152',
       'Param' => {
@@ -9699,7 +9664,7 @@ $VAR1 = {
       'Return' => '117',
       'ShortName' => 'encode_rw_file_memory_resp'
     },
-    '552701' => {
+    '551145' => {
       'Header' => 'file_io.h',
       'Line' => '136',
       'Param' => {
@@ -9738,7 +9703,7 @@ $VAR1 = {
       'Return' => '117',
       'ShortName' => 'decode_rw_file_memory_req'
     },
-    '553857' => {
+    '552301' => {
       'Header' => 'host.h',
       'Line' => '100',
       'Param' => {
@@ -9773,7 +9738,7 @@ $VAR1 = {
       'Return' => '117',
       'ShortName' => 'encode_get_alert_status_resp'
     },
-    '554106' => {
+    '552550' => {
       'Header' => 'host.h',
       'Line' => '85',
       'Param' => {
@@ -9798,7 +9763,7 @@ $VAR1 = {
       'Return' => '117',
       'ShortName' => 'decode_get_alert_status_req'
     },
-    '554189' => {
+    '552633' => {
       'Header' => 'host.h',
       'Line' => '69',
       'Param' => {
@@ -9832,7 +9797,7 @@ $VAR1 = {
       'Return' => '117',
       'ShortName' => 'decode_get_alert_status_resp'
     },
-    '554334' => {
+    '552778' => {
       'Header' => 'host.h',
       'Line' => '51',
       'Param' => {
@@ -9856,7 +9821,7 @@ $VAR1 = {
       'Return' => '117',
       'ShortName' => 'encode_get_alert_status_req'
     },
-    '555648' => {
+    '554092' => {
       'Header' => 'platform.h',
       'Line' => '46',
       'Param' => {
@@ -9896,7 +9861,7 @@ $VAR1 = {
       'Return' => '117',
       'ShortName' => 'encode_bios_attribute_update_event_req'
     },
-    '557632' => {
+    '556076' => {
       'Header' => 'file_io.h',
       'Line' => '160',
       'Param' => {
@@ -9906,7 +9871,7 @@ $VAR1 = {
         },
         '1' => {
           'name' => 'resp',
-          'type' => '561313'
+          'type' => '559757'
         },
         '2' => {
           'name' => 'resp_len',
@@ -9927,13 +9892,13 @@ $VAR1 = {
       'Return' => '117',
       'ShortName' => 'encode_oem_meta_file_io_read_resp'
     },
-    '561328' => {
+    '559772' => {
       'Header' => 'file_io.h',
       'Line' => '147',
       'Param' => {
         '0' => {
           'name' => 'resp',
-          'type' => '561313'
+          'type' => '559757'
         }
       },
       'Reg' => {
@@ -9942,7 +9907,7 @@ $VAR1 = {
       'Return' => '845',
       'ShortName' => 'pldm_oem_meta_file_io_read_resp_data'
     },
-    '561376' => {
+    '559820' => {
       'Header' => 'file_io.h',
       'Line' => '137',
       'Param' => {
@@ -9956,13 +9921,13 @@ $VAR1 = {
         },
         '2' => {
           'name' => 'req',
-          'type' => '563440'
+          'type' => '561884'
         }
       },
       'Return' => '117',
       'ShortName' => 'decode_oem_meta_file_io_read_req'
     },
-    '563450' => {
+    '561894' => {
       'Header' => 'file_io.h',
       'Line' => '126',
       'Param' => {
@@ -9997,7 +9962,7 @@ $VAR1 = {
       'Return' => '117',
       'ShortName' => 'decode_oem_meta_file_io_req'
     },
-    '563886' => {
+    '562330' => {
       'Header' => 'file_io.h',
       'Line' => '113',
       'Param' => {
@@ -10011,7 +9976,7 @@ $VAR1 = {
         },
         '2' => {
           'name' => 'req',
-          'type' => '563881'
+          'type' => '562325'
         },
         '3' => {
           'name' => 'req_length',
@@ -10021,13 +9986,13 @@ $VAR1 = {
       'Return' => '117',
       'ShortName' => 'decode_oem_meta_file_io_write_req'
     },
-    '565423' => {
+    '563867' => {
       'Header' => 'file_io.h',
       'Line' => '102',
       'Param' => {
         '0' => {
           'name' => 'req',
-          'type' => '563881'
+          'type' => '562325'
         }
       },
       'Reg' => {
@@ -10267,7 +10232,6 @@ $VAR1 = {
       'encode_set_state_effecter_states_req' => 1,
       'encode_set_state_effecter_states_resp' => 1,
       'encode_set_tid_req' => 1,
-      'encode_state_sensor_pdr' => 1,
       'encode_transfer_complete_resp' => 1,
       'encode_update_component_req' => 1,
       'encode_verify_complete_resp' => 1,
@@ -13426,99 +13390,6 @@ $VAR1 = {
       'Source' => 'pdr.c',
       'Type' => 'Struct'
     },
-    '213621' => {
-      'Header' => 'platform.h',
-      'Line' => '593',
-      'Memb' => {
-        '0' => {
-          'name' => 'record_handle',
-          'offset' => '0',
-          'type' => '174'
-        },
-        '1' => {
-          'name' => 'version',
-          'offset' => '4',
-          'type' => '150'
-        },
-        '2' => {
-          'name' => 'type',
-          'offset' => '5',
-          'type' => '150'
-        },
-        '3' => {
-          'name' => 'record_change_num',
-          'offset' => '6',
-          'type' => '162'
-        },
-        '4' => {
-          'name' => 'length',
-          'offset' => '8',
-          'type' => '162'
-        }
-      },
-      'Name' => 'struct pldm_pdr_hdr',
-      'Size' => '10',
-      'Type' => 'Struct'
-    },
-    '214080' => {
-      'Header' => 'platform.h',
-      'Line' => '668',
-      'Memb' => {
-        '0' => {
-          'name' => 'hdr',
-          'offset' => '0',
-          'type' => '213621'
-        },
-        '1' => {
-          'name' => 'terminus_handle',
-          'offset' => '16',
-          'type' => '162'
-        },
-        '2' => {
-          'name' => 'sensor_id',
-          'offset' => '18',
-          'type' => '162'
-        },
-        '3' => {
-          'name' => 'entity_type',
-          'offset' => '20',
-          'type' => '162'
-        },
-        '4' => {
-          'name' => 'entity_instance',
-          'offset' => '22',
-          'type' => '162'
-        },
-        '5' => {
-          'name' => 'container_id',
-          'offset' => '24',
-          'type' => '162'
-        },
-        '6' => {
-          'name' => 'sensor_init',
-          'offset' => '32',
-          'type' => '150'
-        },
-        '7' => {
-          'name' => 'sensor_auxiliary_names_pdr',
-          'offset' => '33',
-          'type' => '90310'
-        },
-        '8' => {
-          'name' => 'composite_sensor_count',
-          'offset' => '34',
-          'type' => '150'
-        },
-        '9' => {
-          'name' => 'possible_states',
-          'offset' => '35',
-          'type' => '1781'
-        }
-      },
-      'Name' => 'struct pldm_state_sensor_pdr',
-      'Size' => '24',
-      'Type' => 'Struct'
-    },
     '214413' => {
       'BaseType' => '213016',
       'Name' => 'struct pldm_pdr_record*',
@@ -13591,19 +13462,13 @@ $VAR1 = {
       'Size' => '8',
       'Type' => 'Pointer'
     },
-    '269783' => {
-      'BaseType' => '214080',
-      'Name' => 'struct pldm_state_sensor_pdr*',
-      'Size' => '8',
-      'Type' => 'Pointer'
-    },
     '273213' => {
       'BaseType' => '845',
       'Name' => 'void**',
       'Size' => '8',
       'Type' => 'Pointer'
     },
-    '274880' => {
+    '274875' => {
       'BaseType' => '79',
       'Header' => 'types.h',
       'Line' => '37',
@@ -13612,7 +13477,7 @@ $VAR1 = {
       'Size' => '1',
       'Type' => 'Typedef'
     },
-    '274904' => {
+    '274899' => {
       'BaseType' => '98',
       'Header' => 'types.h',
       'Line' => '39',
@@ -13621,7 +13486,7 @@ $VAR1 = {
       'Size' => '2',
       'Type' => 'Typedef'
     },
-    '274928' => {
+    '274923' => {
       'BaseType' => '117',
       'Header' => 'types.h',
       'Line' => '41',
@@ -13630,7 +13495,7 @@ $VAR1 = {
       'Size' => '4',
       'Type' => 'Typedef'
     },
-    '274952' => {
+    '274947' => {
       'BaseType' => '105',
       'Header' => 'types.h',
       'Line' => '55',
@@ -13639,8 +13504,8 @@ $VAR1 = {
       'Size' => '2',
       'Type' => 'Typedef'
     },
-    '274983' => {
-      'BaseType' => '274880',
+    '274978' => {
+      'BaseType' => '274875',
       'Header' => 'stdint-intn.h',
       'Line' => '24',
       'Name' => 'int8_t',
@@ -13648,8 +13513,8 @@ $VAR1 = {
       'Size' => '1',
       'Type' => 'Typedef'
     },
-    '274995' => {
-      'BaseType' => '274904',
+    '274990' => {
+      'BaseType' => '274899',
       'Header' => 'stdint-intn.h',
       'Line' => '25',
       'Name' => 'int16_t',
@@ -13657,8 +13522,8 @@ $VAR1 = {
       'Size' => '2',
       'Type' => 'Typedef'
     },
-    '275007' => {
-      'BaseType' => '274928',
+    '275002' => {
+      'BaseType' => '274923',
       'Header' => 'stdint-intn.h',
       'Line' => '26',
       'Name' => 'int32_t',
@@ -13666,7 +13531,7 @@ $VAR1 = {
       'Size' => '4',
       'Type' => 'Typedef'
     },
-    '275668' => {
+    '275663' => {
       'BaseType' => '1188',
       'Header' => 'pldm_types.h',
       'Line' => '169',
@@ -13674,8 +13539,8 @@ $VAR1 = {
       'Size' => '4',
       'Type' => 'Typedef'
     },
-    '276407' => {
-      'BaseType' => '274952',
+    '276402' => {
+      'BaseType' => '274947',
       'Header' => 'uchar.h',
       'Line' => '55',
       'Name' => 'char16_t',
@@ -13683,7 +13548,7 @@ $VAR1 = {
       'Size' => '2',
       'Type' => 'Typedef'
     },
-    '277330' => {
+    '277141' => {
       'Header' => 'platform.h',
       'Line' => '345',
       'Memb' => {
@@ -13704,51 +13569,15 @@ $VAR1 = {
       'Size' => '4',
       'Type' => 'Enum'
     },
-    '277364' => {
-      'BaseType' => '277330',
+    '277175' => {
+      'BaseType' => '277141',
       'Name' => 'enum sensor_event_class_states const',
       'Size' => '4',
       'Type' => 'Const'
     },
-    '277860' => {
+    '277895' => {
       'Header' => 'platform.h',
-      'Line' => '685',
-      'Memb' => {
-        '0' => {
-          'name' => 'state_set_id',
-          'offset' => '0',
-          'type' => '162'
-        },
-        '1' => {
-          'name' => 'possible_states_size',
-          'offset' => '2',
-          'type' => '150'
-        },
-        '2' => {
-          'name' => 'states',
-          'offset' => '3',
-          'type' => '277922'
-        }
-      },
-      'Name' => 'struct state_sensor_possible_states',
-      'Size' => '4',
-      'Type' => 'Struct'
-    },
-    '277917' => {
-      'BaseType' => '277860',
-      'Name' => 'struct state_sensor_possible_states const',
-      'Size' => '4',
-      'Type' => 'Const'
-    },
-    '277922' => {
-      'BaseType' => '1088',
-      'Name' => 'bitfield8_t[1]',
-      'Size' => '1',
-      'Type' => 'Array'
-    },
-    '278300' => {
-      'Header' => 'platform.h',
-      'Line' => '788',
+      'Line' => '763',
       'Memb' => {
         '0' => {
           'name' => 'value_u8',
@@ -13758,7 +13587,7 @@ $VAR1 = {
         '1' => {
           'name' => 'value_s8',
           'offset' => '0',
-          'type' => '274983'
+          'type' => '274978'
         },
         '2' => {
           'name' => 'value_u16',
@@ -13768,7 +13597,7 @@ $VAR1 = {
         '3' => {
           'name' => 'value_s16',
           'offset' => '0',
-          'type' => '274995'
+          'type' => '274990'
         },
         '4' => {
           'name' => 'value_u32',
@@ -13778,21 +13607,21 @@ $VAR1 = {
         '5' => {
           'name' => 'value_s32',
           'offset' => '0',
-          'type' => '275007'
+          'type' => '275002'
         },
         '6' => {
           'name' => 'value_f32',
           'offset' => '0',
-          'type' => '275668'
+          'type' => '275663'
         }
       },
       'Name' => 'union union_range_field_format',
       'Size' => '4',
       'Type' => 'Union'
     },
-    '278899' => {
+    '278494' => {
       'Header' => 'platform.h',
-      'Line' => '845',
+      'Line' => '820',
       'Memb' => {
         '0' => {
           'name' => 'value_u8',
@@ -13802,7 +13631,7 @@ $VAR1 = {
         '1' => {
           'name' => 'value_s8',
           'offset' => '0',
-          'type' => '274983'
+          'type' => '274978'
         },
         '2' => {
           'name' => 'value_u16',
@@ -13812,7 +13641,7 @@ $VAR1 = {
         '3' => {
           'name' => 'value_s16',
           'offset' => '0',
-          'type' => '274995'
+          'type' => '274990'
         },
         '4' => {
           'name' => 'value_u32',
@@ -13822,16 +13651,16 @@ $VAR1 = {
         '5' => {
           'name' => 'value_s32',
           'offset' => '0',
-          'type' => '275007'
+          'type' => '275002'
         }
       },
       'Name' => 'union union_sensor_data_size',
       'Size' => '4',
       'Type' => 'Union'
     },
-    '278912' => {
+    '278507' => {
       'Header' => 'platform.h',
-      'Line' => '852',
+      'Line' => '827',
       'Memb' => {
         '0' => {
           'name' => 'record_handle',
@@ -13863,9 +13692,9 @@ $VAR1 = {
       'Size' => '12',
       'Type' => 'Struct'
     },
-    '279230' => {
+    '278825' => {
       'Header' => 'platform.h',
-      'Line' => '1095',
+      'Line' => '1070',
       'Memb' => {
         '0' => {
           'name' => 'entity_instance_num',
@@ -13878,18 +13707,18 @@ $VAR1 = {
           'type' => '162'
         }
       },
-      'Name' => 'anon-union-platform.h-1095',
+      'Name' => 'anon-union-platform.h-1070',
       'Size' => '2',
       'Type' => 'Union'
     },
-    '279265' => {
+    '278860' => {
       'Header' => 'platform.h',
-      'Line' => '1090',
+      'Line' => '1065',
       'Memb' => {
         '0' => {
           'name' => 'hdr',
           'offset' => '0',
-          'type' => '278912'
+          'type' => '278507'
         },
         '1' => {
           'name' => 'terminus_handle',
@@ -13909,7 +13738,7 @@ $VAR1 = {
         '4' => {
           'name' => 'unnamed0',
           'offset' => '24',
-          'type' => '279230'
+          'type' => '278825'
         },
         '5' => {
           'name' => 'container_id',
@@ -13934,7 +13763,7 @@ $VAR1 = {
         '9' => {
           'name' => 'unit_modifier',
           'offset' => '37',
-          'type' => '274983'
+          'type' => '274978'
         },
         '10' => {
           'name' => 'rate_unit',
@@ -13954,7 +13783,7 @@ $VAR1 = {
         '13' => {
           'name' => 'aux_unit_modifier',
           'offset' => '41',
-          'type' => '274983'
+          'type' => '274978'
         },
         '14' => {
           'name' => 'aux_rate_unit',
@@ -13984,12 +13813,12 @@ $VAR1 = {
         '19' => {
           'name' => 'resolution',
           'offset' => '54',
-          'type' => '275668'
+          'type' => '275663'
         },
         '20' => {
           'name' => 'offset',
           'offset' => '64',
-          'type' => '275668'
+          'type' => '275663'
         },
         '21' => {
           'name' => 'accuracy',
@@ -14009,7 +13838,7 @@ $VAR1 = {
         '24' => {
           'name' => 'hysteresis',
           'offset' => '72',
-          'type' => '278899'
+          'type' => '278494'
         },
         '25' => {
           'name' => 'supported_thresholds',
@@ -14024,22 +13853,22 @@ $VAR1 = {
         '27' => {
           'name' => 'state_transition_interval',
           'offset' => '86',
-          'type' => '275668'
+          'type' => '275663'
         },
         '28' => {
           'name' => 'update_interval',
           'offset' => '96',
-          'type' => '275668'
+          'type' => '275663'
         },
         '29' => {
           'name' => 'max_readable',
           'offset' => '100',
-          'type' => '278899'
+          'type' => '278494'
         },
         '30' => {
           'name' => 'min_readable',
           'offset' => '104',
-          'type' => '278899'
+          'type' => '278494'
         },
         '31' => {
           'name' => 'range_field_format',
@@ -14054,64 +13883,64 @@ $VAR1 = {
         '33' => {
           'name' => 'nominal_value',
           'offset' => '118',
-          'type' => '278300'
+          'type' => '277895'
         },
         '34' => {
           'name' => 'normal_max',
           'offset' => '128',
-          'type' => '278300'
+          'type' => '277895'
         },
         '35' => {
           'name' => 'normal_min',
           'offset' => '132',
-          'type' => '278300'
+          'type' => '277895'
         },
         '36' => {
           'name' => 'warning_high',
           'offset' => '136',
-          'type' => '278300'
+          'type' => '277895'
         },
         '37' => {
           'name' => 'warning_low',
           'offset' => '146',
-          'type' => '278300'
+          'type' => '277895'
         },
         '38' => {
           'name' => 'critical_high',
           'offset' => '150',
-          'type' => '278300'
+          'type' => '277895'
         },
         '39' => {
           'name' => 'critical_low',
           'offset' => '256',
-          'type' => '278300'
+          'type' => '277895'
         },
         '40' => {
           'name' => 'fatal_high',
           'offset' => '260',
-          'type' => '278300'
+          'type' => '277895'
         },
         '41' => {
           'name' => 'fatal_low',
           'offset' => '264',
-          'type' => '278300'
+          'type' => '277895'
         }
       },
       'Name' => 'struct pldm_numeric_sensor_value_pdr',
       'Size' => '112',
       'Type' => 'Struct'
     },
-    '279858' => {
-      'BaseType' => '276407',
+    '279453' => {
+      'BaseType' => '276402',
       'Header' => 'platform.h',
-      'Line' => '1138',
+      'Line' => '1113',
       'Name' => 'pldm_utf16be',
       'Size' => '2',
       'Type' => 'Typedef'
     },
-    '279871' => {
+    '279466' => {
       'Header' => 'platform.h',
-      'Line' => '1140',
+      'Line' => '1115',
       'Memb' => {
         '0' => {
           'name' => 'tag',
@@ -14121,27 +13950,27 @@ $VAR1 = {
         '1' => {
           'name' => 'name',
           'offset' => '8',
-          'type' => '279913'
+          'type' => '279508'
         }
       },
       'Name' => 'struct pldm_entity_auxiliary_name',
       'Size' => '16',
       'Type' => 'Struct'
     },
-    '279913' => {
-      'BaseType' => '279858',
+    '279508' => {
+      'BaseType' => '279453',
       'Name' => 'pldm_utf16be*',
       'Size' => '8',
       'Type' => 'Pointer'
     },
-    '279918' => {
+    '279513' => {
       'Header' => 'platform.h',
-      'Line' => '1150',
+      'Line' => '1125',
       'Memb' => {
         '0' => {
           'name' => 'hdr',
           'offset' => '0',
-          'type' => '278912'
+          'type' => '278507'
         },
         '1' => {
           'name' => 'container',
@@ -14161,7 +13990,7 @@ $VAR1 = {
         '4' => {
           'name' => 'names',
           'offset' => '36',
-          'type' => '280032'
+          'type' => '279627'
         },
         '5' => {
           'name' => 'auxiliary_name_data_size',
@@ -14171,33 +14000,33 @@ $VAR1 = {
         '6' => {
           'name' => 'auxiliary_name_data',
           'offset' => '64',
-          'type' => '280037'
+          'type' => '279632'
         }
       },
       'Name' => 'struct pldm_entity_auxiliary_names_pdr',
       'Size' => '40',
       'Type' => 'Struct'
     },
-    '280032' => {
-      'BaseType' => '279871',
+    '279627' => {
+      'BaseType' => '279466',
       'Name' => 'struct pldm_entity_auxiliary_name*',
       'Size' => '8',
       'Type' => 'Pointer'
     },
-    '280037' => {
+    '279632' => {
       'BaseType' => '143',
       'Name' => 'char[]',
       'Size' => '8',
       'Type' => 'Array'
     },
-    '280109' => {
+    '279704' => {
       'Header' => 'platform.h',
-      'Line' => '1204',
+      'Line' => '1179',
       'Memb' => {
         '0' => {
           'name' => 'hdr',
           'offset' => '0',
-          'type' => '278912'
+          'type' => '278507'
         },
         '1' => {
           'name' => 'terminus_handle',
@@ -14264,9 +14093,9 @@ $VAR1 = {
       'Size' => '72',
       'Type' => 'Struct'
     },
-    '280310' => {
+    '279905' => {
       'Header' => 'platform.h',
-      'Line' => '1224',
+      'Line' => '1199',
       'Memb' => {
         '0' => {
           'name' => 'set_request',
@@ -14283,17 +14112,17 @@ $VAR1 = {
       'Size' => '2',
       'Type' => 'Struct'
     },
-    '280353' => {
-      'BaseType' => '280310',
+    '279948' => {
+      'BaseType' => '279905',
       'Header' => 'platform.h',
-      'Line' => '1227',
+      'Line' => '1202',
       'Name' => 'set_effecter_state_field',
       'Size' => '2',
       'Type' => 'Typedef'
     },
-    '280366' => {
+    '279961' => {
       'Header' => 'platform.h',
-      'Line' => '1233',
+      'Line' => '1208',
       'Memb' => {
         '0' => {
           'name' => 'sensor_op_state',
@@ -14320,17 +14149,17 @@ $VAR1 = {
       'Size' => '4',
       'Type' => 'Struct'
     },
-    '280437' => {
-      'BaseType' => '280366',
+    '280032' => {
+      'BaseType' => '279961',
       'Header' => 'platform.h',
-      'Line' => '1241',
+      'Line' => '1216',
       'Name' => 'get_sensor_state_field',
       'Size' => '4',
       'Type' => 'Typedef'
     },
-    '280450' => {
+    '280045' => {
       'Header' => 'platform.h',
-      'Line' => '1247',
+      'Line' => '1222',
       'Memb' => {
         '0' => {
           'name' => 'effecter_op_state',
@@ -14352,17 +14181,17 @@ $VAR1 = {
       'Size' => '3',
       'Type' => 'Struct'
     },
-    '280507' => {
-      'BaseType' => '280450',
+    '280102' => {
+      'BaseType' => '280045',
       'Header' => 'platform.h',
-      'Line' => '1251',
+      'Line' => '1226',
       'Name' => 'get_effecter_state_field',
       'Size' => '3',
       'Type' => 'Typedef'
     },
-    '280991' => {
+    '280586' => {
       'Header' => 'platform.h',
-      'Line' => '1326',
+      'Line' => '1301',
       'Memb' => {
         '0' => {
           'name' => 'mctp_eid',
@@ -14375,13 +14204,13 @@ $VAR1 = {
           'type' => '8088'
         }
       },
-      'Name' => 'anon-union-platform.h-1326',
+      'Name' => 'anon-union-platform.h-1301',
       'Size' => '16',
       'Type' => 'Union'
     },
-    '281025' => {
+    '280620' => {
       'Header' => 'platform.h',
-      'Line' => '1323',
+      'Line' => '1298',
       'Memb' => {
         '0' => {
           'name' => 'completion_code',
@@ -14396,16 +14225,16 @@ $VAR1 = {
         '2' => {
           'name' => 'event_receiver_address',
           'offset' => '8',
-          'type' => '280991'
+          'type' => '280586'
         }
       },
       'Name' => 'struct pldm_get_event_receiver_resp',
       'Size' => '24',
       'Type' => 'Struct'
     },
-    '281327' => {
+    '280922' => {
       'Header' => 'platform.h',
-      'Line' => '1411',
+      'Line' => '1386',
       'Memb' => {
         '0' => {
           'name' => 'completion_code',
@@ -14420,22 +14249,22 @@ $VAR1 = {
         '2' => {
           'name' => 'field',
           'offset' => '2',
-          'type' => '281384'
+          'type' => '280979'
         }
       },
       'Name' => 'struct pldm_get_state_effecter_states_resp',
       'Size' => '26',
       'Type' => 'Struct'
     },
-    '281384' => {
-      'BaseType' => '280507',
+    '280979' => {
+      'BaseType' => '280102',
       'Name' => 'get_effecter_state_field[8]',
       'Size' => '24',
       'Type' => 'Array'
     },
-    '281400' => {
+    '280995' => {
       'Header' => 'platform.h',
-      'Line' => '1421',
+      'Line' => '1396',
       'Memb' => {
         '0' => {
           'name' => 'sensor_id',
@@ -14457,9 +14286,9 @@ $VAR1 = {
       'Size' => '4',
       'Type' => 'Struct'
     },
-    '281514' => {
+    '281109' => {
       'Header' => 'platform.h',
-      'Line' => '1461',
+      'Line' => '1436',
       'Memb' => {
         '0' => {
           'name' => 'format_version',
@@ -14481,9 +14310,9 @@ $VAR1 = {
       'Size' => '8',
       'Type' => 'Struct'
     },
-    '281576' => {
+    '281171' => {
       'Header' => 'platform.h',
-      'Line' => '1471',
+      'Line' => '1446',
       'Memb' => {
         '0' => {
           'name' => 'format_version',
@@ -14503,22 +14332,22 @@ $VAR1 = {
         '3' => {
           'name' => 'event_data',
           'offset' => '4',
-          'type' => '281647'
+          'type' => '281242'
         }
       },
       'Name' => 'struct pldm_platform_cper_event',
       'Size' => '4',
       'Type' => 'Struct'
     },
-    '281647' => {
+    '281242' => {
       'BaseType' => '150',
       'Name' => 'uint8_t[]',
       'Size' => '8',
       'Type' => 'Array'
     },
-    '281803' => {
+    '281398' => {
       'Header' => 'platform.h',
-      'Line' => '1531',
+      'Line' => '1506',
       'Memb' => {
         '0' => {
           'name' => 'event_data_format',
@@ -14540,9 +14369,9 @@ $VAR1 = {
       'Size' => '3',
       'Type' => 'Struct'
     },
-    '282203' => {
+    '281798' => {
       'Header' => 'platform.h',
-      'Line' => '1602',
+      'Line' => '1577',
       'Memb' => {
         '0' => {
           'name' => 'sensor_id',
@@ -14564,20 +14393,20 @@ $VAR1 = {
       'Size' => '4',
       'Type' => 'Struct'
     },
-    '282260' => {
-      'BaseType' => '282203',
+    '281855' => {
+      'BaseType' => '281798',
       'Name' => 'struct pldm_platform_set_numeric_sensor_enable_req const',
       'Size' => '4',
       'Type' => 'Const'
     },
-    '282429' => {
+    '282024' => {
       'Header' => 'platform.h',
-      'Line' => '3139',
+      'Line' => '3114',
       'Memb' => {
         '0' => {
           'name' => 'hdr',
           'offset' => '0',
-          'type' => '278912'
+          'type' => '278507'
         },
         '1' => {
           'name' => 'resource_id',
@@ -14649,9 +14478,9 @@ $VAR1 = {
       'Size' => '136',
       'Type' => 'Struct'
     },
-    '282639' => {
+    '282234' => {
       'Header' => 'platform.h',
-      'Line' => '3215',
+      'Line' => '3190',
       'Memb' => {
         '0' => {
           'name' => 'id',
@@ -14668,9 +14497,9 @@ $VAR1 = {
       'Size' => '24',
       'Type' => 'Struct'
     },
-    '282680' => {
+    '282275' => {
       'Header' => 'platform.h',
-      'Line' => '3220',
+      'Line' => '3195',
       'Memb' => {
         '0' => {
           'name' => 'field',
@@ -14687,9 +14516,9 @@ $VAR1 = {
       'Size' => '24',
       'Type' => 'Struct'
     },
-    '282723' => {
+    '282318' => {
       'Header' => 'platform.h',
-      'Line' => '3315',
+      'Line' => '3290',
       'Memb' => {
         '0' => {
           'name' => 'name',
@@ -14701,9 +14530,9 @@ $VAR1 = {
       'Size' => '16',
       'Type' => 'Struct'
     },
-    '282752' => {
+    '282347' => {
       'Header' => 'platform.h',
-      'Line' => '3319',
+      'Line' => '3294',
       'Memb' => {
         '0' => {
           'name' => 'field',
@@ -14720,14 +14549,14 @@ $VAR1 = {
       'Size' => '24',
       'Type' => 'Struct'
     },
-    '282795' => {
+    '282390' => {
       'Header' => 'platform.h',
-      'Line' => '3409',
+      'Line' => '3384',
       'Memb' => {
         '0' => {
           'name' => 'hdr',
           'offset' => '0',
-          'type' => '278912'
+          'type' => '278507'
         },
         '1' => {
           'name' => 'action_pdr_index',
@@ -14759,9 +14588,9 @@ $VAR1 = {
       'Size' => '56',
       'Type' => 'Struct'
     },
-    '282893' => {
+    '282488' => {
       'Header' => 'platform.h',
-      'Line' => '3469',
+      'Line' => '3444',
       'Memb' => {
         '0' => {
           'name' => 'field',
@@ -14778,9 +14607,9 @@ $VAR1 = {
       'Size' => '24',
       'Type' => 'Struct'
     },
-    '282936' => {
+    '282531' => {
       'Header' => 'platform.h',
-      'Line' => '3561',
+      'Line' => '3536',
       'Memb' => {
         '0' => {
           'name' => 'name',
@@ -14797,9 +14626,9 @@ $VAR1 = {
       'Size' => '32',
       'Type' => 'Struct'
     },
-    '282979' => {
+    '282574' => {
       'Header' => 'platform.h',
-      'Line' => '3566',
+      'Line' => '3541',
       'Memb' => {
         '0' => {
           'name' => 'field',
@@ -14816,181 +14645,163 @@ $VAR1 = {
       'Size' => '24',
       'Type' => 'Struct'
     },
-    '284400' => {
+    '283994' => {
       'BaseType' => '2448',
       'Name' => 'size_t*const',
       'Size' => '8',
       'Type' => 'Const'
     },
-    '291645' => {
-      'BaseType' => '282979',
+    '291228' => {
+      'BaseType' => '282574',
       'Name' => 'struct pldm_platform_redfish_action_pdr_action_iter*',
       'Size' => '8',
       'Type' => 'Pointer'
     },
-    '291650' => {
-      'BaseType' => '282936',
+    '291233' => {
+      'BaseType' => '282531',
       'Name' => 'struct pldm_platform_redfish_action_pdr_action*',
       'Size' => '8',
       'Type' => 'Pointer'
     },
-    '292770' => {
-      'BaseType' => '282893',
+    '292352' => {
+      'BaseType' => '282488',
       'Name' => 'struct pldm_platform_redfish_action_pdr_related_resource_id_iter*',
       'Size' => '8',
       'Type' => 'Pointer'
     },
-    '297712' => {
-      'BaseType' => '282795',
+    '297287' => {
+      'BaseType' => '282390',
       'Name' => 'struct pldm_platform_redfish_action_pdr*',
       'Size' => '8',
       'Type' => 'Pointer'
     },
-    '298971' => {
-      'BaseType' => '282752',
+    '298545' => {
+      'BaseType' => '282347',
       'Name' => 'struct pldm_platform_redfish_resource_pdr_oem_name_iter*',
       'Size' => '8',
       'Type' => 'Pointer'
     },
-    '298976' => {
-      'BaseType' => '282723',
+    '298550' => {
+      'BaseType' => '282318',
       'Name' => 'struct pldm_platform_redfish_resource_pdr_oem_name*',
       'Size' => '8',
       'Type' => 'Pointer'
     },
-    '300572' => {
-      'BaseType' => '282680',
+    '300145' => {
+      'BaseType' => '282275',
       'Name' => 'struct pldm_platform_redfish_resource_pdr_additional_resource_iter*',
       'Size' => '8',
       'Type' => 'Pointer'
     },
-    '300577' => {
-      'BaseType' => '282639',
+    '300150' => {
+      'BaseType' => '282234',
       'Name' => 'struct pldm_platform_redfish_resource_pdr_additional_resource*',
       'Size' => '8',
       'Type' => 'Pointer'
     },
-    '309890' => {
-      'BaseType' => '282429',
+    '309440' => {
+      'BaseType' => '282024',
       'Name' => 'struct pldm_platform_redfish_resource_pdr*',
       'Size' => '8',
       'Type' => 'Pointer'
     },
-    '326431' => {
-      'BaseType' => '280109',
+    '325911' => {
+      'BaseType' => '279704',
       'Name' => 'struct pldm_platform_file_descriptor_pdr*',
       'Size' => '8',
       'Type' => 'Pointer'
     },
-    '326485' => {
-      'BaseType' => '281576',
+    '325965' => {
+      'BaseType' => '281171',
       'Name' => 'struct pldm_platform_cper_event*',
       'Size' => '8',
       'Type' => 'Pointer'
     },
-    '336365' => {
-      'BaseType' => '279918',
+    '335832' => {
+      'BaseType' => '279513',
       'Name' => 'struct pldm_entity_auxiliary_names_pdr*',
       'Size' => '8',
       'Type' => 'Pointer'
     },
-    '347535' => {
-      'BaseType' => '281327',
+    '346974' => {
+      'BaseType' => '280922',
       'Name' => 'struct pldm_get_state_effecter_states_resp*',
       'Size' => '8',
       'Type' => 'Pointer'
     },
-    '394092' => {
-      'BaseType' => '281025',
+    '393356' => {
+      'BaseType' => '280620',
       'Name' => 'struct pldm_get_event_receiver_resp*',
       'Size' => '8',
       'Type' => 'Pointer'
     },
-    '409928' => {
-      'BaseType' => '282260',
+    '409143' => {
+      'BaseType' => '281855',
       'Name' => 'struct pldm_platform_set_numeric_sensor_enable_req const*',
       'Size' => '8',
       'Type' => 'Pointer'
     },
-    '414240' => {
-      'BaseType' => '281514',
+    '413446' => {
+      'BaseType' => '281109',
       'Name' => 'struct pldm_message_poll_event*',
       'Size' => '8',
       'Type' => 'Pointer'
     },
-    '415798' => {
-      'BaseType' => '415808',
+    '415001' => {
+      'BaseType' => '415011',
       'Name' => 'uint32_t const*const*',
       'Size' => '8',
       'Type' => 'Pointer'
     },
-    '415803' => {
+    '415006' => {
       'BaseType' => '878',
       'Name' => 'uint32_t const*',
       'Size' => '8',
       'Type' => 'Pointer'
     },
-    '415808' => {
-      'BaseType' => '415803',
+    '415011' => {
+      'BaseType' => '415006',
       'Name' => 'uint32_t const*const',
       'Size' => '8',
       'Type' => 'Const'
     },
-    '415813' => {
-      'BaseType' => '281803',
+    '415016' => {
+      'BaseType' => '281398',
       'Name' => 'struct pldm_pdr_repository_chg_event_data*',
       'Size' => '8',
       'Type' => 'Pointer'
     },
-    '470497' => {
-      'BaseType' => '279265',
+    '469469' => {
+      'BaseType' => '278860',
       'Name' => 'struct pldm_numeric_sensor_value_pdr*',
       'Size' => '8',
       'Type' => 'Pointer'
     },
-    '491440' => {
-      'BaseType' => '281400',
+    '490380' => {
+      'BaseType' => '280995',
       'Name' => 'struct pldm_sensor_event_data*',
       'Size' => '8',
       'Type' => 'Pointer'
     },
-    '491445' => {
-      'BaseType' => '491440',
+    '490385' => {
+      'BaseType' => '490380',
       'Name' => 'struct pldm_sensor_event_data*const',
       'Size' => '8',
       'Type' => 'Const'
     },
-    '495763' => {
-      'BaseType' => '280437',
+    '494689' => {
+      'BaseType' => '280032',
       'Name' => 'get_sensor_state_field*',
       'Size' => '8',
       'Type' => 'Pointer'
     },
-    '519313' => {
-      'BaseType' => '280353',
+    '518168' => {
+      'BaseType' => '279948',
       'Name' => 'set_effecter_state_field*',
       'Size' => '8',
       'Type' => 'Pointer'
     },
-    '520245' => {
-      'BaseType' => '269783',
-      'Name' => 'struct pldm_state_sensor_pdr*const',
-      'Size' => '8',
-      'Type' => 'Const'
-    },
-    '520250' => {
-      'BaseType' => '277917',
-      'Name' => 'struct state_sensor_possible_states const*',
-      'Size' => '8',
-      'Type' => 'Pointer'
-    },
-    '520255' => {
-      'BaseType' => '520250',
-      'Name' => 'struct state_sensor_possible_states const*const',
-      'Size' => '8',
-      'Type' => 'Const'
-    },
-    '524479' => {
+    '522923' => {
       'Line' => '20',
       'Memb' => {
         '0' => {
@@ -15010,13 +14821,13 @@ $VAR1 = {
       'Source' => 'instance-id.c',
       'Type' => 'Struct'
     },
-    '524518' => {
+    '522962' => {
       'Line' => '25',
       'Memb' => {
         '0' => {
           'name' => 'state',
           'offset' => '0',
-          'type' => '524560'
+          'type' => '523004'
         },
         '1' => {
           'name' => 'lock_db_fd',
@@ -15030,31 +14841,31 @@ $VAR1 = {
       'Source' => 'instance-id.c',
       'Type' => 'Struct'
     },
-    '524560' => {
-      'BaseType' => '524479',
+    '523004' => {
+      'BaseType' => '522923',
       'Name' => 'struct pldm_tid_state[256]',
       'Size' => '2048',
       'Type' => 'Array'
     },
-    '525116' => {
-      'BaseType' => '524518',
+    '523560' => {
+      'BaseType' => '522962',
       'Name' => 'struct pldm_instance_db*',
       'Size' => '8',
       'Type' => 'Pointer'
     },
-    '525505' => {
+    '523949' => {
       'BaseType' => '6319',
       'Name' => 'pldm_instance_id_t*',
       'Size' => '8',
       'Type' => 'Pointer'
     },
-    '525681' => {
-      'BaseType' => '525116',
+    '524125' => {
+      'BaseType' => '523560',
       'Name' => 'struct pldm_instance_db**',
       'Size' => '8',
       'Type' => 'Pointer'
     },
-    '526202' => {
+    '524646' => {
       'Header' => 'socket.h',
       'Line' => '4',
       'Memb' => {
@@ -15079,7 +14890,7 @@ $VAR1 = {
       'Size' => '12',
       'Type' => 'Struct'
     },
-    '528177' => {
+    '526621' => {
       'BaseType' => '51',
       'Header' => 'int-ll64.h',
       'Line' => '21',
@@ -15088,7 +14899,7 @@ $VAR1 = {
       'Size' => '1',
       'Type' => 'Typedef'
     },
-    '528203' => {
+    '526647' => {
       'BaseType' => '58',
       'Header' => 'int-ll64.h',
       'Line' => '24',
@@ -15097,7 +14908,7 @@ $VAR1 = {
       'Size' => '2',
       'Type' => 'Typedef'
     },
-    '528672' => {
+    '527116' => {
       'BaseType' => '150',
       'Header' => 'pldm.h',
       'Line' => '12',
@@ -15105,7 +14916,7 @@ $VAR1 = {
       'Size' => '1',
       'Type' => 'Typedef'
     },
-    '528786' => {
+    '527230' => {
       'BaseType' => '6416',
       'Header' => 'pldm.h',
       'Line' => '29',
@@ -15113,7 +14924,7 @@ $VAR1 = {
       'Size' => '4',
       'Type' => 'Typedef'
     },
-    '528798' => {
+    '527242' => {
       'Header' => 'transport.h',
       'Line' => '17',
       'Memb' => {
@@ -15130,17 +14941,17 @@ $VAR1 = {
         '2' => {
           'name' => 'recv',
           'offset' => '22',
-          'type' => '528932'
+          'type' => '527376'
         },
         '3' => {
           'name' => 'send',
           'offset' => '36',
-          'type' => '528973'
+          'type' => '527417'
         },
         '4' => {
           'name' => 'init_pollfd',
           'offset' => '50',
-          'type' => '529055'
+          'type' => '527499'
         }
       },
       'Name' => 'struct pldm_transport',
@@ -15148,26 +14959,26 @@ $VAR1 = {
       'Size' => '40',
       'Type' => 'Struct'
     },
-    '528912' => {
-      'BaseType' => '528798',
+    '527356' => {
+      'BaseType' => '527242',
       'Name' => 'struct pldm_transport*',
       'Size' => '8',
       'Type' => 'Pointer'
     },
-    '528917' => {
+    '527361' => {
       'BaseType' => '6307',
       'Name' => 'pldm_tid_t*',
       'Size' => '8',
       'Type' => 'Pointer'
     },
-    '528932' => {
+    '527376' => {
       'Name' => 'pldm_requester_rc_t(*)(struct pldm_transport*, pldm_tid_t*, void**, size_t*)',
       'Param' => {
         '0' => {
-          'type' => '528912'
+          'type' => '527356'
         },
         '1' => {
-          'type' => '528917'
+          'type' => '527361'
         },
         '2' => {
           'type' => '273213'
@@ -15176,15 +14987,15 @@ $VAR1 = {
           'type' => '2448'
         }
       },
-      'Return' => '528786',
+      'Return' => '527230',
       'Size' => '8',
       'Type' => 'FuncPtr'
     },
-    '528973' => {
+    '527417' => {
       'Name' => 'pldm_requester_rc_t(*)(struct pldm_transport*, pldm_tid_t, void const*, size_t)',
       'Param' => {
         '0' => {
-          'type' => '528912'
+          'type' => '527356'
         },
         '1' => {
           'type' => '6307'
@@ -15196,17 +15007,17 @@ $VAR1 = {
           'type' => '883'
         }
       },
-      'Return' => '528786',
+      'Return' => '527230',
       'Size' => '8',
       'Type' => 'FuncPtr'
     },
-    '528998' => {
-      'BaseType' => '529003',
+    '527442' => {
+      'BaseType' => '527447',
       'Name' => 'struct pollfd*',
       'Size' => '8',
       'Type' => 'Pointer'
     },
-    '529003' => {
+    '527447' => {
       'Header' => 'poll.h',
       'Line' => '36',
       'Memb' => {
@@ -15231,21 +15042,21 @@ $VAR1 = {
       'Size' => '8',
       'Type' => 'Struct'
     },
-    '529055' => {
+    '527499' => {
       'Name' => 'int(*)(struct pldm_transport*, struct pollfd*)',
       'Param' => {
         '0' => {
-          'type' => '528912'
+          'type' => '527356'
         },
         '1' => {
-          'type' => '528998'
+          'type' => '527442'
         }
       },
       'Return' => '117',
       'Size' => '8',
       'Type' => 'FuncPtr'
     },
-    '529060' => {
+    '527504' => {
       'BaseType' => '58',
       'Header' => 'socket.h',
       'Line' => '10',
@@ -15254,14 +15065,14 @@ $VAR1 = {
       'Size' => '2',
       'Type' => 'Typedef'
     },
-    '529435' => {
+    '527879' => {
       'Header' => 'mctp.h',
       'Line' => '18',
       'Memb' => {
         '0' => {
           'name' => 's_addr',
           'offset' => '0',
-          'type' => '528672'
+          'type' => '527116'
         }
       },
       'Name' => 'struct mctp_addr',
@@ -15269,19 +15080,19 @@ $VAR1 = {
       'Size' => '1',
       'Type' => 'Struct'
     },
-    '529462' => {
+    '527906' => {
       'Header' => 'mctp.h',
       'Line' => '22',
       'Memb' => {
         '0' => {
           'name' => 'smctp_family',
           'offset' => '0',
-          'type' => '529060'
+          'type' => '527504'
         },
         '1' => {
           'name' => '__smctp_pad0',
           'offset' => '2',
-          'type' => '528203'
+          'type' => '526647'
         },
         '2' => {
           'name' => 'smctp_network',
@@ -15291,22 +15102,22 @@ $VAR1 = {
         '3' => {
           'name' => 'smctp_addr',
           'offset' => '8',
-          'type' => '529435'
+          'type' => '527879'
         },
         '4' => {
           'name' => 'smctp_type',
           'offset' => '9',
-          'type' => '528177'
+          'type' => '526621'
         },
         '5' => {
           'name' => 'smctp_tag',
           'offset' => '16',
-          'type' => '528177'
+          'type' => '526621'
         },
         '6' => {
           'name' => '__smctp_pad1',
           'offset' => '17',
-          'type' => '528177'
+          'type' => '526621'
         }
       },
       'Name' => 'struct sockaddr_mctp',
@@ -15314,13 +15125,13 @@ $VAR1 = {
       'Size' => '12',
       'Type' => 'Struct'
     },
-    '529567' => {
-      'BaseType' => '529462',
+    '528011' => {
+      'BaseType' => '527906',
       'Name' => 'struct sockaddr_mctp const',
       'Size' => '12',
       'Type' => 'Const'
     },
-    '529572' => {
+    '528016' => {
       'Header' => 'mctp.h',
       'Line' => '43',
       'Memb' => {
@@ -15332,7 +15143,7 @@ $VAR1 = {
         '1' => {
           'name' => 'eid',
           'offset' => '4',
-          'type' => '528672'
+          'type' => '527116'
         }
       },
       'Name' => 'struct mctp_fq_addr',
@@ -15340,14 +15151,14 @@ $VAR1 = {
       'Size' => '8',
       'Type' => 'Struct'
     },
-    '529612' => {
+    '528056' => {
       'Header' => 'af-mctp-internal.h',
       'Line' => '24',
       'Memb' => {
         '0' => {
           'name' => 'transport',
           'offset' => '0',
-          'type' => '528798'
+          'type' => '527242'
         },
         '1' => {
           'name' => 'socket',
@@ -15357,12 +15168,12 @@ $VAR1 = {
         '2' => {
           'name' => 'tid_map',
           'offset' => '68',
-          'type' => '529705'
+          'type' => '528149'
         },
         '3' => {
           'name' => 'socket_send_buf',
           'offset' => '8338',
-          'type' => '526202'
+          'type' => '524646'
         },
         '4' => {
           'name' => 'bound',
@@ -15380,37 +15191,37 @@ $VAR1 = {
       'Size' => '2128',
       'Type' => 'Struct'
     },
-    '529705' => {
-      'BaseType' => '529572',
+    '528149' => {
+      'BaseType' => '528016',
       'Name' => 'struct mctp_fq_addr[256]',
       'Size' => '2048',
       'Type' => 'Array'
     },
-    '530581' => {
-      'BaseType' => '529612',
+    '529025' => {
+      'BaseType' => '528056',
       'Name' => 'struct pldm_transport_af_mctp*',
       'Size' => '8',
       'Type' => 'Pointer'
     },
-    '530586' => {
-      'BaseType' => '529567',
+    '529030' => {
+      'BaseType' => '528011',
       'Name' => 'struct sockaddr_mctp const*',
       'Size' => '8',
       'Type' => 'Pointer'
     },
-    '530903' => {
-      'BaseType' => '530581',
+    '529347' => {
+      'BaseType' => '529025',
       'Name' => 'struct pldm_transport_af_mctp**',
       'Size' => '8',
       'Type' => 'Pointer'
     },
-    '534512' => {
+    '532956' => {
       'Line' => '27',
       'Memb' => {
         '0' => {
           'name' => 'transport',
           'offset' => '0',
-          'type' => '528798'
+          'type' => '527242'
         },
         '1' => {
           'name' => 'socket',
@@ -15420,12 +15231,12 @@ $VAR1 = {
         '2' => {
           'name' => 'tid_eid_map',
           'offset' => '68',
-          'type' => '534580'
+          'type' => '533024'
         },
         '3' => {
           'name' => 'socket_send_buf',
           'offset' => '768',
-          'type' => '526202'
+          'type' => '524646'
         }
       },
       'Name' => 'struct pldm_transport_mctp_demux',
@@ -15434,25 +15245,25 @@ $VAR1 = {
       'Source' => 'mctp-demux.c',
       'Type' => 'Struct'
     },
-    '534580' => {
+    '533024' => {
       'BaseType' => '6307',
       'Name' => 'pldm_tid_t[256]',
       'Size' => '256',
       'Type' => 'Array'
     },
-    '535129' => {
-      'BaseType' => '534512',
+    '533573' => {
+      'BaseType' => '532956',
       'Name' => 'struct pldm_transport_mctp_demux*',
       'Size' => '8',
       'Type' => 'Pointer'
     },
-    '535337' => {
-      'BaseType' => '535129',
+    '533781' => {
+      'BaseType' => '533573',
       'Name' => 'struct pldm_transport_mctp_demux**',
       'Size' => '8',
       'Type' => 'Pointer'
     },
-    '556982' => {
+    '555426' => {
       'Header' => 'file_io.h',
       'Line' => '32',
       'Memb' => {
@@ -15469,14 +15280,14 @@ $VAR1 = {
         '2' => {
           'name' => 'data',
           'offset' => '8',
-          'type' => '281647'
+          'type' => '281242'
         }
       },
       'Name' => 'struct pldm_oem_meta_file_io_write_req',
       'Size' => '8',
       'Type' => 'Struct'
     },
-    '557049' => {
+    '555493' => {
       'Header' => 'file_io.h',
       'Line' => '45',
       'Memb' => {
@@ -15495,7 +15306,7 @@ $VAR1 = {
       'Size' => '4',
       'Type' => 'Struct'
     },
-    '557088' => {
+    '555532' => {
       'Header' => 'file_io.h',
       'Line' => '55',
       'Memb' => {
@@ -15514,21 +15325,21 @@ $VAR1 = {
       'Size' => '8',
       'Type' => 'Struct'
     },
-    '557127' => {
+    '555571' => {
       'Header' => 'file_io.h',
       'Line' => '70',
       'Memb' => {
         '0' => {
           'name' => 'data',
           'offset' => '0',
-          'type' => '557049'
+          'type' => '555493'
         }
       },
       'Name' => 'anon-union-file_io.h-70',
       'Size' => '4',
       'Type' => 'Union'
     },
-    '557145' => {
+    '555589' => {
       'Header' => 'file_io.h',
       'Line' => '65',
       'Memb' => {
@@ -15555,33 +15366,33 @@ $VAR1 = {
         '4' => {
           'name' => 'info',
           'offset' => '18',
-          'type' => '557127'
+          'type' => '555571'
         }
       },
       'Name' => 'struct pldm_oem_meta_file_io_read_req',
       'Size' => '16',
       'Type' => 'Struct'
     },
-    '557223' => {
+    '555667' => {
       'Header' => 'file_io.h',
       'Line' => '86',
       'Memb' => {
         '0' => {
           'name' => 'attr',
           'offset' => '0',
-          'type' => '557088'
+          'type' => '555532'
         },
         '1' => {
           'name' => 'data',
           'offset' => '0',
-          'type' => '557049'
+          'type' => '555493'
         }
       },
       'Name' => 'anon-union-file_io.h-86',
       'Size' => '8',
       'Type' => 'Union'
     },
-    '557251' => {
+    '555695' => {
       'Header' => 'file_io.h',
       'Line' => '80',
       'Memb' => {
@@ -15613,32 +15424,32 @@ $VAR1 = {
         '5' => {
           'name' => 'info',
           'offset' => '18',
-          'type' => '557223'
+          'type' => '555667'
         },
         '6' => {
           'name' => 'data',
           'offset' => '32',
-          'type' => '281647'
+          'type' => '281242'
         }
       },
       'Name' => 'struct pldm_oem_meta_file_io_read_resp',
       'Size' => '24',
       'Type' => 'Struct'
     },
-    '561313' => {
-      'BaseType' => '557251',
+    '559757' => {
+      'BaseType' => '555695',
       'Name' => 'struct pldm_oem_meta_file_io_read_resp*',
       'Size' => '8',
       'Type' => 'Pointer'
     },
-    '563440' => {
-      'BaseType' => '557145',
+    '561884' => {
+      'BaseType' => '555589',
       'Name' => 'struct pldm_oem_meta_file_io_read_req*',
       'Size' => '8',
       'Type' => 'Pointer'
     },
-    '563881' => {
-      'BaseType' => '556982',
+    '562325' => {
+      'BaseType' => '555426',
       'Name' => 'struct pldm_oem_meta_file_io_write_req*',
       'Size' => '8',
       'Type' => 'Pointer'
