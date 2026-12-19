@@ -11,7 +11,7 @@ project(
         'warning_level': '3',
         'werror': true,
     },
-    version: '0.18.0',
+    version: '0.19.0',
     meson_version: '>=1.6.0',
 )
 
