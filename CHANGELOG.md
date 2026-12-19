@@ -17,6 +17,20 @@ Change categories:
 
 ## [Unreleased]
 
+## Added
+
+## Changed
+
+## Deprecated
+
+## Removed
+
+## Fixed
+
+## Security
+
+## [v0.19.0] - 2026-12-19
+
 ### Added
 
 - dsp: pdr: Add correctly spelled containment types
@@ -105,8 +119,6 @@ Change categories:
 
   Configurations are also supplied for C++
 
-### Removed
-
 ### Fixed
 
 - dsp: Use return values consistent for the API
@@ -119,8 +131,6 @@ Change categories:
 
 - bindings: cpp: Preserve downstream device ID records when copying and
   comparing packages
-
-### Security
 
 ## [v0.18.0] - 2026-10-29
 
