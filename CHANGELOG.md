@@ -108,6 +108,7 @@ Change categories:
 ### Removed
 
 - `encode_state_effecter_pdr()`
+- `encode_state_sensor_pdr()`
 
 ### Fixed
 

@@ -731,31 +731,6 @@ struct pldm_compact_numeric_sensor_pdr {
 	uint8_t sensor_name[1];
 } __attribute__((packed));
 
-/** @brief Encode PLDM state sensor PDR
- *
- * @deprecated Mutation through const pointer arguments. No replacement.
- *
- * @param[in,out] sensor                 Structure to encode. All members of
- * sensor, except those mentioned in the @note below, should be initialized by
- * the caller.
- * @param[in]     allocation_size        Size of sensor allocation in bytes
- * @param[in]     possible_states        Possible sensor states
- * @param[in]     possible_states_size   Size of possible sensor states in bytes
- * @param[out]    actual_size            Size of sensor PDR. Set to 0 on error.
- * @return int    pldm_completion_codes
- *                PLDM_SUCCESS/PLDM_ERROR/PLDM_ERROR_INVALID_LENGTH
- *
- * @note The sensor parameter will be encoded in place.
- * @note Caller is responsible for allocation of the sensor parameter. Caller
- *       must allocate enough space for the base structure and the
- *       sensor->possible_states array, otherwise the function will fail.
- * @note sensor->hdr.length, .type, and .version will be set appropriately.
- */
-int encode_state_sensor_pdr(
-	struct pldm_state_sensor_pdr *sensor, size_t allocation_size,
-	const struct state_sensor_possible_states *possible_states,
-	size_t possible_states_size, size_t *actual_size);
-
 /** @union union_effecter_data_size
  *
  *  The bit width and format of reading and threshold values that the effecter
